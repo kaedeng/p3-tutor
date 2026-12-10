@@ -17,17 +17,17 @@ Keep every heading as it is, because `p3 check` reads them, and add a round by c
 
 ### Round 1 (optional)
 
-**Run:** TODO
+**Run:** bench/runs/_live/20261210-050821-agent-architecture-m30-r1 (grade-s1)
 
 **My thoughts:**
 
-TODO
+the guard worked in the bench since keys/0001.json says it blocked with the guard's message, so it looks like its good.
 
 **What changed:**
 
-- Kind: TODO
-- Files: TODO
-- Why: TODO
+- Kind: new subagent
+- Files: tutor/.claude/agents/grader.md, tutor/.claude/skills/grade/SKILL.md
+- Why: With the guard blocking /grade's read of the key, as these thoughts confirm, /grade graded from the quiz alone and its misconception ids came only from the grade reviewer's report, so a grader subagent, which the guard allows, now reads the key and writes the grades with the verdict, misconception and feedback rules moved over from the grade skill, and the grade skill starts it, waits for it, runs the grade reviewer and never opens keys/ itself.
 
 ## Major review
 
