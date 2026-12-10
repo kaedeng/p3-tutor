@@ -1,0 +1,30 @@
+{
+  "quiz": "0001",
+  "learner": "Jordan",
+  "answers": [
+    {
+      "id": "q1",
+      "response": "b"
+    },
+    {
+      "id": "q2",
+      "response": "d"
+    },
+    {
+      "id": "q3",
+      "response": "c"
+    },
+    {
+      "id": "q4",
+      "response": "1,048,576"
+    },
+    {
+      "id": "q5",
+      "response": "So that a page fits in a frame."
+    },
+    {
+      "id": "q6",
+      "response": "They can't both use it at once. There's one page table for the whole machine, so the OS has to give the second program a different address."
+    }
+  ]
+}

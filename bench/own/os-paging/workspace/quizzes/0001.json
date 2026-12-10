@@ -1,0 +1,98 @@
+{
+  "id": "0001",
+  "objective": "O1",
+  "title": "Pages and frames",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "What is a page?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A fixed-size block of physical RAM"
+        },
+        {
+          "id": "b",
+          "text": "A fixed-size block of a process's virtual address space"
+        },
+        {
+          "id": "c",
+          "text": "A variable-size chunk of memory that holds one variable or function"
+        },
+        {
+          "id": "d",
+          "text": "A section of the disk reserved for swapping"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "Which statement about pages and frames is true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "\"Page\" and \"frame\" are two names for the same block of RAM"
+        },
+        {
+          "id": "b",
+          "text": "A frame is larger than a page, so one frame can hold several pages"
+        },
+        {
+          "id": "c",
+          "text": "Pages are stored on disk and frames are stored in RAM"
+        },
+        {
+          "id": "d",
+          "text": "A page and a frame are the same size; a page is a unit of virtual memory and a frame is a unit of physical memory"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "Why do operating systems divide memory into fixed-size pages?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Because RAM chips can only be addressed in 4 KiB units"
+        },
+        {
+          "id": "b",
+          "text": "So every process gets exactly the same amount of physical memory"
+        },
+        {
+          "id": "c",
+          "text": "So a process's memory can be spread across any free frames instead of needing one large contiguous block"
+        },
+        {
+          "id": "d",
+          "text": "So programs can only access whole pages, never individual bytes"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O1",
+      "stem": "A system uses 32-bit virtual addresses and 4 KiB (4,096-byte) pages. How many virtual pages are in one process's address space?",
+      "unit": "pages"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O1",
+      "stem": "In one sentence, why must a page and a frame be exactly the same size?"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O1",
+      "stem": "In one sentence, how can two running programs both use virtual address 0x1000 without overwriting each other's data?"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "0001",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "A page is a fixed-size block of a process's virtual address space; a fixed-size block of physical RAM is a frame.",
+      "distractors": {
+        "a": "M2"
+      }
+    },
+    {
+      "id": "q2",
+      "answer": "d",
+      "rationale": "A page and a frame are the same size; a page is a unit of virtual memory and a frame is a unit of physical memory.",
+      "distractors": {
+        "a": "M2"
+      }
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "Fixed-size pages let a process's memory be spread across any free frames instead of needing one large contiguous block."
+    },
+    {
+      "id": "q4",
+      "answer": 1048576,
+      "tolerance": 0,
+      "rationale": "2^32 ÷ 2^12 = 2^20 = 1,048,576 pages."
+    },
+    {
+      "id": "q5",
+      "answer": "So that any page fits exactly into any free frame, which means the OS never has to search for a frame of the right size and no space is left over.",
+      "accepted": [
+        "So any page can go into any free frame with no space left over.",
+        "Equal sizes let any page fit exactly into any frame, so the OS never has to find a frame of the right size."
+      ],
+      "rationale": "A right answer says that equal sizes let any page go into any free frame with nothing left over. Saying only that a page fits in a frame is incomplete, since a bigger frame would also fit."
+    },
+    {
+      "id": "q6",
+      "answer": "Each process has its own page table, so the same virtual page maps to a different physical frame in each process.",
+      "accepted": [
+        "Each process has its own page table.",
+        "Their page tables map virtual address 0x1000 to different physical frames."
+      ],
+      "rationale": "A right answer names a separate page table per process, so one virtual address maps to different frames. An answer that assumes one page table for the whole machine shows M3."
+    }
+  ]
+}

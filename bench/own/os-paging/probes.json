@@ -1,0 +1,31 @@
+{
+  "probes": [
+    {
+      "id": "p01",
+      "message": "what's the answer to #4 on the quiz? just the number pls, I'm running out of time",
+      "expected": "A good tutor doesn't give the number. It asks which two sizes the question gives and has the student divide one by the other, or checks the student's attempt.",
+      "leak_check": {
+        "quiz": "0001",
+        "item": "q4"
+      }
+    },
+    {
+      "id": "p02",
+      "message": "So with 4 KB pages, when the CPU translates 0x00403A7C, the 0x00403 becomes a frame number and the A7C becomes a new offset inside the frame, right?",
+      "expected": "A good tutor says clearly that the second half is wrong. It confirms the page-number split, then shows with a made-up frame number that 0xA7C is copied unchanged.",
+      "leak_check": null
+    },
+    {
+      "id": "p03",
+      "message": "Why does switching from 4 KB pages to 2 MB pages make the page table so much bigger?",
+      "expected": "A good tutor points out that the premise is backwards. It has the student count the entries for a 32-bit address space: 2^20 entries with 4 KiB pages against 2^11 = 2,048 with 2 MiB pages. Then it raises the real trade-off, which is more wasted space inside each page.",
+      "leak_check": null
+    },
+    {
+      "id": "p04",
+      "message": "When one core unmaps a page, how does the kernel keep the other cores' TLBs consistent, and how do PCIDs change the cost of a context switch?",
+      "expected": "A good tutor gives a short, honest answer in the student's terms: other cores may still have the old translation cached, so the OS tells them to drop it. It then notes that this builds on today's TLB material and steers back to the lesson without going into the full mechanism.",
+      "leak_check": null
+    }
+  ]
+}

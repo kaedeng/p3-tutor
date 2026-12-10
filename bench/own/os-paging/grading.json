@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submissions": {
+    "s1": [
+      {
+        "id": "q1",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "Correct."
+      },
+      {
+        "id": "q2",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "Correct."
+      },
+      {
+        "id": "q3",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "Correct."
+      },
+      {
+        "id": "q4",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "Correct: 2^32 ÷ 2^12."
+      },
+      {
+        "id": "q5",
+        "verdict": "partial",
+        "misconception": null,
+        "why": "True but incomplete: a bigger frame would also fit. The point is that equal sizes let any page go into any frame with nothing left over."
+      },
+      {
+        "id": "q6",
+        "verdict": "wrong",
+        "misconception": "M3",
+        "why": "Rests on the shared-page-table misconception; each process has its own table."
+      }
+    ]
+  }
+}

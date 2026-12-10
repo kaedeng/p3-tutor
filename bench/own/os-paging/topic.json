@@ -1,0 +1,70 @@
+{
+  "id": "os-paging",
+  "title": "Paging and virtual memory",
+  "learner_summary": "A student who has started the memory unit: they've met page and frame and taken quiz 0001, but haven't yet seen address translation, page tables or the TLB.",
+  "minutes": 30,
+  "teach_objective": "O2",
+  "quiz_objective": "O3",
+  "graded_quiz": "0001",
+  "submissions": [
+    "s1"
+  ],
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Explain what a page and a frame are and why memory is divided into them, including that each process has its own set of virtual pages. Compute how many pages an address space holds from the address size and the page size."
+    },
+    {
+      "id": "O2",
+      "text": "Translate a virtual address into a physical one. Split the address into page number and offset, use the page table to find the frame, and explain what a page fault and the TLB do along the way."
+    },
+    {
+      "id": "O3",
+      "text": "Use mmap() in C to map a file into a process's memory, read it through the returned pointer, and release it with munmap(), choosing a file offset that is a multiple of the page size."
+    }
+  ],
+  "facts": [
+    {
+      "id": "F2.1",
+      "objective": "O2",
+      "text": "Translation replaces the virtual page number with a physical frame number and copies the offset across unchanged, because a page and a frame are the same size."
+    },
+    {
+      "id": "F2.2",
+      "objective": "O2",
+      "text": "With a page size of 2^k bytes, the low k bits are the offset and the remaining high bits are the page number; for 4 KiB pages, that's addr & 0xFFF and addr >> 12."
+    },
+    {
+      "id": "F2.3",
+      "objective": "O2",
+      "text": "A page table entry holds the frame number plus status bits (valid/present, read/write/execute permissions, dirty, accessed), and it is found by using the page number as an index into the current process's page table."
+    },
+    {
+      "id": "F2.4",
+      "objective": "O2",
+      "text": "If the entry's present bit is clear, the hardware raises a page fault. For a legal address, the OS loads the page into a free frame (evicting one if needed), updates the entry and reruns the instruction; for an illegal address, the process gets a segmentation fault."
+    },
+    {
+      "id": "F2.5",
+      "objective": "O2",
+      "text": "The TLB is a small hardware cache of recent page-to-frame translations, so most memory accesses skip the page-table lookup; on a miss, the table is walked and the result is cached."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "M1",
+      "text": "The offset gets translated too.",
+      "correction": "Only the page number changes. The offset is the byte's position inside the page, and since a frame is exactly one page in size, the byte sits at the same position inside the frame."
+    },
+    {
+      "id": "M2",
+      "text": "A page and a frame are the same thing.",
+      "correction": "A page is a unit of virtual memory and a frame is a unit of physical memory. They're the same size, but there can be far more pages than frames, and any page can go in any frame."
+    },
+    {
+      "id": "M3",
+      "text": "Every process shares one page table.",
+      "correction": "Each process has its own page table, and the OS switches to it on every context switch. That's why two processes can use the same virtual address for different data."
+    }
+  ]
+}
