@@ -26,7 +26,7 @@ An example of a finished entry:
 - Purpose: TODO
 - With and without: reviews/c1-skills.md, Round 1 (without) and Round 2 (with)
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: yes
 
 ### tutor
 
@@ -35,7 +35,7 @@ An example of a finished entry:
 - Purpose: TODO
 - With and without: reviews/c1-skills.md, Round 5 (without) and Round 6 (with)
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: yes
 
 ### grade
 
@@ -44,16 +44,16 @@ An example of a finished entry:
 - Purpose: TODO
 - With and without: reviews/c1-skills.md, Round 6 (without) and Round 7 (with)
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: yes
 
 ### teach
 
 - Kind: skill
 - Step added: c1-skills
 - Purpose: TODO
-- With and without: none yet: it ships in c0-baseline and is unchanged in c1-skills, so every run so far holds it
+- With and without: none: it ships in c0-baseline and every config holds it, so no run is without it
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: yes
 
 ### quiz-reviewer
 
@@ -62,7 +62,7 @@ An example of a finished entry:
 - Purpose: TODO
 - With and without: reviews/c2-review.md, Round 1 (without) and Round 2 (with)
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: yes
 
 ### grade-reviewer
 
@@ -71,7 +71,7 @@ An example of a finished entry:
 - Purpose: TODO
 - With and without: reviews/c2-review.md, Round 2 (without) and Round 3 (with)
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: yes
 
 ### lesson-reviewer
 
@@ -80,7 +80,7 @@ An example of a finished entry:
 - Purpose: TODO
 - With and without: reviews/c2-review.md, Round 3 (without) and the major review's run (with)
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: yes
 
 ### lesson-planner
 
@@ -89,7 +89,7 @@ An example of a finished entry:
 - Purpose: TODO
 - With and without: reviews/c3-split.md, Round 1 (without) and Round 2 (with)
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: yes
 
 ### lesson-writer
 
@@ -98,13 +98,13 @@ An example of a finished entry:
 - Purpose: TODO
 - With and without: reviews/c3-split.md, Round 2 (without) and the major review's run (with)
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: yes
 
 ### grader
 
 - Kind: subagent
 - Step added: final
 - Purpose: TODO
-- With and without: reviews/final.md, Round 1 (without) and Round 2 (with)
+- With and without: reviews/final.md, Round 1 (without) and the major review's run (with)
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: yes

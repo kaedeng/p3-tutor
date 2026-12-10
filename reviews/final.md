@@ -143,11 +143,12 @@ like this piece is useless to me, i wouldn't need this example.
 
 ### Session 1
 
-**Date:** TODO
+**Date:** 12/9/2026
 
 **Topic:** os-paging page replacement with fifo and lru
-
-
+I asked for a 10 min lesson on fifo and lru page replacement.
+The tutor helped in like the lru table and showing what happens to the lru on faults or hits.
+the tutor kind of created a pointless graph that isn't really that helpful, the fifo vs lru figure 1.
 
 ### Session 2
 
@@ -171,6 +172,8 @@ TODO
 
   - c0-baseline: bench/runs/c0-baseline/20261210-054210-os-paging-m30-r1
   - final: bench/runs/final/20261210-054706-os-paging-m30-r1
+
+final had a new fail in p02 because it never properly showed using a fake frame number that 0xA7C is copied and unchanged.
 
 ### TODO: your second test topic's id
 

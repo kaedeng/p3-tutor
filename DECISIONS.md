@@ -77,8 +77,8 @@ yeah the lesson got better, but tokens increased about 900k, so 2.1x. total pric
 Which components did `final` keep and which did it drop, and what rule did you use to decide?
 Then name one change anywhere on the ladder that did not pay off: what you expected, what you measured, and what you did about it.
 
-TODO: your answer to prompt 4.
-
+all the components in final were kept, nothing was really dropped.
+keeping the grade reviewer probably didn't pay off, since tokens went from 287k to 780k, which is 2.7x, and the verdict and misconception score stayed at 1.00, so its effectively useless. I expected it to hold feedback explanations to only one sentence, but it doesn't seem to work. at the end, i kept it in final anyways.
 ---
 
 ## 5. The ablation
@@ -87,7 +87,8 @@ Which component did you remove, and what did you predict would happen to quality
 Then the result, with the numbers of the ablation's run beside `final`'s, and what one run lets you claim and what it does not.
 
 prediction: removing lesson-planner. i suspect it will revert to having the stuff i dont like, such as the mix-ups part or the length itself being too long.
-
+result: the lesson didnt get longer, it still landed in my range, and removing the planner didnt save tokens, it somehow used more.
+One run lets me claim that only this run without the planner was not longer and not costlier per run than i expected, it can't separate the planner's effects from different runs, with only one run.
 ---
 
 ## 6. Your blind picks against your open reviews
@@ -96,7 +97,7 @@ You reviewed `final` openly, knowing you built it, and then compared it with `c0
 Give the blind tally for each job, and say where it agreed with your open reviews and where it did not.
 Where they disagreed, say what you think happened.
 
-TODO: your answer to prompt 6.
+
 
 ---
 

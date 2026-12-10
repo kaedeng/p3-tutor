@@ -1,0 +1,45 @@
+{
+  "id": "0002",
+  "objective": "O2",
+  "title": "FIFO and LRU page replacement",
+  "items": [
+    {
+      "id": "q1",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "How many page faults does FIFO produce on this reference string?\n- 3 frames, empty at the start\n- reference string: 1, 2, 3, 1, 4, 1, 5, 2, 1, 3\n- the first load of each page counts as a fault",
+      "unit": "faults"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "What does LRU look at to choose which page to evict?",
+      "options": [
+        {"id": "a", "text": "When each page will be referenced next"},
+        {"id": "b", "text": "The time each page was first loaded"},
+        {"id": "c", "text": "The time each page was last referenced"},
+        {"id": "d", "text": "How many times each page has been referenced"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "How many page faults does LRU produce on this reference string?\n- 3 frames, empty at the start\n- reference string: 3, 1, 4, 3, 2, 3, 5, 1, 3, 4\n- the first load of each page counts as a fault",
+      "unit": "faults"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "Why can FIFO produce more page faults with 4 frames than with 3 on the same reference string?",
+      "options": [
+        {"id": "a", "text": "Its extra frame adds a compulsory miss at the start"},
+        {"id": "b", "text": "Its 4 frames can lack a page its 3 frames hold"},
+        {"id": "c", "text": "Its hits move a page to the back of its queue"},
+        {"id": "d", "text": "Its longer queue takes more time to scan on a fault"}
+      ]
+    }
+  ]
+}

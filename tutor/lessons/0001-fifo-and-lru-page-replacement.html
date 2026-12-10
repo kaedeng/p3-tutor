@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="10">
+  <meta name="p3-objective" content="O2">
+  <title>FIFO and LRU page replacement</title>
+  <style>
+    :root {
+      --bg: #fffdf8;
+      --text: #1f1d1a;
+      --muted: #6b665e;
+      --rule: #e4dfd4;
+      --accent: #9a4517;
+      --accent-soft: #f7ede4;
+      --warn: #8c2f39;
+      --warn-soft: #f9eaec;
+      --ok: #2f6b3a;
+      --ok-soft: #e7f2e9;
+      --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614;
+        --text: #e9e5dc;
+        --muted: #a49e93;
+        --rule: #36332e;
+        --accent: #eaa77a;
+        --accent-soft: #2c231d;
+        --warn: #f0a3ac;
+        --warn-soft: #2f1f22;
+        --ok: #9fd3a8;
+        --ok-soft: #1c2a1f;
+        --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 19px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.6; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    p, li { hyphens: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 2.1rem; margin: 0.25rem 0 1rem; }
+    h2 { font-size: 1.45rem; margin: 3rem 0 0.75rem; }
+    h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
+    .kicker, .label, .meta, .section-time, figcaption, summary, th, nav.toc, footer.closing {
+      font-family: var(--sans);
+    }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .lead { font-size: 1.15rem; }
+    dfn { font-style: normal; font-weight: 600; }
+    aside.note { font-size: 0.9rem; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 1rem; margin: 1.25rem 0; }
+    .box { border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .box > :first-child { margin-top: 0; }
+    .box > :last-child { margin-bottom: 0; }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .worked { border: 1px solid var(--rule); }
+    .summary { border: 1px solid var(--rule); }
+    figure { margin: 2rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1.5rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    table.trace td { font-family: var(--mono); }
+    table.trace tfoot td { font-weight: 700; }
+    p.legend { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); margin: -1rem 0 1.5rem; }
+    code, pre { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; }
+    pre { padding: 1rem; overflow-x: auto; line-height: 1.45; }
+    pre code { padding: 0; background: none; font-size: 1em; }
+    .check { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .check .label { color: var(--accent); }
+    .check p { margin: 0.25rem 0; }
+    .feedback { font-size: 0.95rem; margin: 0.6rem 0 0; }
+    .feedback:empty { margin: 0; }
+    details { margin-top: 0.75rem; }
+    summary { font-size: 0.85rem; color: var(--accent); cursor: pointer; }
+    details > :not(summary) { margin: 0.5rem 0 0; }
+    .go-further li { margin-bottom: 0.6rem; }
+    footer.closing { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+    @media (max-width: 32rem) {
+      html { font-size: 17px; }
+      h1 { font-size: 1.75rem; }
+      main { padding-top: 2rem; }
+    }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2;
+              --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 11.5pt; }
+      main { max-width: none; padding: 0; }
+      nav.toc { display: none; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      .box, .check, figure, table, pre { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="kicker">Lesson 1, 10 minutes</div>
+    <h1>FIFO and LRU page replacement</h1>
+    <p class="lead">By the end of this lesson you can count FIFO and LRU page faults by hand and say why the counts differ.</p>
+    <p>You will trace two policies on one reference string and then find a case where more memory makes FIFO worse.</p>
+  </header>
+
+  <section id="warm-up">
+    <h2>Warm-up</h2>
+    <div class="check">
+      <span class="label">Recall</span>
+      <p>A cache holds 3 entries and all are full. A request misses. What must happen before the new entry goes in, and what decides which entry leaves?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>One entry is evicted. The replacement policy decides which one.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="pages-as-cache">
+    <h2>Memory as a cache of pages</h2>
+    <p>Example: 3 <dfn>frames</dfn>, references 0 1 2 0.
+      A frame is a slot in RAM that holds one page.</p>
+    <table class="trace">
+      <thead><tr><th>Reference</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td>fault, load</td></tr>
+        <tr><td>1</td><td>fault, load</td></tr>
+        <tr><td>2</td><td>fault, load</td></tr>
+        <tr><td>0</td><td>hit</td></tr>
+      </tbody>
+    </table>
+    <p>A reference to a page in a frame is a hit.
+      A reference to a page not in a frame is a <dfn>page fault</dfn>.
+      So the first three references fault and the fourth hits.
+      The first three faults evict nothing, as the frames are not full.
+      The policy first matters when a fault finds every frame full.</p>
+    <p>A <dfn>reference string</dfn> is the list of pages a program touches, in order.</p>
+    <p>When a fault happens and every frame is full, the OS must evict a page.
+      The <dfn>replacement policy</dfn> chooses which one, aiming for the fewest faults.
+      The best possible policy, OPT, evicts the page used furthest in the future.
+      It needs the future, so it is only a yardstick (<a href="https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf">OSTEP 22.1</a>).</p>
+    <div class="check">
+      <span class="label">Check yourself</span>
+      <p>Why can an OS not run OPT?</p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>It would need to know future references.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="fifo">
+    <h2>FIFO</h2>
+    <p>Example: 3 frames, references 0 1 2 0 1 3.
+      FIFO keeps the loaded pages in a queue.</p>
+    <table class="trace">
+      <thead><tr><th>Reference</th><th>Result</th><th>Queue, front first</th></tr></thead>
+      <tbody>
+        <tr><td>0 1 2</td><td>3 faults</td><td>0,1,2</td></tr>
+        <tr><td>0</td><td>hit</td><td>0,1,2</td></tr>
+        <tr><td>1</td><td>hit</td><td>0,1,2</td></tr>
+        <tr><td>3</td><td>fault</td><td>1,2,3</td></tr>
+      </tbody>
+    </table>
+    <p>The first three references load 0, 1 and 2 into the queue, oldest at the front.
+      The hits on 0 and 1 leave the queue unchanged.
+      At the fault on 3 the front is 0.
+      So FIFO evicts 0, though 0 was used two accesses ago.</p>
+    <p><dfn>FIFO</dfn> means first in, first out.
+      On a fault with full frames it evicts the page at the front, the one loaded longest ago (<a href="https://cseweb.ucsd.edu/classes/fa26/cse120-001/lectures/replace.pdf">UCSD slide 11</a>).
+      It is simple, but it ignores whether a page is still in use (<a href="https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf">OSTEP 22.3</a>).</p>
+    <div class="check">
+      <span class="label">Check yourself</span>
+      <p>Frames hold 4 5 6 in load order. You reference 4 (a hit) and then 7. Which page does FIFO evict?</p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Page 4. The hit did not move it, because FIFO goes by load time only.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="lru">
+    <h2>LRU</h2>
+    <p>Example: same references, 3 frames.
+      The list runs from least to most recently used.</p>
+    <table class="trace">
+      <thead><tr><th>Reference</th><th>Result</th><th>Least to most recent</th></tr></thead>
+      <tbody>
+        <tr><td>0 1 2</td><td>3 faults</td><td>0,1,2</td></tr>
+        <tr><td>0</td><td>hit</td><td>1,2,0</td></tr>
+        <tr><td>1</td><td>hit</td><td>2,0,1</td></tr>
+        <tr><td>3</td><td>fault</td><td>0,1,3</td></tr>
+      </tbody>
+    </table>
+    <p>The hits on 0 and 1 each move that page to the most recent end.
+      At the fault on 3 the least recent page is 2, so LRU evicts 2.
+      FIFO evicted 0 here.
+      LRU kept 0 because the hit moved it.</p>
+    <p><dfn>LRU</dfn> means least recently used.
+      It evicts the page that has gone unused the longest (<a href="https://cseweb.ucsd.edu/classes/fa26/cse120-001/lectures/replace.pdf">UCSD slide 12</a>).
+      Every access, hit or miss, makes that page the most recent.
+      It relies on locality: a page used recently is likely to be used again soon (<a href="https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf">OSTEP 22.5</a>).</p>
+    <div class="check">
+      <span class="label">Check yourself</span>
+      <p>Pages from least recent to most recent: 4 5 6. You reference 4 and then 7. Which page does LRU evict?</p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Page 5. The hit on 4 made 4 the most recent page, so 5 is now the least recent.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="both">
+    <h2>Worked example: both policies on one trace</h2>
+    <p>Trace: 0 1 2 0 1 3 0 3 1 2 1 on 3 frames (OSTEP <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf">figures 22.2 and 22.5</a>).</p>
+    <table class="trace">
+      <thead><tr><th>Access</th><th>FIFO, oldest first</th><th>LRU, least recent first</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td>F 0</td><td>F 0</td></tr>
+        <tr><td>1</td><td>F 0,1</td><td>F 0,1</td></tr>
+        <tr><td>2</td><td>F 0,1,2</td><td>F 0,1,2</td></tr>
+        <tr><td>0</td><td>H 0,1,2</td><td>H 1,2,0</td></tr>
+        <tr><td>1</td><td>H 0,1,2</td><td>H 2,0,1</td></tr>
+        <tr><td>3</td><td>F 1,2,3</td><td>F 0,1,3</td></tr>
+        <tr><td>0</td><td>F 2,3,0</td><td>H 1,3,0</td></tr>
+        <tr><td>3</td><td>H 2,3,0</td><td>H 1,0,3</td></tr>
+        <tr><td>1</td><td>F 3,0,1</td><td>H 0,3,1</td></tr>
+        <tr><td>2</td><td>F 0,1,2</td><td>F 3,1,2</td></tr>
+        <tr><td>1</td><td>H 0,1,2</td><td>H 3,2,1</td></tr>
+      </tbody>
+      <tfoot><tr><td>Faults</td><td>7</td><td>5</td></tr></tfoot>
+    </table>
+    <p class="legend">F: fault. H: hit.</p>
+    <p>At access 6 FIFO evicts 0 because it was loaded first, though 0 is still in use.
+      LRU evicts 2 because 0 and 1 were used more recently.
+      At access 7 FIFO faults on 0 at once and evicts 1, while LRU hits.
+      After a hit on 3, FIFO faults on 1 and evicts 2.
+      Then it faults on 2 and evicts 3.
+      LRU hits on 3 and 1 and faults only on 2, where it evicts 0, the least recent.
+      LRU looks at recent use, which programs tend to repeat, so it usually faults less.</p>
+  </section>
+
+  <section id="try-it">
+    <h2>Try it: FIFO with 3 and with 4 frames</h2>
+    <p>Use the references 1 2 3 4 1 2 5 1 2 3 4 5.
+      Count the FIFO faults with 3 frames and then with 4 frames.
+      Write out the queue after every access, as in the FIFO section.
+      Then say what you notice.</p>
+    <div class="check">
+      <span class="label">Your turn</span>
+      <details>
+        <summary>Show the answer</summary>
+        <p>3 frames: faults on 1 2 3 4 1 2 5 3 4, so 9 faults.</p>
+        <p>4 frames: faults on 1 2 3 4 5 1 2 3 4 5, so 10 faults.</p>
+        <p>With 4 frames only the second 1 and the second 2 hit.</p>
+        <p>More frames gave more faults.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="belady">
+    <h2>Why more frames can hurt FIFO but never LRU</h2>
+    <p>Your count shows <dfn>Belady's anomaly</dfn>: more frames, yet more faults.
+      FIFO can do this (<a href="https://cseweb.ucsd.edu/classes/fa26/cse120-001/lectures/replace.pdf">UCSD slide 11</a>).
+      LRU cannot (<a href="https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf">OSTEP 22.3</a>).</p>
+    <figure>
+      <svg viewBox="0 0 640 230" role="img" aria-labelledby="fig1-title">
+        <title id="fig1-title">Bar chart of faults on the string 1 2 3 4 1 2 5 1 2 3 4 5. FIFO has 9 faults with 3 frames and 10 with 4 frames. LRU has 10 with 3 frames and 8 with 4 frames.</title>
+        <line x1="40" y1="190" x2="600" y2="190" stroke="currentColor" stroke-width="1.5"/>
+        <g stroke="currentColor" stroke-width="1.5">
+          <rect x="60" y="46" width="80" height="144" fill="none"/>
+          <rect x="400" y="30" width="80" height="160" fill="none"/>
+          <rect x="262" y="60" width="18" height="18" fill="none"/>
+        </g>
+        <g style="fill: var(--accent)">
+          <rect x="150" y="30" width="80" height="160"/>
+          <rect x="490" y="62" width="80" height="128"/>
+          <rect x="262" y="90" width="18" height="18"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="20" text-anchor="middle">
+          <text x="100" y="38">9</text>
+          <text x="190" y="22">10</text>
+          <text x="440" y="22">10</text>
+          <text x="530" y="54">8</text>
+          <text x="145" y="218">FIFO</text>
+          <text x="485" y="218">LRU</text>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18">
+          <text x="288" y="75">3 frames</text>
+          <text x="288" y="105">4 frames</text>
+        </g>
+      </svg>
+      <figcaption>Figure 1. FIFO rises from 9 to 10 faults while LRU falls from 10 to 8.</figcaption>
+    </figure>
+    <p>The reason is the <dfn>stack property</dfn>: every page held with N frames is also held with N+1 frames (<a href="https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf">OSTEP 22.3</a>).
+      LRU has it.
+      Its pages are the most recent ones, and the 3 most recent are always among the 4 most recent.
+      FIFO keeps pages by load time, so more frames can mean a different set, not a bigger one.</p>
+    <p>LRU is not always better: with 3 frames it gets 10 faults against FIFO's 9.
+      It wins on programs with locality, not on every string.</p>
+    <div class="check">
+      <span class="label">Check yourself</span>
+      <p>LRU gets 10 faults with 3 frames here. Could 4 frames give more than 10? Why?</p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>No. The 4-frame set always contains the 3-frame set, so no hit is lost. Here it gets 8 faults.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="summary">
+    <h2>Summary and further sources</h2>
+    <div class="box summary">
+      <ul>
+        <li>A fault with full frames forces an eviction, and the policy chooses the victim.</li>
+        <li>FIFO evicts the oldest load and ignores hits. LRU evicts the page unused longest, and every access makes a page most recent.</li>
+        <li>LRU has the stack property and FIFO does not. So of the two, only FIFO can show Belady's anomaly.</li>
+      </ul>
+    </div>
+    <ul class="go-further">
+      <li><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf">OSTEP chapter 22, "Beyond Physical Memory: Policies"</a>: the primary source.</li>
+      <li><a href="https://cseweb.ucsd.edu/classes/fa26/cse120-001/lectures/replace.pdf">UCSD CSE 120 Fall 2026, Lecture 11, "Page Replacement"</a>: the lecture slides.</li>
+    </ul>
+  </section>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask me in the chat.</p>
+    <p>A short quiz on this lesson is ready (quiz 0002): ask me for it when you want to check what stuck.</p>
+  </footer>
+
+</main>
+<script>
+  // Practice checks: mark the chosen option and explain it at once.
+  document.querySelectorAll("[data-check]").forEach(function (box) {
+    var buttons = box.querySelectorAll("button[data-correct]");
+    var out = box.querySelector(".feedback");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+        var right = button.getAttribute("data-correct") === "true";
+        button.classList.add(right ? "right" : "wrong");
+        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (button.getAttribute("data-why") || ""); }
+      });
+    });
+  });
+</script>
+</body>
+</html>
