@@ -97,7 +97,12 @@ You reviewed `final` openly, knowing you built it, and then compared it with `c0
 Give the blind tally for each job, and say where it agreed with your open reviews and where it did not.
 Where they disagreed, say what you think happened.
 
+- teach: 1 to 1
+- quiz: final 2, c0-baseline 0
+- grade: final 19, c0-baseline 5
+- tutor: final 12, c0-baseline 0
 
+Some of the grade ones had just oneliners from the final, which i really didn't like. the rest was good, i liked the shorter concice outputs of final.
 
 ---
 
@@ -107,7 +112,7 @@ You tuned the tutor on the shared topic only.
 On your test topic, did `final` still beat `c0-baseline`, and was the gain smaller, the same, or larger than on the shared topic?
 Give one number or one quote from each config's output on it.
 
-TODO: your answer to prompt 7.
+final won only on teach facts (0.92 against 0.83) and everything else was aboout equal.
 
 ---
 
@@ -117,7 +122,7 @@ The bench's judge scored your lessons' facts and your tutor's replies.
 Label ten of the items it judged yourself, before you look at its verdicts.
 On how many of the ten did you agree with it, and what was one disagreement about?
 
-TODO: your answer to prompt 8.
+I agreed with 8/10 items, but 1 of them had the an explanation i thought was satisfactory, but the judge said that it "never says the storage is outside the model in a concrete way, such as a file or database," which i thought wasn't as important as the idea itself.
 
 ---
 
@@ -127,4 +132,4 @@ What you tried, what it showed, and the one number that says so.
 For the length study, give the outcome your `PREREG.md` rule points to.
 If you did not take a stretch, write "No stretch."
 
-TODO: your answer to prompt 9.
+No stretch.
