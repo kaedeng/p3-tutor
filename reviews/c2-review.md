@@ -57,7 +57,7 @@ for the step 1 run, i dont really need anything extra like the "a common mixup" 
 - Why: Step 1's lesson had two "A common mix-up" boxes, which the shipped lesson guide asks for, so a lesson-reviewer subagent now checks every draft lesson for mix-up asides and guesses about the learner's thinking and has each cut replaced with explanation, examples or practice so the lesson keeps its length, and the teach skill skips the guide's misconceptions part, sends the reviewer every draft lesson, and fixes its findings for at most two reviews.
 ## Major review
 
-**Run:** bench/runs/c2-review/TODO
+**Run:** bench/runs/c2-review/20261210-033756-agent-architecture-m30-r1
 
 **Live tries:**
 

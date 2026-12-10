@@ -53,7 +53,8 @@ In `c2-review` you put reviewers on teach, quiz and grade.
 Which loop earned its cost and which did not?
 For each of the two, give what it cost in tokens against `c1-skills` and one thing its reviewer caught, or say that it caught nothing.
 
-TODO: your answer to prompt 2.
+i think reviewers on teach was nice it caught some things i didnt like, but quiz and grade both costed a lot for only shortening the model's responses.
+
 
 ---
 
