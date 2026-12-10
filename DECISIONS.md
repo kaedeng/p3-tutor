@@ -53,8 +53,12 @@ In `c2-review` you put reviewers on teach, quiz and grade.
 Which loop earned its cost and which did not?
 For each of the two, give what it cost in tokens against `c1-skills` and one thing its reviewer caught, or say that it caught nothing.
 
-i think reviewers on teach was nice it caught some things i didnt like, but quiz and grade both costed a lot for only shortening the model's responses.
-
+i think reviewers on lesson was nice it caught some things i didnt like (ex. It removed the mix-up boxes and added part-by-part explanations), but grade costed a lot for only shortening the model's responses.
+grade costed 500k extra tokens than before, a 2.7x increase, and lesson costed 155k more tokens than before, only a 1.2x increase.
+one thing lesson caught was, as mentioned before, the mix-up boxes that i didnt like, it replaced it with part-by-part explanations.
+one thing that grade caught was in s2
+- "Work on what your program must handle around the model: running the tools, describing them, and stopping the loop."
+  → "Work on how your program should stop an agent that is stuck repeating itself. Next step: what should your program report when the agent hits its step limit?"
 
 ---
 
