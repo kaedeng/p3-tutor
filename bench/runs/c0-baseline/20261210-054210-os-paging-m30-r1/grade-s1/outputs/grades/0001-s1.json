@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: a page is a fixed-size block of a process's virtual address space, meaning the range of addresses the program gets to use. The matching block of physical RAM is called a frame."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: they're the same size, but a page is virtual and a frame is physical. Think of a page as a sheet of content and a frame as a slot in real memory that can hold it."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. A program that needs three pages can use any three free frames, even if they're scattered across RAM, so the OS doesn't have to find one big unbroken gap."
+    },
+    {
+      "id": "q4",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: there are 2^32 byte addresses and each page covers 2^12 of them, so you get 2^32 / 2^12 = 2^20 = 1,048,576 pages. You'll use this same split between page size and address size when you translate addresses."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "It's true that a page has to fit in a frame, but that doesn't explain why the sizes must be exactly equal: a 4 KiB page would also fit in an 8 KiB frame, wasting half of it. The full reason is that equal sizes let any page go into any free frame with no space left over. A complete answer: \"So any page fits exactly into any free frame.\""
+    },
+    {
+      "id": "q6",
+      "verdict": "wrong",
+      "misconception": "M3",
+      "feedback": "Both programs can use address 0x1000 at the same time, because each process has its own page table (the OS's lookup list saying which frame holds each of that process's pages). For example, program A's table might send 0x1000 to frame 5 while program B's sends it to frame 9, so they never touch each other's data and neither has to change its address. One shared table for the whole machine is an easy thing to picture since there's only one RAM, but the tables are per process."
+    }
+  ],
+  "summary": "You have the basics of pages and frames: what each one is, why memory is split into fixed-size pages, and how to count the pages in an address space. In q5, add the missing half: equal size means any page fits any free frame with nothing wasted. The main thing to fix is q6: there isn't one page table for the whole machine, each process has its own, so the same virtual address can lead to different places in RAM. You hadn't been taught page tables yet, so make them your next step: ask for a short lesson on how a page table translates an address."
+}

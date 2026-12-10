@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: address translation</title>
+  <style>
+    :root { --bg: #fffdf8; --text: #1f1d1a; --rule: #e4dfd4; --accent: #9a4517; --code-bg: #f3efe6; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #171614; --text: #e9e5dc; --rule: #36332e; --accent: #eaa77a; --code-bg: #23211e; } }
+    body { max-width: 40rem; margin: 0 auto; padding: 2rem 1.25rem; background: var(--bg); color: var(--text); font-family: Charter, Cambria, Georgia, serif; line-height: 1.5; }
+    h2 { font-size: 1.15rem; color: var(--accent); margin-top: 1.5rem; }
+    pre { background: var(--code-bg); padding: 0.8rem; border-radius: 4px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; vertical-align: top; padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--rule); }
+    a { color: var(--accent); }
+    @media print { :root { --bg: #fff; --text: #000; --accent: #000; --code-bg: #f2f2f2; } }
+  </style>
+</head>
+<body>
+  <h1>Address translation</h1>
+
+  <h2>Split, look up, join</h2>
+  <pre>page number      = virtual address ÷ page size   (whole part)
+offset           = virtual address mod page size
+frame number     = page_table[page number]
+physical address = frame number × page size + offset</pre>
+  <p>The offset never changes. With 4 KiB pages it is 12 bits, the last 3 hex digits: <code>0x3A7F</code> is page <code>0x3</code>, offset <code>0xA7F</code>; if page 3 is in frame 9, the result is <code>0x9A7F</code>.</p>
+
+  <h2>What can happen</h2>
+  <table>
+    <tr><th>Situation</th><th>Result</th></tr>
+    <tr><td>TLB hit</td><td>Frame comes from the TLB; page table not read</td></tr>
+    <tr><td>TLB miss, page present</td><td>Frame comes from the page table; TLB updated</td></tr>
+    <tr><td>Valid, not present</td><td>Page fault: OS finds a frame, loads the page, updates the table, restarts the instruction</td></tr>
+    <tr><td>Not valid</td><td>Segmentation fault</td></tr>
+  </table>
+
+  <h2>Words</h2>
+  <table>
+    <tr><td><strong>Page / frame</strong></td><td>Same-sized blocks of virtual / physical memory</td></tr>
+    <tr><td><strong>Page table</strong></td><td>Per-process map from page number to frame number</td></tr>
+    <tr><td><strong>TLB</strong></td><td>Small, fast cache of recent translations (not of data)</td></tr>
+  </table>
+
+  <p><a href="../lessons/0001-address-translation.html">Back to the lesson</a></p>
+</body>
+</html>

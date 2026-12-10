@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 18815,
+  "stop_reason": "end_turn",
+  "session_id": "7b2f48a9-90bd-4c40-8902-01d868cdd190",
+  "total_cost_usd": 0.1351279,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 24813,
+    "cache_read_input_tokens": 168859,
+    "output_tokens": 1897,
+    "output_tokens_details": {
+      "thinking_tokens": 455
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 24813,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 416,
+        "cache_read_input_tokens": 41645,
+        "cache_creation_input_tokens": 736,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 736
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 1897,
+      "cacheReadInputTokens": 168859,
+      "cacheCreationInputTokens": 24813,
+      "webSearchRequests": 0,
+      "costUSD": 0.1351279,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 455,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24813,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Half right: `0x00403` does get swapped for a frame number, but `A7C` isn't new. **The offset is copied across unchanged.**\n\n`0x00403A7C` splits like this:\n\n- `0x00403` is the **virtual page number**: which page the address is in.\n- `A7C` is the **offset**: how far into that page the byte is.\n\nThe CPU looks up page `0x00403` in the **page table**, the process's list of which frame holds each page. Say the table says page `0x00403` is in frame `0x001F2` (a number I made up):\n\n| | page / frame number | offset |\n|---|---|---|\n| virtual address | `00403` | `A7C` |\n| physical address | `001F2` | `A7C` |\n\nSo the physical address is `0x001F2A7C`.\n\nIt's like moving a whole book to a different shelf slot. The book's location changes, but a word that was on line 40 is still on line 40. A page goes into a frame as one intact block, so every byte keeps its position inside it.\n\nThe offset is three hex digits because those cover `000` to `FFF`, which is 4,096 positions, one for each byte in a 4 KB page.\n\nYour turn: if page `0x00007` is in frame `0x0003A`, what physical address does virtual address `0x00007C15` translate to?",
+  "ttft_ms": 1946,
+  "type": "result",
+  "duration_ms": 18971,
+  "uuid": "12db2906-e494-47b1-9d9d-2fb60180020c",
+  "ttft_stream_ms": 1498,
+  "time_to_request_ms": 43,
+  "first_content_frame_ms": 1498,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 1897,
+      "cacheReadInputTokens": 168859,
+      "cacheCreationInputTokens": 24813,
+      "webSearchRequests": 0,
+      "costUSD": 0.1351279,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 455,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24813,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-20T18:21:24.227Z",
+  "written_at": "2026-12-10T05:42:43.557Z"
+}

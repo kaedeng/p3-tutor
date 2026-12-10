@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory",
+  "items": [
+    {
+      "id": "q1",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Your assistant's first model call sends a 500-token system prompt, 300 tokens of tool definitions and a 50-token question. The model replies with a 30-token tool request, and the tool returns a 120-token result. The program then makes a second call that includes all of this. How many input tokens do the two calls use in total?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Within one chat, your assistant makes several model calls. Which one keeps the conversation history from one call to the next: the model or your program?"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Tuesday a student tells your assistant they are left-handed. In a new chat on Thursday, the assistant has no idea. Which change fixes this?",
+      "options": [
+        {"id": "a", "text": "Switch to a model with a much larger context window"},
+        {"id": "b", "text": "Tell the model in its system prompt to remember everything"},
+        {"id": "c", "text": "Save the fact in a database and load it later"},
+        {"id": "d", "text": "Compact each chat more often so that details last longer"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A chat with your assistant has grown very long, and your program is about to compact it. Which item is most important to carry into the summary?",
+      "options": [
+        {"id": "a", "text": "Full text of every manual page the assistant has fetched"},
+        {"id": "b", "text": "The student's still unanswered question about which material to use"},
+        {"id": "c", "text": "Raw output from every calendar check run during the chat"},
+        {"id": "d", "text": "The exact wording of each greeting exchanged at the start"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Your makerspace adds twenty long machine manuals, and any one question needs only a page or two. What is the three-letter abbreviation for the technique of fetching the relevant pages and passing them into the context window for the model to answer from?"
+    }
+  ]
+}

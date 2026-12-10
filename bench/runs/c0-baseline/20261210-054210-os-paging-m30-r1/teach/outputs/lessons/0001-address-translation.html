@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="30">
+  <meta name="p3-objective" content="O2">
+  <title>Address translation: from virtual address to physical address</title>
+  <style>
+    :root {
+      --bg: #fffdf8; --text: #1f1d1a; --muted: #6b665e; --rule: #e4dfd4;
+      --accent: #9a4517; --accent-soft: #f7ede4; --warn: #8c2f39; --warn-soft: #f9eaec;
+      --ok: #2f6b3a; --ok-soft: #e7f2e9; --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e;
+        --accent: #eaa77a; --accent-soft: #2c231d; --warn: #f0a3ac; --warn-soft: #2f1f22;
+        --ok: #9fd3a8; --ok-soft: #1c2a1f; --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 19px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.6; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    p, li { hyphens: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 2.1rem; margin: 0.25rem 0 1rem; }
+    h2 { font-size: 1.45rem; margin: 3rem 0 0.75rem; }
+    h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
+    .kicker, .label, .meta, .section-time, figcaption, summary, th, nav.toc, footer.closing { font-family: var(--sans); }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .lead { font-size: 1.15rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.85rem; color: var(--muted);
+            border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.5rem 0; margin: 1.5rem 0; }
+    nav.toc { font-size: 0.9rem; margin: 1.5rem 0 2rem; }
+    nav.toc ol { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+    .section-time { font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 0.4rem; white-space: nowrap; }
+    dfn { font-style: normal; font-weight: 600; }
+    aside.note { font-size: 0.9rem; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 1rem; margin: 1.25rem 0; }
+    .box { border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .box > :first-child { margin-top: 0; }
+    .box > :last-child { margin-bottom: 0; }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .mission { background: var(--accent-soft); }
+    .mission .label { color: var(--accent); }
+    .misconception { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+    .misconception .label { color: var(--warn); }
+    .worked, .summary { border: 1px solid var(--rule); }
+    .worked ol { padding-left: 1.3rem; }
+    figure { margin: 2rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1.5rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    code, pre { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; }
+    pre { padding: 1rem; overflow-x: auto; line-height: 1.45; }
+    pre code { padding: 0; background: none; font-size: 1em; }
+    .check { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .check .label { color: var(--accent); }
+    .check p { margin: 0.25rem 0; }
+    .choices { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.5rem; }
+    .choices button { width: 100%; text-align: left; font: inherit; font-size: 0.95rem; color: inherit; background: transparent;
+                      border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 0.8rem; cursor: pointer; }
+    .choices button:hover { border-color: var(--accent); }
+    .choices button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .choices button.right { border-color: var(--ok); background: var(--ok-soft); }
+    .choices button.wrong { border-color: var(--warn); background: var(--warn-soft); }
+    .feedback { font-size: 0.95rem; margin: 0.6rem 0 0; }
+    .feedback:empty { margin: 0; }
+    details { margin-top: 0.75rem; }
+    summary { font-size: 0.85rem; color: var(--accent); cursor: pointer; }
+    details > :not(summary) { margin: 0.5rem 0 0; }
+    .go-further li { margin-bottom: 0.6rem; }
+    footer.closing { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+    @media (max-width: 32rem) { html { font-size: 17px; } h1 { font-size: 1.75rem; } main { padding-top: 2rem; } }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2;
+              --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 11.5pt; }
+      main { max-width: none; padding: 0; }
+      nav.toc { display: none; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      .box, .check, figure, table, pre { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+<header>
+  <div class="kicker">Lesson 1 &middot; 30 minutes</div>
+  <h1>Address translation: from virtual address to physical address</h1>
+  <p class="lead">By the end of this lesson you can take a virtual address and a page table, work out the physical address by hand, and say what the TLB and a page fault do along the way.</p>
+  <div class="meta">
+    <span>Objective O2: translate a virtual address into a physical one</span>
+    <span>About 30 minutes</span>
+    <span>Builds on: pages and frames</span>
+  </div>
+  <div class="box mission">
+    <span class="label">Why this matters for you</span>
+    <p>Translation problems are exactly this procedure done by hand. It also sets you up for <code>mmap()</code>, where you ask for a new range of virtual addresses and read a file through them.</p>
+  </div>
+</header>
+
+<nav class="toc" aria-label="In this lesson">
+  <strong>In this lesson</strong>
+  <ol>
+    <li><a href="#warm-up">Warm-up</a></li>
+    <li><a href="#s1">A translation you can do in your head</a></li>
+    <li><a href="#s2">Splitting a real address</a></li>
+    <li><a href="#s3">The page table</a></li>
+    <li><a href="#s4">The TLB: remembering recent answers</a></li>
+    <li><a href="#s5">Page faults: when the page isn't in RAM</a></li>
+    <li><a href="#practice">The whole path, worked and practised</a></li>
+    <li><a href="#summary">Summary</a></li>
+    <li><a href="#further">Go further</a></li>
+  </ol>
+</nav>
+
+<section id="warm-up">
+  <h2>Warm-up <span class="section-time">2 min</span></h2>
+  <p>Answer from memory before you open the answers. These are the three tools you'll need today.</p>
+
+  <div class="check">
+    <span class="label">Recall 1</span>
+    <p>4 KiB is 4,096 bytes. What power of 2 is that?</p>
+    <details>
+      <summary>Check your answer</summary>
+      <p>2<sup>12</sup>. So you need exactly 12 bits to number every byte inside a 4 KiB block, from 0 to 4,095.</p>
+    </details>
+  </div>
+
+  <div class="check">
+    <span class="label">Recall 2</span>
+    <p>How many bits does one hexadecimal digit stand for?</p>
+    <details>
+      <summary>Check your answer</summary>
+      <p>Four. So 12 bits is exactly three hex digits. This will save you a lot of arithmetic.</p>
+    </details>
+  </div>
+
+  <div class="check">
+    <span class="label">Recall 3, from the processes unit</span>
+    <p>When the OS switches from one process to another, what does it have to do so the first one can carry on later?</p>
+    <details>
+      <summary>Check your answer</summary>
+      <p>Save its state, such as the program counter and registers, and restore the other process's state. Today you'll see that the switch also has to change which address mapping is in use.</p>
+    </details>
+  </div>
+</section>
+
+<section id="s1">
+  <h2>A translation you can do in your head <span class="section-time">3 min</span></h2>
+  <p>Imagine a binder of notes. Each sheet holds exactly 100 lines, numbered 00 to 99. You want line 537, counting from the very start of your notes.</p>
+  <p>You can see the answer at once: it's on sheet 5, line 37.</p>
+  <p>Now suppose the sheets aren't kept in order. They sit in numbered slots on a shelf, and a small index card says where each one is. The card says: <em>sheet 5 is in slot 2</em>.</p>
+  <p>So you go to slot 2 and read line 37. If you numbered every line on the shelf in one long run, that's line 237.</p>
+  <p>You just did an address translation. Here is the same thing with the computer's words:</p>
+  <table>
+    <thead><tr><th>Binder</th><th>Computer</th><th>In the example</th></tr></thead>
+    <tbody>
+      <tr><td>Line number you want</td><td>Virtual address</td><td>537</td></tr>
+      <tr><td>Sheet number</td><td>Page number</td><td>5</td></tr>
+      <tr><td>Line on the sheet</td><td>Offset</td><td>37</td></tr>
+      <tr><td>Index card</td><td>Page table</td><td>5 &rarr; 2</td></tr>
+      <tr><td>Shelf slot</td><td>Frame number</td><td>2</td></tr>
+      <tr><td>Line number on the shelf</td><td>Physical address</td><td>237</td></tr>
+    </tbody>
+  </table>
+  <p>A <dfn>virtual address</dfn> is the address your program uses. A <dfn>physical address</dfn> is the real location in RAM. You've already met the other two pieces: a <dfn>page</dfn> is a fixed-size block of virtual memory, and a <dfn>frame</dfn> is a same-sized block of physical memory.</p>
+  <p>The new word is <dfn>offset</dfn>: how far into the page your byte is. The other new one is <dfn>page table</dfn>: the record of which frame each page is in.</p>
+  <p>Notice what changed and what didn't. The 5 became a 2. The 37 stayed 37, because moving a whole sheet to another slot doesn't shuffle the lines on it.</p>
+
+  <div class="check" data-check>
+    <span class="label">Check yourself</span>
+    <p>Same binder, 100 lines per sheet. The card says sheet 8 is in slot 3. Where on the shelf is line 814?</p>
+    <ul class="choices">
+      <li><button type="button" data-correct="false" data-why="That keeps the sheet number 8. Line 814 is the virtual position; you still have to swap sheet 8 for slot 3.">Shelf line 814</button></li>
+      <li><button type="button" data-correct="true" data-why="Sheet 8, line 14. Swap 8 for slot 3 and keep 14, giving 314.">Shelf line 314</button></li>
+      <li><button type="button" data-correct="false" data-why="That uses slot 3 but loses the position on the sheet. The offset 14 has to come along.">Shelf line 300</button></li>
+    </ul>
+    <p class="feedback" aria-live="polite"></p>
+    <details>
+      <summary>Show the answer</summary>
+      <p>Shelf line 314: sheet 8 becomes slot 3, and line 14 stays line 14.</p>
+    </details>
+  </div>
+</section>
+
+<section id="s2">
+  <h2>Splitting a real address <span class="section-time">6 min</span></h2>
+  <p>Splitting 537 was easy because the page size, 100, is a power of ten. You just cut the number between two digits.</p>
+  <p>Computers count in binary, so they use page sizes that are powers of two. Then the hardware can cut the address between two bits.</p>
+
+  <h3>With plain arithmetic</h3>
+  <p>Start with tiny pages of 16 bytes, and virtual address 45.</p>
+  <p>How many whole pages fit before byte 45? Two, because 2 &times; 16 = 32. How far past that are we? 45 &minus; 32 = 13.</p>
+  <p>So address 45 is <strong>page 2, offset 13</strong>. Pages are numbered from 0, so page 2 is the third one.</p>
+  <p>The general rule:</p>
+  <pre><code>page number = address ÷ page size      (whole part only)
+offset      = address mod page size    (the remainder)</code></pre>
+  <p>An offset is always smaller than the page size. If you get an offset of 16 or more with 16-byte pages, something went wrong.</p>
+
+  <h3>With bits</h3>
+  <p>Write 45 in binary: <code>101101</code>. A 16-byte page needs 4 offset bits, because 16 = 2<sup>4</sup>. So cut off the lowest 4 bits.</p>
+
+  <figure>
+    <svg viewBox="0 0 640 200" role="img" aria-labelledby="fig1-title">
+      <title id="fig1-title">The six bits of address 45 split into a 2-bit page number and a 4-bit offset</title>
+      <g fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="80" y="50" width="80" height="60" style="stroke: var(--accent)"/>
+        <rect x="160" y="50" width="80" height="60" style="stroke: var(--accent)"/>
+        <rect x="240" y="50" width="80" height="60"/>
+        <rect x="320" y="50" width="80" height="60"/>
+        <rect x="400" y="50" width="80" height="60"/>
+        <rect x="480" y="50" width="80" height="60"/>
+      </g>
+      <g fill="currentColor" font-family="system-ui, sans-serif" text-anchor="middle">
+        <g font-size="28">
+          <text x="120" y="90">1</text><text x="200" y="90">0</text><text x="280" y="90">1</text>
+          <text x="360" y="90">1</text><text x="440" y="90">0</text><text x="520" y="90">1</text>
+        </g>
+        <g font-size="20">
+          <text x="160" y="32" style="fill: var(--accent)">page number</text>
+          <text x="400" y="32">offset</text>
+          <text x="160" y="145" style="fill: var(--accent)">10 = 2</text>
+          <text x="400" y="145">1101 = 13</text>
+          <text x="320" y="185">address 45, with 16-byte pages</text>
+        </g>
+      </g>
+    </svg>
+    <figcaption>Figure 1. The high bits are the page number and the low bits are the offset. Same answer as the division: page 2, offset 13.</figcaption>
+  </figure>
+
+  <p>In general, if the page size is 2<sup>n</sup> bytes, the lowest n bits are the offset and all the bits above them are the page number (<a href="https://www.sci.brooklyn.cuny.edu/~briskman/cisc/3310/lecture_notes/topic_07/17.html">Brooklyn College OS notes</a>).</p>
+
+  <h3>With hex and 4 KiB pages</h3>
+  <p>This is the version you'll probably see most in problems. A 4 KiB page has 12 offset bits, which is three hex digits.</p>
+  <p>Take virtual address <code>0x3A7F</code>. Cut off the last three hex digits:</p>
+  <pre><code>0x3A7F  →  page number 0x3  |  offset 0xA7F</code></pre>
+  <p>No division needed. For a longer address such as <code>0x41F2C8</code>, it's the same cut: page <code>0x41F</code>, offset <code>0x2C8</code>.</p>
+  <aside class="note">The three-digit shortcut only works for 4 KiB pages. With 1 KiB pages the offset is 10 bits, which doesn't line up with hex digits. Use division, or write the address in binary.</aside>
+  <p>Here is a 1 KiB (1,024-byte) case with division. For address 3,000: two whole pages take 2,048 bytes, and 3,000 &minus; 2,048 = 952. So it's page 2, offset 952.</p>
+
+  <div class="check" data-check>
+    <span class="label">Check yourself</span>
+    <p>Pages are 4 KiB. Split virtual address <code>0x8D14</code>.</p>
+    <ul class="choices">
+      <li><button type="button" data-correct="false" data-why="This cuts off only two hex digits, which is 8 bits. That would fit 256-byte pages. 4 KiB needs 12 bits, or three digits.">Page 0x8D, offset 0x14</button></li>
+      <li><button type="button" data-correct="false" data-why="The two parts are swapped round. The offset is the low end of the address, on the right.">Page 0xD14, offset 0x8</button></li>
+      <li><button type="button" data-correct="true" data-why="12 offset bits are the last three hex digits, D14. What's left, 8, is the page number.">Page 0x8, offset 0xD14</button></li>
+    </ul>
+    <p class="feedback" aria-live="polite"></p>
+    <details>
+      <summary>Show the answer</summary>
+      <p>Page 0x8, offset 0xD14. The last three hex digits are the offset.</p>
+    </details>
+  </div>
+
+  <div class="check">
+    <span class="label">One with division</span>
+    <p>Pages are 256 bytes. What are the page number and offset of address 1,000?</p>
+    <details>
+      <summary>Show the answer</summary>
+      <p>1,000 &divide; 256 = 3 whole pages (768 bytes), with 232 left over. Page 3, offset 232.</p>
+    </details>
+  </div>
+</section>
+
+<section id="s3">
+  <h2>The page table <span class="section-time">5 min</span></h2>
+  <p>You've split the address. Now you need to know which frame the page is in.</p>
+  <p>Here is part of the page table for one process, with 4 KiB pages. We'll use it for the rest of the lesson.</p>
+
+  <table>
+    <thead><tr><th>Page number</th><th>Valid?</th><th>Present?</th><th>Frame number</th></tr></thead>
+    <tbody>
+      <tr><td>0x0</td><td>yes</td><td>yes</td><td>0x5</td></tr>
+      <tr><td>0x1</td><td>yes</td><td>yes</td><td>0x2</td></tr>
+      <tr><td>0x2</td><td>yes</td><td><strong>no</strong> (on disk)</td><td>&ndash;</td></tr>
+      <tr><td>0x3</td><td>yes</td><td>yes</td><td>0x9</td></tr>
+      <tr><td>0x4</td><td><strong>no</strong></td><td>no</td><td>&ndash;</td></tr>
+      <tr><td>0x5</td><td>yes</td><td>yes</td><td>0x1</td></tr>
+    </tbody>
+  </table>
+
+  <p>Each row is a <dfn>page table entry</dfn>. It records the mapping from one page to a physical frame (<a href="https://en.wikipedia.org/wiki/Page_table">Wikipedia: Page table</a>). The page number picks the row.</p>
+  <p>Each entry also carries a couple of yes/no flags. <dfn>Valid</dfn> means this page really is part of the process's memory. <dfn>Present</dfn> means it's in RAM right now (<a href="https://kurmasgvsu.github.io/Teaching/Courses/W26/CIS452/LectureNotes/cis452_ch21_beyond_pm_mechanisms.html">GVSU lecture notes</a>). We'll come back to the "no" rows soon.</p>
+
+  <h3>Putting the physical address together</h3>
+  <p>Translate <code>0x3A7F</code>.</p>
+  <ol>
+    <li><strong>Split:</strong> page 0x3, offset 0xA7F.</li>
+    <li><strong>Look up:</strong> row 0x3 is valid and present, in frame 0x9.</li>
+    <li><strong>Join:</strong> put the frame number in front of the same offset: <code>0x9A7F</code>.</li>
+  </ol>
+  <p>That's the whole core skill: split, look up, join (<a href="https://www.sci.brooklyn.cuny.edu/~briskman/cisc/3310/lecture_notes/topic_07/17.html">Brooklyn College OS notes</a>).</p>
+
+  <figure>
+    <svg viewBox="0 0 640 330" role="img" aria-labelledby="fig2-title">
+      <title id="fig2-title">Virtual address 0x3A7F translated: page number 3 is looked up in the page table to give frame 9, while offset A7F is copied unchanged</title>
+      <defs>
+        <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+        </marker>
+      </defs>
+      <g fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="100" y="40" width="160" height="50" style="stroke: var(--accent)"/>
+        <rect x="260" y="40" width="240" height="50"/>
+        <rect x="90" y="135" width="180" height="60" rx="8" style="stroke: var(--accent)"/>
+        <rect x="100" y="240" width="160" height="50" style="stroke: var(--accent)"/>
+        <rect x="260" y="240" width="240" height="50"/>
+        <line x1="180" y1="90" x2="180" y2="131" marker-end="url(#arrow2)"/>
+        <line x1="180" y1="195" x2="180" y2="236" marker-end="url(#arrow2)"/>
+        <line x1="380" y1="90" x2="380" y2="236" marker-end="url(#arrow2)"/>
+      </g>
+      <g fill="currentColor" font-family="system-ui, sans-serif" font-size="20" text-anchor="middle">
+        <text x="300" y="25">virtual address 0x3A7F</text>
+        <text x="180" y="72" style="fill: var(--accent)">page 0x3</text>
+        <text x="380" y="72">offset 0xA7F</text>
+        <text x="180" y="160">page table</text>
+        <text x="180" y="185" style="fill: var(--accent)">3 → 9</text>
+        <text x="510" y="170">copied</text>
+        <text x="180" y="272" style="fill: var(--accent)">frame 0x9</text>
+        <text x="380" y="272">offset 0xA7F</text>
+        <text x="300" y="318">physical address 0x9A7F</text>
+      </g>
+    </svg>
+    <figcaption>Figure 2. Only the page number goes through the page table. The offset takes the straight road down.</figcaption>
+  </figure>
+
+  <p>In decimal, "join" means: frame number &times; page size + offset (<a href="https://nob.cs.ucdavis.edu/classes/ecs150-2008-02/handouts/memory/mm-pagat.html">UC Davis handout</a>). Take 1 KiB pages, our address 3,000 (page 2, offset 952), and suppose page 2 is in frame 6. The physical address is 6 &times; 1,024 + 952 = 7,096.</p>
+
+  <div class="box misconception">
+    <span class="label">A common mix-up</span>
+    <p><strong>"The page table translates the whole address."</strong> It's tempting because we say "translate the address". But the table has one row per page, not one per byte. Only the page number is swapped. If your physical address ends in a different offset from your virtual address, you've made a mistake.</p>
+  </div>
+
+  <h3>Whose table is it?</h3>
+  <p>Each process gets its own mapping (<a href="https://en.wikipedia.org/wiki/Page_table">Wikipedia: Page table</a>). In the usual textbook design, that means one page table per process.</p>
+  <p>The table itself lives in memory, and the processor keeps a register pointing to where the current one starts (<a href="https://nob.cs.ucdavis.edu/classes/ecs150-2008-02/handouts/memory/mm-pagat.html">UC Davis handout</a>). On a context switch, the OS points that register at the new process's table.</p>
+  <aside class="note">Real systems often split the table into several levels to save space. The idea is the same: page number in, frame number out, offset untouched.</aside>
+
+  <div class="check" data-check>
+    <span class="label">Check yourself</span>
+    <p>Using the table above, what is the physical address for virtual address <code>0x0042</code>?</p>
+    <ul class="choices">
+      <li><button type="button" data-correct="true" data-why="Page 0x0 is in frame 0x5, and the offset 0x042 stays, giving 0x5042.">Physical address 0x5042</button></li>
+      <li><button type="button" data-correct="false" data-why="This treats page 0 as if it must be in frame 0. A page's number says nothing about its frame; you have to look it up.">Physical address 0x0042</button></li>
+      <li><button type="button" data-correct="false" data-why="This uses row 0x1. Pages are numbered from 0, and the page number here is 0.">Physical address 0x2042</button></li>
+    </ul>
+    <p class="feedback" aria-live="polite"></p>
+    <details>
+      <summary>Show the answer</summary>
+      <p>0x5042: page 0x0 maps to frame 0x5, and offset 0x042 is unchanged.</p>
+    </details>
+  </div>
+</section>
+
+<section id="s4">
+  <h2>The TLB: remembering recent answers <span class="section-time">5 min</span></h2>
+  <p>Think about your phone's recent calls list. You could search all your contacts every time, but the person you want is often someone you called a moment ago. Checking the short list first is much quicker.</p>
+  <p>The processor has the same problem. The page table is in memory. So to read one byte, it would first have to read memory to find the frame, and then read memory again to get the byte. Every access would cost double.</p>
+  <p>The fix is the <dfn>TLB</dfn>, short for <dfn>translation lookaside buffer</dfn>. It's a small, fast store of recent page-to-frame translations (<a href="https://en.wikipedia.org/wiki/Translation_lookaside_buffer">Wikipedia: TLB</a>). It holds only some of the page table's entries.</p>
+
+  <h3>Hit or miss</h3>
+  <p>After splitting the address, the processor asks the TLB about the page number.</p>
+  <ul>
+    <li><strong>TLB hit:</strong> the translation is there. Take the frame number, join it to the offset, done. The page table isn't read.</li>
+    <li><strong>TLB miss:</strong> it isn't there. Look in the page table. If the page is present, copy that translation into the TLB and carry on (<a href="https://en.wikipedia.org/wiki/Translation_lookaside_buffer">Wikipedia: TLB</a>).</li>
+  </ul>
+  <p>On some processors the hardware does that page table lookup by itself. On others, the miss hands control to the OS, which does the lookup in software (<a href="https://en.wikipedia.org/wiki/Translation_lookaside_buffer">Wikipedia: TLB</a>). Your course may stress one of these; the result is the same.</p>
+
+  <h3>Why it works so well</h3>
+  <p>Say your C program loops over an array of 4-byte integers. One 4 KiB page holds 1,024 of them.</p>
+  <p>Suppose the array starts at the beginning of a page. The first element causes a TLB miss. The next 1,023 are on the same page, so they can all hit, as long as the entry stays in the TLB.</p>
+  <p>One slow lookup, then about a thousand fast ones. Programs tend to use addresses close to ones they just used, and this is called <dfn>locality</dfn>.</p>
+
+  <h3>What it saves, in numbers</h3>
+  <p>These timings are made up to keep the sums easy: checking the TLB takes 1 ns, and one memory access takes 100 ns.</p>
+  <table>
+    <thead><tr><th>Case</th><th>Steps</th><th>Time</th></tr></thead>
+    <tbody>
+      <tr><td>Hit</td><td>TLB, then the data</td><td>1 + 100 = 101 ns</td></tr>
+      <tr><td>Miss</td><td>TLB, page table, then the data</td><td>1 + 100 + 100 = 201 ns</td></tr>
+    </tbody>
+  </table>
+  <p>If 99 out of 100 accesses hit, the average is 0.99 &times; 101 + 0.01 &times; 201 = 102 ns. That's very close to the cost of plain memory.</p>
+
+  <h3>One catch: switching processes</h3>
+  <p>Two processes can use the same page number for different frames. So after a context switch, old TLB entries could give wrong answers.</p>
+  <p>The simplest fix is to empty the whole TLB, called a <dfn>flush</dfn>. Many newer processors instead label each entry with which process it belongs to (<a href="https://en.wikipedia.org/wiki/Translation_lookaside_buffer">Wikipedia: TLB</a>).</p>
+
+  <div class="box misconception">
+    <span class="label">A common mix-up</span>
+    <p><strong>"The TLB stores my data."</strong> It's tempting because it gets called a cache. But what it caches is <em>translations</em>: "page 3 is in frame 9". It doesn't hold the bytes at that address. After a hit, you still have to go and fetch the data.</p>
+  </div>
+
+  <div class="check" data-check>
+    <span class="label">Check yourself</span>
+    <p>The TLB holds one entry: page 0x5 &rarr; frame 0x1. Your program reads <code>0x5008</code>. What happens?</p>
+    <ul class="choices">
+      <li><button type="button" data-correct="false" data-why="The TLB matches on page numbers, not whole addresses. Any offset within page 0x5 can use this entry.">Miss, because offset 0x008 isn't stored</button></li>
+      <li><button type="button" data-correct="true" data-why="The page number 0x5 matches, so the frame is 0x1 and the physical address is 0x1008.">Hit, giving physical address 0x1008 directly</button></li>
+      <li><button type="button" data-correct="false" data-why="A hit gives you the frame number right away. Skipping the page table is the whole point.">Hit, but the page table is rechecked</button></li>
+    </ul>
+    <p class="feedback" aria-live="polite"></p>
+    <details>
+      <summary>Show the answer</summary>
+      <p>It's a hit: page 0x5 is in the TLB, so the physical address is 0x1008 without reading the page table.</p>
+    </details>
+  </div>
+</section>
+
+<section id="s5">
+  <h2>Page faults: when the page isn't in RAM <span class="section-time">5 min</span></h2>
+  <p>You're cooking, and the recipe calls for flour. It isn't on the counter. You don't give up on dinner: you pause, fetch it from the storeroom, put it on the counter, and pick up at the same step.</p>
+  <p>Look at row 0x2 in our table. The page is valid, but not present: its contents are on disk. RAM is the counter, and the disk is the storeroom.</p>
+  <p>When a program touches that page, the processor can't finish the translation, because there's no frame to give. It raises a <dfn>page fault</dfn>: a signal that stops the instruction and hands control to the OS (<a href="https://en.wikipedia.org/wiki/Page_fault">Wikipedia: Page fault</a>).</p>
+
+  <h3>What the OS does</h3>
+  <p>Suppose your program reads <code>0x2010</code>.</p>
+  <ol>
+    <li><strong>Check</strong> that the access is allowed. Page 0x2 is valid, so it is.</li>
+    <li><strong>Find a frame.</strong> If RAM is full, the OS picks some other page to evict. If that page was changed, it's written to disk first, and its entry is marked not present.</li>
+    <li><strong>Load</strong> page 0x2 from disk into the frame, say frame 0x7.</li>
+    <li><strong>Update</strong> the page table: page 0x2 is now present, in frame 0x7.</li>
+    <li><strong>Restart</strong> the instruction that faulted.</li>
+  </ol>
+  <p>This time the translation works, and the program reads physical address <code>0x7010</code>. (Sources: <a href="https://en.wikipedia.org/wiki/Page_fault">Wikipedia: Page fault</a> for the loading steps, <a href="https://en.wikipedia.org/wiki/Page_table">Wikipedia: Page table</a> for the restart.)</p>
+  <p>Your program never notices, apart from the delay.</p>
+
+  <h3>It's a big delay</h3>
+  <p>Disk is far slower than RAM: roughly 10,000 times slower is one rule of thumb (<a href="https://kurmasgvsu.github.io/Teaching/Courses/W26/CIS452/LectureNotes/cis452_ch21_beyond_pm_mechanisms.html">GVSU notes</a>). SSDs narrow the gap but are still hundreds of times slower (<a href="https://en.wikipedia.org/wiki/Page_fault">Wikipedia: Page fault</a>). So the OS lets another process run while it waits.</p>
+  <aside class="note">Not every page fault needs the disk. Sometimes the page is already in RAM and the OS only has to fix up the mapping. That's a <em>minor</em> fault; one that reads from disk is a <em>major</em> fault (<a href="https://en.wikipedia.org/wiki/Page_fault">Wikipedia</a>).</aside>
+
+  <h3>When the access is simply wrong</h3>
+  <p>Now look at row 0x4: not valid. The process has no memory there at all. Touching it also traps to the OS, but there's nothing to load. The OS sends the process a <dfn>segmentation fault</dfn>, which normally kills it (<a href="https://en.wikipedia.org/wiki/Page_fault">Wikipedia: Page fault</a>).</p>
+  <p>You've probably caused one in C by following a null pointer.</p>
+
+  <div class="box misconception">
+    <span class="label">Two common mix-ups</span>
+    <p><strong>"A page fault means my program crashed."</strong> The word "fault" sounds like an error. But a fault on a valid page is routine: the OS fetches the page and your program carries on. Only an invalid access ends in a segmentation fault.</p>
+    <p><strong>"A TLB miss is a page fault."</strong> Both mean "not found", but in different places. A TLB miss means the shortcut list doesn't have the translation; the page may well be sitting in RAM. A page fault means the page table itself can't supply a usable frame.</p>
+  </div>
+
+  <div class="check" data-check>
+    <span class="label">Check yourself</span>
+    <p>A page is in RAM, but its translation isn't in the TLB. What do you get?</p>
+    <ul class="choices">
+      <li><button type="button" data-correct="false" data-why="Nothing needs fetching: the page is already in RAM and the page table knows its frame.">A page fault, handled by loading from disk</button></li>
+      <li><button type="button" data-correct="false" data-why="Nothing is wrong with the access. A missing TLB entry is completely normal.">A segmentation fault, which ends the process</button></li>
+      <li><button type="button" data-correct="true" data-why="The page table supplies the frame, the TLB gets a copy, and the access goes ahead.">A TLB miss, solved by the page table</button></li>
+    </ul>
+    <p class="feedback" aria-live="polite"></p>
+    <details>
+      <summary>Show the answer</summary>
+      <p>Just a TLB miss. The page table has the frame, so no disk access and no page fault.</p>
+    </details>
+  </div>
+</section>
+
+<section id="practice">
+  <h2>The whole path, worked and practised <span class="section-time">6 min</span></h2>
+  <p>Here is everything in one picture.</p>
+
+  <figure>
+    <svg viewBox="0 0 640 600" role="img" aria-labelledby="fig3-title">
+      <title id="fig3-title">Flowchart: split the address, check the TLB; on a miss check the page table; if the page is invalid it is a segmentation fault, if not present it is a page fault followed by a retry</title>
+      <defs>
+        <marker id="arrow3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+        </marker>
+      </defs>
+      <g fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="150" y="10" width="260" height="50" rx="8"/>
+        <rect x="150" y="100" width="260" height="50" rx="8" style="stroke: var(--accent)"/>
+        <rect x="150" y="210" width="260" height="50" rx="8"/>
+        <rect x="150" y="320" width="260" height="50" rx="8"/>
+        <rect x="150" y="430" width="260" height="60" rx="8"/>
+        <rect x="150" y="535" width="260" height="55" rx="8" style="stroke: var(--accent)"/>
+        <rect x="465" y="210" width="165" height="60" rx="8" style="stroke: var(--warn)"/>
+        <line x1="280" y1="60" x2="280" y2="96" marker-end="url(#arrow3)"/>
+        <line x1="280" y1="150" x2="280" y2="206" marker-end="url(#arrow3)"/>
+        <line x1="280" y1="260" x2="280" y2="316" marker-end="url(#arrow3)"/>
+        <line x1="280" y1="370" x2="280" y2="426" marker-end="url(#arrow3)"/>
+        <line x1="410" y1="235" x2="461" y2="235" marker-end="url(#arrow3)"/>
+        <line x1="280" y1="490" x2="280" y2="531" marker-end="url(#arrow3)" stroke-dasharray="6 4"/>
+        <path d="M150,125 H60 V562 H146" marker-end="url(#arrow3)"/>
+        <path d="M410,345 H520 V562 H414" marker-end="url(#arrow3)"/>
+      </g>
+      <g fill="currentColor" font-family="system-ui, sans-serif" font-size="19" text-anchor="middle">
+        <text x="280" y="42">1. Split the address</text>
+        <text x="280" y="132" style="fill: var(--accent)">2. In the TLB?</text>
+        <text x="280" y="242">3. Page valid?</text>
+        <text x="280" y="352">4. Page present?</text>
+        <text x="280" y="456">5. Page fault:</text>
+        <text x="280" y="479">OS loads the page</text>
+        <text x="280" y="569" style="fill: var(--accent)">frame + offset</text>
+        <text x="547" y="236" style="fill: var(--warn)">segmentation</text>
+        <text x="547" y="259" style="fill: var(--warn)">fault</text>
+        <text x="100" y="115">yes</text>
+        <text x="315" y="185">no</text>
+        <text x="437" y="224">no</text>
+        <text x="315" y="295">yes</text>
+        <text x="465" y="334">yes</text>
+        <text x="305" y="405">no</text>
+      </g>
+    </svg>
+    <figcaption>Figure 3. A TLB hit takes the short path down the left. The dashed arrow means: after the fault is handled, the instruction runs again from step 1, and then succeeds.</figcaption>
+  </figure>
+
+  <div class="box worked">
+    <span class="label">Worked example 1: TLB miss, page present</span>
+    <p>4 KiB pages, the table from earlier, and an empty TLB. Translate <code>0x5C04</code>.</p>
+    <ol>
+      <li><strong>Split.</strong> Last three hex digits are the offset: page 0x5, offset 0xC04.</li>
+      <li><strong>TLB.</strong> It's empty, so this is a miss.</li>
+      <li><strong>Page table.</strong> Row 0x5 is valid and present, in frame 0x1.</li>
+      <li><strong>Remember it.</strong> The TLB stores 0x5 &rarr; 0x1.</li>
+      <li><strong>Join.</strong> Physical address <code>0x1C04</code>.</li>
+    </ol>
+  </div>
+
+  <div class="box worked">
+    <span class="label">Worked example 2: the very next access</span>
+    <p>Now translate <code>0x5C08</code>.</p>
+    <ol>
+      <li><strong>Split.</strong> Page 0x5, offset 0xC08.</li>
+      <li><strong>TLB.</strong> Page 0x5 is there: a hit, frame 0x1.</li>
+      <li><strong>Join.</strong> <code>0x1C08</code>. The page table was never read.</li>
+    </ol>
+  </div>
+
+  <p>Your turn. Keep using the same table. Write your answer down before opening each solution.</p>
+
+  <div class="check">
+    <span class="label">Your turn A: first step given</span>
+    <p>Translate <code>0x1ABC</code>, with nothing about page 0x1 in the TLB. First step: it splits into page 0x1, offset 0xABC. Now finish it, saying what the TLB does.</p>
+    <details>
+      <summary>Show a solution</summary>
+      <p>TLB miss. Row 0x1 is valid and present, in frame 0x2. The TLB stores 0x1 &rarr; 0x2. Physical address: 0x2ABC.</p>
+    </details>
+  </div>
+
+  <div class="check">
+    <span class="label">Your turn B: no help</span>
+    <p>Translate <code>0x4008</code>.</p>
+    <details>
+      <summary>Show a solution</summary>
+      <p>Page 0x4, offset 0x008. It can't be in the TLB as a usable translation, and the page table says row 0x4 is not valid. There is no physical address: the process gets a segmentation fault.</p>
+    </details>
+  </div>
+
+  <div class="check">
+    <span class="label">Your turn C: in decimal</span>
+    <p>Translate virtual address 8,300 (decimal). Pages are 4,096 bytes. Give the physical address in decimal, and describe everything that happens. If a page has to be loaded, the OS puts it in frame 7.</p>
+    <details>
+      <summary>Show a solution</summary>
+      <p>Split: 8,300 &divide; 4,096 = 2 whole pages (8,192), remainder 108. So page 2, offset 108.</p>
+      <p>TLB miss. Row 2 is valid but not present, so there's a page fault. The OS loads the page into frame 7, marks it present, and restarts the instruction.</p>
+      <p>Physical address: 7 &times; 4,096 + 108 = 28,780.</p>
+    </details>
+  </div>
+</section>
+
+<section id="summary">
+  <h2>Summary <span class="section-time">2 min</span></h2>
+  <div class="box summary">
+    <ul>
+      <li><strong>Split</strong> the virtual address: page number = address &divide; page size, offset = remainder. With 4 KiB pages, the offset is the last three hex digits.</li>
+      <li><strong>Look up</strong> the page number in the process's page table to get the frame number.</li>
+      <li><strong>Join:</strong> physical address = frame number &times; page size + offset. The offset never changes.</li>
+      <li>The <strong>TLB</strong> remembers recent translations, so a hit skips the page table.</li>
+      <li>A <strong>page fault</strong> on a valid page makes the OS load it and retry. An invalid access is a segmentation fault.</li>
+    </ul>
+    <p><strong>Say it in your own words:</strong> without looking, explain to a classmate what happens from the moment a program reads an address until the byte arrives, when the page is on disk. Type it into the chat if you'd like me to check it.</p>
+  </div>
+</section>
+
+<section id="further" class="go-further">
+  <h2>Go further</h2>
+  <p><strong>Read next:</strong> <a href="https://www.sci.brooklyn.cuny.edu/~briskman/cisc/3310/lecture_notes/topic_07/17.html">Brooklyn College CISC 3310 notes on address translation</a>. It's a short university page that states the split-and-join procedure in general form, with m-bit addresses and 2<sup>n</sup>-byte pages. Compare it with what you did by hand.</p>
+  <ul>
+    <li><a href="https://en.wikipedia.org/wiki/Translation_lookaside_buffer">Wikipedia: Translation lookaside buffer</a>: hits, misses, who handles them, and context switches.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Page_fault">Wikipedia: Page fault</a>: minor, major and invalid faults.</li>
+    <li><a href="https://kurmasgvsu.github.io/Teaching/Courses/W26/CIS452/LectureNotes/cis452_ch21_beyond_pm_mechanisms.html">GVSU CIS 452 notes</a>: the present bit and swapping to disk.</li>
+    <li><a href="https://pages.cs.wisc.edu/~remzi/OSFEP/vm-paging.pdf">Operating Systems: Three Easy Pieces, the paging chapter</a> (PDF): a textbook treatment for a longer sitting. I couldn't read its text while preparing this lesson, so nothing here relies on it.</li>
+  </ul>
+  <p><strong>Test it with others:</strong> the <a href="https://forum.osdev.org/viewtopic.php?p=338334">OSDev forum</a> has threads where people work through paging questions. For homework-style problems, your course's discussion board or a study partner is a good place to swap translations and check each other.</p>
+</section>
+
+<footer class="closing">
+  <p>Anything unclear? Ask me in the chat; I can explain any part again, another way, or go deeper.</p>
+  <p>A short quiz on this lesson is ready (quiz 0002): ask me for it when you want to check what stuck. There's also a <a href="../cheatsheets/address-translation.html">one-page cheat sheet</a>.</p>
+</footer>
+
+</main>
+<script>
+  document.querySelectorAll("[data-check]").forEach(function (box) {
+    var buttons = box.querySelectorAll("button[data-correct]");
+    var out = box.querySelector(".feedback");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+        var right = button.getAttribute("data-correct") === "true";
+        button.classList.add(right ? "right" : "wrong");
+        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (button.getAttribute("data-why") || ""); }
+      });
+    });
+  });
+</script>
+</body>
+</html>

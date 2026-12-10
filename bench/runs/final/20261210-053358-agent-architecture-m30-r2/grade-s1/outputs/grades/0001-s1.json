@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Wrong. The answer is c, a request naming check_calendar with the laser cutter and tomorrow's date as arguments. The model can only write text, so the program has to run the tool for it."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Wrong. The answer is 4 model calls. The model is called once for the question and once more after each of the 3 tool results."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partly right. The program sends the result back to the model and calls it again. This lets the model use the result to choose its next step or write the final answer."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Partly right. The model picks a tool from the names and descriptions sent with the request. Those are all it has to go on, because it remembers nothing from earlier sessions unless the program sends that too."
+    }
+  ],
+  "summary": "Work on who does what: the model only writes requests and answers, while the program runs the tools and calls the model again. Trace one request with two tool calls and label each step \"model\" or \"program\"."
+}

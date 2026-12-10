@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Reading a file with mmap()",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The line `char *p = mmap(NULL, 100, PROT_READ, MAP_PRIVATE, fd, 0);` succeeds on a file that is 100 bytes long. Which statement stores the file's 11th byte in the char variable `c`?",
+      "options": [
+        {"id": "a", "text": "c = p[11];"},
+        {"id": "b", "text": "c = p[10];"},
+        {"id": "c", "text": "c = *p + 10;"},
+        {"id": "d", "text": "c = p + 10;"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "The page size is 4096 bytes. You want to read the byte at position 10000 of a large file (counting from 0). What is the largest file offset you can pass to mmap() so that the mapping starts at or before that byte? Answer in bytes, as a whole number.",
+      "unit": "bytes"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "You write `char *p = mmap(NULL, len, PROT_READ, MAP_PRIVATE, fd, 0);`. Which line correctly detects that this mmap() call failed?",
+      "options": [
+        {"id": "a", "text": "if (p == NULL)"},
+        {"id": "b", "text": "if (fd == -1)"},
+        {"id": "c", "text": "if (*p == '\\0')"},
+        {"id": "d", "text": "if (p == MAP_FAILED)"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "The page size is 4096 bytes. The line `char *p = mmap(NULL, 4096, PROT_READ, MAP_PRIVATE, fd, 20480);` succeeds on a large file. For which index i is p[i] the byte at position 21000 of the file (counting from 0)? Answer with a whole number."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A program maps a file with mmap(), then immediately calls close(fd). It has not released the mapping. What happens when it next reads the first byte through the returned pointer?",
+      "options": [
+        {"id": "a", "text": "It crashes, because closing also removed the mapping"},
+        {"id": "b", "text": "It gets zero, because closing cleared the memory"},
+        {"id": "c", "text": "It gets the byte, because the mapping remains"},
+        {"id": "d", "text": "It gets -1, because the descriptor is invalid"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O3",
+      "stem": "You mapped a file with `char *p = mmap(NULL, 5000, PROT_READ, MAP_PRIVATE, fd, 0);` and have finished reading it. Write the one C function call that releases the whole mapping."
+    }
+  ]
+}

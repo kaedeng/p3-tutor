@@ -1,0 +1,45 @@
+{
+  "id": "0002",
+  "objective": "O2",
+  "title": "Translating virtual addresses",
+  "items": [
+    {
+      "id": "q1",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "A system uses 4,096-byte pages. What is the offset, in bytes (as a decimal number), of virtual address 20,000 (decimal)?",
+      "unit": "bytes"
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O2",
+      "stem": "A system uses 4 KiB pages. The page table says virtual page 0x7B is present in physical frame 0x15. What physical address does virtual address 0x7B2E4 translate to? Answer in hexadecimal."
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "A system uses 4 KiB pages. The TLB starts empty, has room for many entries, and nothing is removed from it. A program reads these virtual addresses in order: 0x1000, 0x1004, 0x2000, 0x1008, 0x2FFC. All their pages are in RAM. How many of the five reads are TLB misses?",
+      "unit": "misses"
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "Pages are 1,024 bytes. The page table maps virtual page 3 to physical frame 7. What physical address (in decimal) does virtual address 3,500 translate to?"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "An instruction touches a valid page that is currently only on disk. After the OS has loaded the page into a frame and updated the page table, what happens next?",
+      "options": [
+        {"id": "a", "text": "The same instruction is run again and now succeeds"},
+        {"id": "b", "text": "The program skips that instruction and runs the next"},
+        {"id": "c", "text": "The program is restarted again from its first instruction"},
+        {"id": "d", "text": "The program is ended because a fault has occurred"}
+      ]
+    }
+  ]
+}

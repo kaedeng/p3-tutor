@@ -1,0 +1,60 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "In an agent the model owns the control flow: it chooses the actions and when to stop. In the others code fixes the path, so picking a, c or d suggests that a loop, a model-made choice or several model calls is enough to make an agent."
+    },
+    {
+      "id": "q2",
+      "answer": "Code fixes the number of model calls in a workflow, while in an agent the model decides how many steps to take.",
+      "accepted": [
+        "a workflow has a fixed number of model calls",
+        "the number of model calls is known in advance",
+        "the agent decides how many steps to take, so the number of model calls varies",
+        "an agent can loop an unpredictable number of times",
+        "you don't know how many model calls an agent will make",
+        "in a workflow the code sets the steps, but in an agent the model does",
+        "the steps are fixed in advance"
+      ],
+      "rationale": "Cost grows with model calls and tokens; a workflow's path is set by code, but an agent's length is decided by the model at run time. Full credit needs the idea that the number of steps or calls is fixed in one and variable in the other."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "What to check next depends on what each step reveals, so the path cannot be written in advance. a, b and d have known steps; picking them suggests that using tools, making choices or having a lot of work calls for an agent."
+    },
+    {
+      "id": "q4",
+      "answer": 200,
+      "tolerance": 0,
+      "rationale": "The agent makes 3 calls per booking (two lookup requests and the reply) and the workflow makes 1, so 2 x 100 = 200. An answer of 300 is the agent's total; 100 misses one of the lookup requests."
+    },
+    {
+      "id": "q5",
+      "answer": "the ability to handle cases the code did not plan for",
+      "accepted": [
+        "flexibility",
+        "adaptability",
+        "the ability to adapt",
+        "handling unexpected requests",
+        "handling unforeseen cases",
+        "handling open-ended tasks",
+        "the model deciding the next step",
+        "the model's ability to choose its next step",
+        "deciding its own steps at runtime",
+        "adapting the steps based on what it finds",
+        "autonomy",
+        "dynamic decision-making",
+        "the model controlling the control flow"
+      ],
+      "rationale": "A workflow follows paths written in advance, so it cannot change its steps in response to something unforeseen. Answers such as tool use or understanding free text are wrong, since a workflow can still have both."
+    },
+    {
+      "id": "q6",
+      "answer": "a",
+      "rationale": "Routine bookings have known steps, so fixed code handles them cheaply, and only the open-ended troubleshooting pays for an agent. b overpays on bookings, c cannot adapt to open-ended problems, and d has the two assignments backwards."
+    }
+  ]
+}

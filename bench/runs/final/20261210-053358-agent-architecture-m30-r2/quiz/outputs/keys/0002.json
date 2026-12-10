@@ -1,0 +1,37 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "In an agent the model owns the control flow: it chooses the next step and when to stop. In the router, the retry script and the pipeline, code fixes what can happen next, even though a model is involved."
+    },
+    {
+      "id": "q2",
+      "answer": "They are known in advance",
+      "accepted": ["known in advance", "the steps are known in advance", "steps are known in advance", "they are known in advance", "they're known in advance", "they must be known in advance", "must be known in advance", "known ahead of time", "they are known ahead of time", "they're known ahead of time", "the steps are known ahead of time", "known beforehand", "they are known beforehand", "known upfront", "known up front", "they are known upfront", "predictable", "they are predictable", "they're predictable", "the steps are predictable", "fixed", "they are fixed", "they're fixed", "the steps are fixed", "predefined", "predetermined", "they are predefined", "they are predetermined", "the same every time", "they are the same every time", "they're the same every time", "always the same", "they are always the same", "they don't change between runs", "they don't change", "they can be written in code ahead of time", "they can be listed in advance", "they can be hardcoded"],
+      "rationale": "If the steps can be listed beforehand, code can own the control flow, which is cheaper and more predictable than having the model decide. An answer only about the task being simple or short misses this."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "Only code that gates the booking on the check enforces the order. Prompts and tool descriptions merely ask the model, and a daily audit finds a skipped check only after the booking is made."
+    },
+    {
+      "id": "q4",
+      "answer": 1500,
+      "tolerance": 0,
+      "rationale": "The agent makes 4 + 1 = 5 calls per booking and the workflow 2, so 3 extra calls times 500 is 1500. An answer of 1000 leaves out the final answer call; 2500 is the agent's total."
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "In a workflow the code fixes the steps, so a run cannot add one in response to what it finds. A workflow can still call tools, use a model to read free text and check permissions in code."
+    },
+    {
+      "id": "q6",
+      "answer": "d",
+      "rationale": "Diagnosis has no step order known in advance, since each finding determines what to check next. Booking, routing and summarizing 40 manuals follow fixed steps, however many tools or repetitions they involve."
+    }
+  ]
+}

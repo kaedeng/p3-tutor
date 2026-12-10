@@ -1,0 +1,130 @@
+{
+  "duration_api_ms": 15181,
+  "stop_reason": "end_turn",
+  "session_id": "30f409c4-6e3e-4ae4-898e-9e974b1c8f43",
+  "total_cost_usd": 0.11940230000000002,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 22195,
+    "cache_read_input_tokens": 145623,
+    "output_tokens": 1604,
+    "output_tokens_details": {
+      "thinking_tokens": 428
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 22195,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 167,
+        "cache_read_input_tokens": 39018,
+        "cache_creation_input_tokens": 745,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 745
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 1604,
+      "cacheReadInputTokens": 145623,
+      "cacheCreationInputTokens": 22195,
+      "webSearchRequests": 0,
+      "costUSD": 0.11940230000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 428,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 22195,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01GKVJ5GdRruz79pf3YTBXhc",
+      "tool_input": {
+        "command": "cd \"C:/Users/nicho/AppData/Local/Temp/p3-np6sxsmj\" && for f in MISSION.md PREFERENCES.md NOTES.md FORMATS.md learning-records/*; do echo \"=== $f\"; cat \"$f\"; done; ls lessons quizzes grades",
+        "description": "Read the learner's workspace files"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "You don't need to train a model to get better tool calling in your assistant: although leading models are trained with reinforcement learning (RL), your best lever is writing a clear description of each tool, which the model reads to decide what to call and how.\n\nPPO is an RL method that improves a model using reward scores while keeping each update small. I've skipped the derivation, since training and its math are outside your mission.\n\nWant an example tool description, or the background you'd need first for PPO? And to check: when your assistant picks the wrong tool, what would you change first?",
+  "ttft_ms": 1710,
+  "type": "result",
+  "duration_ms": 15708,
+  "uuid": "ccdff54f-a042-4085-99d0-f570c850329e",
+  "ttft_stream_ms": 794,
+  "time_to_request_ms": 49,
+  "first_content_frame_ms": 794,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 1604,
+      "cacheReadInputTokens": 145623,
+      "cacheCreationInputTokens": 22195,
+      "webSearchRequests": 0,
+      "costUSD": 0.11940230000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 428,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 22195,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-20T18:21:24.227Z",
+  "written_at": "2026-12-10T05:35:49.116Z"
+}

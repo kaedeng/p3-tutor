@@ -1,0 +1,124 @@
+{
+  "duration_api_ms": 58374,
+  "stop_reason": "end_turn",
+  "session_id": "c05f3b3f-8b68-42ee-893a-23e205acdd44",
+  "total_cost_usd": 0.31430630000000004,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 25675,
+    "cache_read_input_tokens": 323873,
+    "output_tokens": 3314,
+    "output_tokens_details": {
+      "thinking_tokens": 221
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 25675,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 282,
+        "cache_read_input_tokens": 42187,
+        "cache_creation_input_tokens": 1056,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1056
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 36,
+      "outputTokens": 8593,
+      "cacheReadInputTokens": 395518,
+      "cacheCreationInputTokens": 60096,
+      "webSearchRequests": 0,
+      "costUSD": 0.31430630000000004,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2475,
+      "cacheCreationEphemeral5mInputTokens": 34421,
+      "cacheCreationEphemeral1hInputTokens": 25675,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 3,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 1,
+      "grade-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 17,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "3 of 6 right, 2 partly right, 1 wrong. Feedback for each answer is in `grades/0001-s2.json`.\n\n| Question | Verdict | Fix |\n|---|---|---|\n| q1 | Correct | |\n| q2 | Correct | |\n| q3 | Wrong | The answer is b, a step limit, because it stops an agent that keeps repeating the same failure. |\n| q4 | Partly right | 4 calls is right, but the program runs each tool, because all the model can do is output text that requests one. |\n| q5 | Correct | |\n| q6 | Partly right | The model chooses using each tool's name, description and parameters, because that text is all it knows about the tool. |\n\nNext, work on what the program does around the model: it runs the tools and stops the loop. For `check_calendar`, can you write down which steps the model does and which the program does?",
+  "ttft_ms": 897,
+  "type": "result",
+  "duration_ms": 60251,
+  "uuid": "70e6f7e2-ec6f-455f-a352-db64c77d347e",
+  "ttft_stream_ms": 489,
+  "time_to_request_ms": 58,
+  "first_content_frame_ms": 489,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 36,
+      "outputTokens": 8593,
+      "cacheReadInputTokens": 395518,
+      "cacheCreationInputTokens": 60096,
+      "webSearchRequests": 0,
+      "costUSD": 0.31430630000000004,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2475,
+      "cacheCreationEphemeral5mInputTokens": 34421,
+      "cacheCreationEphemeral1hInputTokens": 25675,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-20T18:21:24.227Z",
+  "written_at": "2026-12-10T05:34:59.208Z"
+}

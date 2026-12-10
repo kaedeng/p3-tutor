@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows vs. agents",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which of these is an agent?",
+      "options": [
+        {"id": "a", "text": "A spellcheck script that loops model rewrites until the draft passes"},
+        {"id": "b", "text": "A helpdesk bot whose model chooses which tools to call until done"},
+        {"id": "c", "text": "A router where the model picks which of three fixed scripts runs"},
+        {"id": "d", "text": "Two chained model calls that summarize and translate a manual"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Why is cost per request easier to predict for a fixed workflow than for an agent?"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which task most needs an agent?",
+      "options": [
+        {"id": "a", "text": "Booking a machine after checking the student's training and the calendar"},
+        {"id": "b", "text": "Sending each question to the booking, manual or training handler"},
+        {"id": "c", "text": "Researching why fewer students have booked machines since last term"},
+        {"id": "d", "text": "Summarizing all 40 machine manuals into one-page safety sheets"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "How many model calls does a workflow save over an agent across 100 bookings?\n- Each booking needs two lookups, then a reply\n- Workflow: code does both lookups, model writes reply\n- Agent: one model call per lookup request or reply",
+      "unit": "model calls"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "What ability do you give up by replacing an agent with a fixed workflow?"
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which design best fits this assistant?\n- Tight budget\n- Many routine bookings\n- Occasional open-ended troubleshooting",
+      "options": [
+        {"id": "a", "text": "A router sending bookings to code and troubleshooting to an agent"},
+        {"id": "b", "text": "One agent that handles both jobs under a strict step limit"},
+        {"id": "c", "text": "A workflow that runs a scripted checklist for bookings and for troubleshooting"},
+        {"id": "d", "text": "An agent for bookings that passes troubleshooting to a fixed manual search"}
+      ]
+    }
+  ]
+}

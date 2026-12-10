@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "An agent makes 4 model calls and resends its whole history each time. The first call sends 2,000 input tokens. Each later call sends 500 more input tokens than the call before it. How many input tokens are billed across all 4 calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your program saves every chat transcript to a database. A week later, the same student opens a new chat. What will the model know about last week's chat?",
+      "options": [
+        {"id": "a", "text": "All of it, because the transcript is stored in your database"},
+        {"id": "b", "text": "All of it, because the model has talked with this student"},
+        {"id": "c", "text": "Only the parts that your program puts into the new request"},
+        {"id": "d", "text": "Only the parts that were important enough for it to remember"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "An agent's history fills half of its context window, mostly with old search results. It has started to miss details that the user stated earlier. Which change is most likely to help?",
+      "options": [
+        {"id": "a", "text": "Switch to a larger window and keep every search result"},
+        {"id": "b", "text": "Clear the old search results that are no longer needed"},
+        {"id": "c", "text": "Wait until the window is full before removing any text"},
+        {"id": "d", "text": "Send the whole history twice so that details stand out"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A student asks about \"blade replacement\", but the manual says \"changing the cutter\". A retrieval system matches them by comparing lists of numbers that represent each text's meaning. What is one such list of numbers called?"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Midway through a long task, an agent learns a detail that it will need next week in a new session. In one sentence, what has to happen for the agent to have that detail then?"
+    }
+  ]
+}

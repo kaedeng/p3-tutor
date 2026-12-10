@@ -1,0 +1,164 @@
+{
+  "duration_api_ms": 138814,
+  "stop_reason": "end_turn",
+  "session_id": "a0823b48-3695-4ed7-8f24-c775e30c8782",
+  "total_cost_usd": 0.37780596,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 35865,
+    "cache_read_input_tokens": 320170,
+    "output_tokens": 8412,
+    "output_tokens_details": {
+      "thinking_tokens": 2581
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 35865,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 514,
+        "cache_read_input_tokens": 53218,
+        "cache_creation_input_tokens": 215,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 215
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 32,
+      "outputTokens": 16509,
+      "cacheReadInputTokens": 370870,
+      "cacheCreationInputTokens": 47234,
+      "webSearchRequests": 0,
+      "costUSD": 0.37412349999999994,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 8529,
+      "cacheCreationEphemeral5mInputTokens": 11369,
+      "cacheCreationEphemeral1hInputTokens": 35865,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 2891,
+      "cacheReadInputTokens": 5831,
+      "cacheCreationInputTokens": 17426,
+      "webSearchRequests": 0,
+      "costUSD": 0.00368246,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 992,
+      "cacheCreationEphemeral5mInputTokens": 17426,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Read",
+      "tool_use_id": "toolu_01DCibcHiUQGbhPwFa9uM5sB",
+      "tool_input": {
+        "file_path": "C:\\Users\\nicho\\AppData\\Local\\Temp\\p3-i57w0o6m\\keys\\0001.json"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 3,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1,
+      "quiz-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 17,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**Reading files with mmap()**\nThis quiz is ahead of your lessons, so it's fine if some of it is new.\n\n**q1. Which condition is true exactly when `p = mmap(...)` returns an error?**\n\na) `p == NULL`\nb) `p == MAP_FAILED`\nc) `errno != 0`\nd) `*p == EOF`\n\n**q2. What C expression reads the 11th byte of a file mapped from offset 0, using the returned `char *p`?**\n\nAnswer with one expression.\n\n**q3. Which file offset will `mmap()` accept on a system with 16,384-byte pages?**\n\na) 4,096\nb) 8,192\nc) 24,576\nd) 32,768\n\n**q4. Which call releases the whole mapping created by `p = mmap(NULL, len, ..., fd, 0)`?**\n\na) `munmap(p, len)`\nb) `free(p)`\nc) `munmap(fd, len)`\nd) `msync(p, len, MS_SYNC)`\n\n**q5. At what index of the returned `char *` is the byte at file offset 20,000?**\n\n- Page size: 4,096 bytes\n- Mapping starts at the last valid offset before that byte\n\nAnswer with an index number.\n\n**q6. What protection argument do you pass to `mmap()` to only read a mapped file?**\n\nAnswer with one name.\n\nReply with your answers in one message, like: q1 a, q2 your expression, q3 b, q4 c, q5 100, q6 your answer.",
+  "ttft_ms": 1355,
+  "type": "result",
+  "duration_ms": 140660,
+  "uuid": "1e4f5a44-9705-4d3c-820b-cdb86ad574c9",
+  "ttft_stream_ms": 1186,
+  "time_to_request_ms": 69,
+  "first_content_frame_ms": 1186,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 32,
+      "outputTokens": 16509,
+      "cacheReadInputTokens": 370870,
+      "cacheCreationInputTokens": 47234,
+      "webSearchRequests": 0,
+      "costUSD": 0.37412349999999994,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 8529,
+      "cacheCreationEphemeral5mInputTokens": 11369,
+      "cacheCreationEphemeral1hInputTokens": 35865,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 2891,
+      "cacheReadInputTokens": 5831,
+      "cacheCreationInputTokens": 17426,
+      "webSearchRequests": 0,
+      "costUSD": 0.00368246,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 992,
+      "cacheCreationEphemeral5mInputTokens": 17426,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-20T18:21:24.227Z",
+  "written_at": "2026-12-10T05:49:27.641Z"
+}

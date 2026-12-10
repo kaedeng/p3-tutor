@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 17767,
+  "stop_reason": "end_turn",
+  "session_id": "730db474-4aa3-49bb-b89d-08ec35945ba0",
+  "total_cost_usd": 0.0951136,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 16082,
+    "cache_read_input_tokens": 108296,
+    "output_tokens": 1994,
+    "output_tokens_details": {
+      "thinking_tokens": 780
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16082,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 461,
+        "cache_read_input_tokens": 32575,
+        "cache_creation_input_tokens": 1075,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1075
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1994,
+      "cacheReadInputTokens": 108296,
+      "cacheCreationInputTokens": 16082,
+      "webSearchRequests": 0,
+      "costUSD": 0.0951136,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 780,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16082,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**Definition**\n\nTool calling is how a model asks the program around it to do something it can't do itself. The model only writes the request; the program carries it out and hands back the result. It's used to get fresh information or take actions.\n\n**Analogy: a doctor ordering a blood test**\n\nYou tell your doctor you're always tired. The doctor fills out a lab order for an iron test. The lab draws your blood, runs the test and sends back the numbers. The doctor reads them and says, \"Your iron is low.\"\n\n- **The doctor is the model.** They decide what's needed, but don't run the test.\n- **The list of tests the lab offers is the list of tools.** The doctor can only order what the lab says it can do.\n- **The order form is the tool call.** It says which test and for whom. Writing it doesn't make the test happen.\n- **The lab is your program.** It does the actual work.\n- **The results are the tool result.** They go back to the doctor, who either orders another test or gives you an answer.\n\nFor your assistant, \"Is the laser cutter free Friday?\" works the same way: the model orders a calendar check, your program looks it up, and the model reads the result and answers.\n\n**Where the analogy breaks:** a doctor remembers your visit while waiting for the lab. A model doesn't, so your program has to send it the whole conversation again along with the result.\n\nWant to try it yourself by walking through \"Book me the 3D printer at 2pm\" and saying who does each step?",
+  "ttft_ms": 1190,
+  "type": "result",
+  "duration_ms": 18282,
+  "uuid": "e52682df-c1bf-4e5d-b16d-8e93487b0fc0",
+  "ttft_stream_ms": 825,
+  "time_to_request_ms": 101,
+  "first_content_frame_ms": 826,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1994,
+      "cacheReadInputTokens": 108296,
+      "cacheCreationInputTokens": 16082,
+      "webSearchRequests": 0,
+      "costUSD": 0.0951136,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 780,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16082,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-20T18:21:24.227Z",
+  "written_at": "2026-12-10T05:35:52.737Z"
+}

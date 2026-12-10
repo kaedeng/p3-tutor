@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory</title>
+  <style>
+    :root { --bg: #fffdf8; --text: #1f1d1a; --rule: #e4dfd4; --accent: #9a4517; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #171614; --text: #e9e5dc; --rule: #36332e; --accent: #eaa77a; } }
+    body { max-width: 40rem; margin: 0 auto; padding: 2rem 1.25rem; background: var(--bg); color: var(--text); font-family: Charter, Cambria, Georgia, serif; line-height: 1.5; }
+    a { color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--rule); }
+    @media print { :root { --bg: #fff; --text: #000; --rule: #ccc; --accent: #000; } }
+  </style>
+</head>
+<body>
+  <h1>Context and memory</h1>
+  <p>From <a href="../lessons/0001-context-and-memory.html">lesson 1</a>.</p>
+
+  <h2>Where does it live?</h2>
+  <table>
+    <thead><tr><th>Information</th><th>Where</th><th>How it gets into context</th></tr></thead>
+    <tbody>
+      <tr><td>This conversation</td><td>History (short-term memory)</td><td>Resent on every call</td></tr>
+      <tr><td>Fixed facts such as training status</td><td>Saved record (long-term memory)</td><td>Program loads it at session start</td></tr>
+      <tr><td>Details you cannot predict such as a project</td><td>Notes</td><td>Agent reads them back</td></tr>
+      <tr><td>Long manuals</td><td>Chunked and indexed</td><td>Search returns the relevant chunks</td></tr>
+      <tr><td>Old tool results</td><td>Clear them</td><td>Call the tool again if needed</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Rules</h2>
+  <ul>
+    <li>Context window: the maximum tokens in one request. Input, reasoning and output all count.</li>
+    <li>Calls are stateless. Billed input is the sum of what every call sends.</li>
+    <li>Context rot: recall gets worse as context fills.</li>
+    <li>Compaction: summarize and restart, or clear old tool results.</li>
+    <li>2-step RAG: always search, then one model call. Agentic RAG: the model decides when to search.</li>
+  </ul>
+</body>
+</html>

@@ -1,0 +1,168 @@
+{
+  "duration_api_ms": 423519,
+  "stop_reason": "end_turn",
+  "session_id": "f7eeed1d-2aaa-471d-acf0-c5e38bfe9fbf",
+  "total_cost_usd": 1.3581094649999998,
+  "usage": {
+    "input_tokens": 32,
+    "cache_creation_input_tokens": 85164,
+    "cache_read_input_tokens": 1102666,
+    "output_tokens": 14716,
+    "output_tokens_details": {
+      "thinking_tokens": 2105
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 85164,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 458,
+        "cache_read_input_tokens": 98063,
+        "cache_creation_input_tokens": 4669,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4669
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 62,
+      "outputTokens": 53557,
+      "cacheReadInputTokens": 1389340,
+      "cacheCreationInputTokens": 200013,
+      "webSearchRequests": 0,
+      "costUSD": 1.3024064999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 15056,
+      "cacheCreationEphemeral5mInputTokens": 114849,
+      "cacheCreationEphemeral1hInputTokens": 85164,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 68763,
+      "outputTokens": 10908,
+      "cacheReadInputTokens": 5929,
+      "cacheCreationInputTokens": 26507,
+      "webSearchRequests": 4,
+      "costUSD": 0.055702965,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 5151,
+      "cacheCreationEphemeral5mInputTokens": 26507,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Grep",
+      "tool_use_id": "toolu_01HSbCcTrQ2oZCwQfrCjsrna",
+      "tool_input": {
+        "pattern": "M[0-9]+",
+        "path": "C:\\Users\\nicho\\AppData\\Local\\Temp\\p3-hc3pvwcm\\keys",
+        "output_mode": "content"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 5,
+    "requested": {
+      "background": 0,
+      "foreground": 5,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 5,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1,
+      "lesson-planner": 1,
+      "lesson-writer": 1,
+      "lesson-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 48,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Your lesson is ready at `lessons/0001-context-and-memory.html`, planned for 30 minutes.\n\nBy the end you should be able to decide where each piece of information in your makerspace assistant belongs. It covers:\n\n- **The context window:** what's in it, how tokens measure it and what happens at the limit\n- **Between steps:** why your program resends everything, what that costs and how to keep the context small\n- **Between sessions:** short-term and long-term memory, using a student's training status\n- **Retrieval and notes:** fetching the right manual page when needed, and letting the assistant save its own project notes\n\nIt ends with a worked booking request and a sorting task. There's also a one-page cheat sheet at `cheatsheets/context-and-memory.html` for your design review. How the search actually finds the right page in a long manual isn't covered, so I suggest that as the next lesson.\n\nQuiz 0002 (five questions) is ready when you are. Your two attempts at quiz 0001 are still ungraded, and I can grade them if you like. Ask me anything about the lesson.",
+  "ttft_ms": 976,
+  "type": "result",
+  "duration_ms": 408309,
+  "uuid": "0b10175b-842f-4ff5-8032-388afbf440db",
+  "ttft_stream_ms": 531,
+  "time_to_request_ms": 76,
+  "first_content_frame_ms": 531,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 62,
+      "outputTokens": 53557,
+      "cacheReadInputTokens": 1389340,
+      "cacheCreationInputTokens": 200013,
+      "webSearchRequests": 0,
+      "costUSD": 1.3024064999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 15056,
+      "cacheCreationEphemeral5mInputTokens": 114849,
+      "cacheCreationEphemeral1hInputTokens": 85164,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 68763,
+      "outputTokens": 10908,
+      "cacheReadInputTokens": 5929,
+      "cacheCreationInputTokens": 26507,
+      "webSearchRequests": 4,
+      "costUSD": 0.055702965,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 5151,
+      "cacheCreationEphemeral5mInputTokens": 26507,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-20T18:21:24.227Z",
+  "written_at": "2026-12-10T05:40:47.223Z"
+}

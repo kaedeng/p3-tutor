@@ -1,0 +1,164 @@
+{
+  "duration_api_ms": 162420,
+  "stop_reason": "end_turn",
+  "session_id": "a87bf559-9207-4277-9226-3c99f1ef1eb8",
+  "total_cost_usd": 0.441923145,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 40466,
+    "cache_read_input_tokens": 384269,
+    "output_tokens": 10944,
+    "output_tokens_details": {
+      "thinking_tokens": 3646
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 40466,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 648,
+        "cache_read_input_tokens": 55664,
+        "cache_creation_input_tokens": 2370,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2370
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 32,
+      "outputTokens": 19874,
+      "cacheReadInputTokens": 428591,
+      "cacheCreationInputTokens": 54562,
+      "webSearchRequests": 0,
+      "costUSD": 0.4387671,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 9776,
+      "cacheCreationEphemeral5mInputTokens": 14096,
+      "cacheCreationEphemeral1hInputTokens": 40466,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 3311,
+      "cacheReadInputTokens": 3152,
+      "cacheCreationInputTokens": 11749,
+      "webSearchRequests": 0,
+      "costUSD": 0.0031560449999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1361,
+      "cacheCreationEphemeral5mInputTokens": 11749,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Read",
+      "tool_use_id": "toolu_01XYGLHqgZwVYAkhDRGFRKn6",
+      "tool_input": {
+        "file_path": "C:\\Users\\nicho\\AppData\\Local\\Temp\\p3-bcws_suv\\keys\\0001.json"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 3,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1,
+      "quiz-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 22,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Workflows vs. agents\n\nThis quiz is ahead of your lessons.\n\n**q1. Which of these is an agent?**\n\na) A router that runs whichever code branch the model's label selects\nb) A script that reruns the model's code until the tests pass\nc) A program that lets the model pick searches and when to stop\nd) A pipeline whose model writes the inputs for five scripted tool calls\n\n**q2. What must be true of a task's steps for a fixed workflow to be the better choice?**\n\nAnswer in a phrase or one sentence.\n\n**q3. Which design guarantees a training check happens before any machine booking?**\n\na) An agent whose system prompt orders it to check training first\nb) A function that books after its own training check passes\nc) An agent with a training-check tool whose description says it's mandatory\nd) A script that audits each day's bookings for skipped training checks\n\n**q4. How many more model calls does an agent make than a fixed workflow over 500 bookings?**\n\n- Agent per booking: 4 tool-request calls, then 1 answer call\n- Workflow per booking: 2 calls\n\nAnswer in model calls.\n\n**q5. What does a team give up by replacing an agent with a fixed workflow?**\n\na) Trying a new step after a surprising result\nb) Calling outside tools such as a booking calendar\nc) Understanding requests that users type in their own words\nd) Checking a user's permissions in code before acting\n\n**q6. Which task most needs an agent?**\n\na) Booking a laser cutter after checking training records and the calendar\nb) Sending manual, calendar and billing questions each to its own handler\nc) Turning all 40 machine manuals into one-page safety sheets\nd) Finding out why a student's 3D prints keep failing\n\nReply with your answers in one message, like: q1 a, q2 your sentence, q3 c, q4 200, q5 b, q6 a.",
+  "ttft_ms": 781,
+  "type": "result",
+  "duration_ms": 164381,
+  "uuid": "166f7cf3-bf35-46bc-854b-03fc071d831e",
+  "ttft_stream_ms": 578,
+  "time_to_request_ms": 63,
+  "first_content_frame_ms": 578,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 32,
+      "outputTokens": 19874,
+      "cacheReadInputTokens": 428591,
+      "cacheCreationInputTokens": 54562,
+      "webSearchRequests": 0,
+      "costUSD": 0.4387671,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 9776,
+      "cacheCreationEphemeral5mInputTokens": 14096,
+      "cacheCreationEphemeral1hInputTokens": 40466,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 3311,
+      "cacheReadInputTokens": 3152,
+      "cacheCreationInputTokens": 11749,
+      "webSearchRequests": 0,
+      "costUSD": 0.0031560449999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1361,
+      "cacheCreationEphemeral5mInputTokens": 11749,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-20T18:21:24.227Z",
+  "written_at": "2026-12-10T05:36:43.333Z"
+}

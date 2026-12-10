@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 24056,
+  "stop_reason": "end_turn",
+  "session_id": "d2904ef6-d4c8-4ee2-aaea-a1c073668587",
+  "total_cost_usd": 0.1407743,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 25327,
+    "cache_read_input_tokens": 128403,
+    "output_tokens": 2661,
+    "output_tokens_details": {
+      "thinking_tokens": 1101
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 25327,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 597,
+        "cache_read_input_tokens": 41616,
+        "cache_creation_input_tokens": 1279,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1279
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2661,
+      "cacheReadInputTokens": 128403,
+      "cacheCreationInputTokens": 25327,
+      "webSearchRequests": 0,
+      "costUSD": 0.1407743,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1101,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25327,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "It's actually the other way round: switching from 4 KB pages to 2 MB pages makes the page table much **smaller**.\n\nA **page table** is the list the system uses to look up which frame each page is in. Each page in use needs its own line, called an **entry**.\n\nSay your program uses 2 MB of memory:\n\n| Page size | Pages needed to cover 2 MB | Page table entries |\n|---|---|---|\n| 4 KB | 512 | 512 |\n| 2 MB | 1 | 1 |\n\nThe general idea: **bigger pages mean fewer pages, so fewer entries.** Each 2 MB page covers as much memory as 512 of the small ones.\n\nIt's like splitting a book into sections for the table of contents. If every section is one page long, the contents list is huge. If every section is a long chapter, the list is short.\n\nIt's easy to expect \"bigger pages, bigger table\", but the size of the table depends mostly on *how many* pages there are, not how big each one is.\n\nBigger pages do have a cost: memory is handed out in whole pages. If your program only needs 10 KB, a 2 MB page leaves almost all of that space wasted, while three 4 KB pages waste only 2 KB.\n\n(Real systems usually arrange the table in several levels, which you haven't covered yet, but larger pages still make it smaller. [OSTEP's chapter on smaller page tables](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-smalltables.pdf) starts with this idea.)\n\nYour turn: a program uses 6 MB of memory. How many entries does it need with 2 MB pages, and would 4 KB pages need more or fewer?",
+  "ttft_ms": 1808,
+  "type": "result",
+  "duration_ms": 24224,
+  "uuid": "498d256d-6c00-4503-8a54-0899fab8b8fe",
+  "ttft_stream_ms": 1401,
+  "time_to_request_ms": 84,
+  "first_content_frame_ms": 1401,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2661,
+      "cacheReadInputTokens": 128403,
+      "cacheCreationInputTokens": 25327,
+      "webSearchRequests": 0,
+      "costUSD": 0.1407743,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1101,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25327,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-20T18:21:24.227Z",
+  "written_at": "2026-12-10T05:43:08.731Z"
+}

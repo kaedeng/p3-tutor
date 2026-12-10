@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory</title>
+  <style>
+    :root { --bg: #fffdf8; --text: #1f1d1a; --rule: #e4dfd4; --accent: #9a4517; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #171614; --text: #e9e5dc; --rule: #36332e; --accent: #eaa77a; } }
+    body { background: var(--bg); color: var(--text); font-family: Georgia, serif; line-height: 1.5; max-width: 40rem; margin: 0 auto; padding: 2rem 1rem; }
+    a { color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem; border-bottom: 1px solid var(--rule); }
+    @media print { :root { --bg: #fff; --text: #000; --rule: #ccc; --accent: #000; } }
+  </style>
+</head>
+<body>
+  <h1>Context and memory</h1>
+  <p>From <a href="../lessons/0001-context-and-memory.html">lesson 1</a>.</p>
+  <h2>Where does it go?</h2>
+  <table>
+    <tr><th>Information</th><th>Place</th><th>How the model gets it</th></tr>
+    <tr><td>Needed only now (open slots)</td><td>Context window</td><td>Tool result</td></tr>
+    <tr><td>Lasting fact about a student</td><td>Long-term memory</td><td>Read by a tool</td></tr>
+    <tr><td>Long existing document</td><td>Retrieval (RAG)</td><td>Search returns the relevant page</td></tr>
+    <tr><td>Progress the agent should resume</td><td>Notes</td><td>Agent writes them and reads them back</td></tr>
+  </table>
+  <h2>Key facts</h2>
+  <ul>
+    <li><strong>Context window:</strong> system prompt, tool definitions, messages, tool results and the response. Limited in tokens.</li>
+    <li><strong>Between steps:</strong> the program resends everything. You pay for that input on every call.</li>
+    <li><strong>Context rot:</strong> recall gets worse as the context grows.</li>
+    <li><strong>Clearing:</strong> swap a used tool result for a placeholder.</li>
+    <li><strong>Compaction:</strong> summarize the chat and start fresh from the summary.</li>
+    <li><strong>Short-term memory:</strong> one thread. <strong>Long-term memory:</strong> across threads.</li>
+  </ul>
+  <p>Source: <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic: effective context engineering for AI agents</a>.</p>
+</body>
+</html>

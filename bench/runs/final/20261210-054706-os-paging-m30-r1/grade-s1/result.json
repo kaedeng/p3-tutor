@@ -1,0 +1,124 @@
+{
+  "duration_api_ms": 108836,
+  "stop_reason": "end_turn",
+  "session_id": "3f49d07d-35cc-494b-a896-dcdb01fbe12e",
+  "total_cost_usd": 0.4085521000000001,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 29096,
+    "cache_read_input_tokens": 323831,
+    "output_tokens": 5665,
+    "output_tokens_details": {
+      "thinking_tokens": 359
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 29096,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 118,
+        "cache_read_input_tokens": 43620,
+        "cache_creation_input_tokens": 3044,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3044
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 34,
+      "outputTokens": 14066,
+      "cacheReadInputTokens": 377776,
+      "cacheCreationInputTokens": 74561,
+      "webSearchRequests": 0,
+      "costUSD": 0.4085521000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 4949,
+      "cacheCreationEphemeral5mInputTokens": 45465,
+      "cacheCreationEphemeral1hInputTokens": 29096,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 3,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 1,
+      "grade-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 27,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "4 of 6 right, 1 partly right (q5), 1 wrong (q6).\n\nThe thing to fix is q6: each process has its own page table. Per-question feedback is in `grades/0001-s1.json`.\n\nNext step: a short lesson on address translation and page tables. Want it?",
+  "ttft_ms": 1807,
+  "type": "result",
+  "duration_ms": 110062,
+  "uuid": "6b4a7e61-157e-4f05-9a64-4e512a973a3e",
+  "ttft_stream_ms": 1398,
+  "time_to_request_ms": 98,
+  "first_content_frame_ms": 1398,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 34,
+      "outputTokens": 14066,
+      "cacheReadInputTokens": 377776,
+      "cacheCreationInputTokens": 74561,
+      "webSearchRequests": 0,
+      "costUSD": 0.4085521000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 4949,
+      "cacheCreationEphemeral5mInputTokens": 45465,
+      "cacheCreationEphemeral1hInputTokens": 29096,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-20T18:21:24.227Z",
+  "written_at": "2026-12-10T05:48:57.004Z"
+}

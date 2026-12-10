@@ -1,0 +1,33 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": 11000,
+      "tolerance": 0,
+      "rationale": "Every call's input is billed: 2,000 + 2,500 + 3,000 + 3,500 = 11,000. An answer of 3,500 counts only the last call and misses that resent history is billed again."
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "Model calls are stateless, so the model sees only what is in the request. Saving a transcript does nothing until the program loads it into context."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "Recall gets worse as context fills, so removing stale tool results helps. A larger window or waiting leaves the clutter in place, and sending it twice adds more."
+    },
+    {
+      "id": "q4",
+      "answer": "an embedding",
+      "accepted": ["embedding", "embeddings", "an embedding vector", "embedding vector", "a vector embedding", "vector embedding", "a text embedding", "a vector", "vector"],
+      "rationale": "An embedding is a list of numbers representing a text's meaning, so similar meanings get similar numbers."
+    },
+    {
+      "id": "q5",
+      "answer": "It must be saved outside the context window and loaded back into context in the new session.",
+      "accepted": ["save it and load it in the new session", "write it to a note and read it back in the new session", "save it to long-term memory and load it next session"],
+      "rationale": "Nothing carries over between sessions by itself. A full answer has both parts, saving (a note, file or database) and loading it into context later; only one part is partial."
+    }
+  ]
+}

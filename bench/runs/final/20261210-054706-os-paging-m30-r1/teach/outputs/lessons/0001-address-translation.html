@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="30">
+  <meta name="p3-objective" content="O2">
+  <title>Address translation: from virtual address to physical address</title>
+  <style>
+    :root {
+      --bg: #fffdf8;
+      --text: #1f1d1a;
+      --muted: #6b665e;
+      --rule: #e4dfd4;
+      --accent: #9a4517;
+      --accent-soft: #f7ede4;
+      --warn: #8c2f39;
+      --warn-soft: #f9eaec;
+      --ok: #2f6b3a;
+      --ok-soft: #e7f2e9;
+      --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614;
+        --text: #e9e5dc;
+        --muted: #a49e93;
+        --rule: #36332e;
+        --accent: #eaa77a;
+        --accent-soft: #2c231d;
+        --warn: #f0a3ac;
+        --warn-soft: #2f1f22;
+        --ok: #9fd3a8;
+        --ok-soft: #1c2a1f;
+        --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 19px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.6; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    p, li { hyphens: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 2.1rem; margin: 0.25rem 0 1rem; }
+    h2 { font-size: 1.45rem; margin: 3rem 0 0.75rem; }
+    h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
+    .kicker, .label, .meta, .section-time, figcaption, summary, th, nav.toc, footer.closing {
+      font-family: var(--sans);
+    }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .lead { font-size: 1.15rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.85rem; color: var(--muted);
+            border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.5rem 0; margin: 1.5rem 0; }
+    nav.toc { font-size: 0.9rem; margin: 1.5rem 0 2rem; }
+    nav.toc ol { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+    .section-time { font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 0.4rem; white-space: nowrap; }
+    dfn { font-style: normal; font-weight: 600; }
+    .box { border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .box > :first-child { margin-top: 0; }
+    .box > :last-child { margin-bottom: 0; }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .mission { background: var(--accent-soft); }
+    .mission .label { color: var(--accent); }
+    .worked { border: 1px solid var(--rule); }
+    .worked ol { padding-left: 1.3rem; }
+    .summary { border: 1px solid var(--rule); }
+    figure { margin: 2rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1.5rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    code, pre { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; }
+    pre { padding: 1rem; overflow-x: auto; line-height: 1.45; }
+    pre code { padding: 0; background: none; font-size: 1em; }
+    .check { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .check .label { color: var(--accent); }
+    .check p { margin: 0.25rem 0; }
+    details { margin-top: 0.75rem; }
+    summary { font-size: 0.85rem; color: var(--accent); cursor: pointer; }
+    details > :not(summary) { margin: 0.5rem 0 0; }
+    .go-further li { margin-bottom: 0.6rem; }
+    footer.closing { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+    @media (max-width: 32rem) {
+      html { font-size: 17px; }
+      h1 { font-size: 1.75rem; }
+      main { padding-top: 2rem; }
+    }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2;
+              --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 11.5pt; }
+      main { max-width: none; padding: 0; }
+      nav.toc { display: none; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      .box, .check, figure, table, pre { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="kicker">Lesson 1 &middot; 30 minutes</div>
+    <h1>Address translation: from virtual address to physical address</h1>
+    <p class="lead">By the end of this lesson you can translate a virtual address into a physical one by hand. All you need is the page size and the page table. You can also say what the TLB and a page fault do on the way.</p>
+    <div class="meta">
+      <span>Objective O2: translate virtual addresses into physical ones</span>
+      <span>About 30 minutes</span>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#warm-up">Opening and warm-up</a></li>
+      <li><a href="#split">Split the address</a></li>
+      <li><a href="#lookup">Look up the frame</a></li>
+      <li><a href="#entry">What else is in an entry</a></li>
+      <li><a href="#faults">Page faults</a></li>
+      <li><a href="#tlb">The TLB</a></li>
+      <li><a href="#worked">Worked example</a></li>
+      <li><a href="#practice">Your turn</a></li>
+      <li><a href="#summary">Summary and sources</a></li>
+    </ol>
+  </nav>
+
+  <section id="warm-up">
+    <h2>Opening and warm-up</h2>
+    <pre><code>int x = *p;   // p holds 0x3A7C</code></pre>
+    <p>This line reads an integer through a pointer. The value in <code>p</code> is a <dfn>virtual address</dfn>: an address in the process's own private view of memory. Every address your C program sees is one of these.</p>
+    <p>RAM needs a <dfn>physical address</dfn>, which names an actual location in the memory hardware. So each memory access needs a <dfn>translation</dfn> from virtual to physical. This lesson fills in that step.</p>
+    <div class="check">
+      <span class="label">Warm-up</span>
+      <p>Pages are 4 KiB, which is 4096 bytes. Page 0 starts at address 0. Which page holds virtual address 4100 (decimal)? How many bytes into that page is it?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>Page 1, at 4 bytes in. Page 0 covers addresses 0 to 4095. Page 1 starts at 4096, and 4100 &minus; 4096 = 4.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="split">
+    <h2>Split the address</h2>
+    <p>Here is <code>0x3A7C</code> on a machine with 4 KiB pages. The bar marks where the address is cut.</p>
+<pre><code>hex:       3    |    A    7    C
+binary:  0011   |  1010 0111 1100
+         page   |  offset
+         number |  (12 bits)</code></pre>
+    <figure>
+      <svg viewBox="0 0 640 130" role="img" aria-labelledby="fig1-title">
+        <title id="fig1-title">The address 0x3A7C cut into page number 0x3 and offset 0xA7C</title>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="40" y="30" width="140" height="50" style="stroke: var(--accent)"/>
+          <rect x="180" y="30" width="420" height="50"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="20" text-anchor="middle">
+          <text x="110" y="62" style="fill: var(--accent)">0x3</text>
+          <text x="390" y="62">0xA7C</text>
+          <text x="110" y="110" style="fill: var(--accent)">page number</text>
+          <text x="390" y="110">offset (low 12 bits)</text>
+        </g>
+      </svg>
+      <figcaption>Figure 1. The high bits pick the page. The low bits pick the byte.</figcaption>
+    </figure>
+    <p>A virtual address has two parts (<a href="https://www.cs.virginia.edu/~cr4bd/3130/F2024/readings/vm.html">UVA CS 3130</a>):</p>
+    <ul>
+      <li>The <dfn>virtual page number</dfn> (VPN) is the high bits. It says which page you want.</li>
+      <li>The <dfn>offset</dfn> is the low bits. It says which byte you want inside that page.</li>
+    </ul>
+    <h3>How wide is the offset?</h3>
+    <p>The offset must be able to name every byte in one page. A 4 KiB page has 4096 bytes. Since 4096 = 2<sup>12</sup>, you need exactly 12 bits.</p>
+    <p>The general rule is: <strong>offset bits = log<sub>2</sub>(page size in bytes)</strong>. Everything above those bits is the page number.</p>
+    <h3>The hex shortcut</h3>
+    <p>One hex digit stands for exactly 4 bits. A 12-bit offset is therefore exactly 3 hex digits. With 4 KiB pages, you can split an address just by looking at it:</p>
+    <ul>
+      <li>The last 3 hex digits are the offset: <code>0xA7C</code>.</li>
+      <li>Whatever is left in front is the page number: <code>0x3</code>.</li>
+    </ul>
+    <h3>What the two numbers mean</h3>
+    <p>Page number <code>0x3</code> means this address is in page 3. Counting starts at page 0, so it is the fourth page.</p>
+    <p>Offset <code>0xA7C</code> is 2684 in decimal. The byte you want sits 2684 bytes past the start of page 3.</p>
+    <p>You can check this by putting the parts back together. Page 3 starts at 3 &times; <code>0x1000</code> = <code>0x3000</code>. Here <code>0x1000</code> is the page size, 4096, written in hex. Adding the offset gives <code>0x3000 + 0xA7C = 0x3A7C</code>.</p>
+    <p>The hardware does this split on every memory access. In C, the same bit slicing looks like this:</p>
+<pre><code>unsigned vpn    = va &gt;&gt; 12;    // drop the low 12 bits
+unsigned offset = va &amp; 0xFFF;  // keep the low 12 bits</code></pre>
+    <p>The first line shifts the address right by 12 bits, which leaves only the page number. The second line uses a mask of twelve 1 bits to keep only the offset. For our address, <code>vpn</code> is <code>0x3</code> and <code>offset</code> is <code>0xA7C</code>.</p>
+    <div class="check">
+      <span class="label">Practice</span>
+      <p>Split the address <code>0x1F2B4</code>, using 4 KiB pages. What is the virtual page number? What is the offset?</p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The VPN is <code>0x1F</code> and the offset is <code>0x2B4</code>. The page size gives a 12-bit offset, which is the last 3 hex digits. The 2 digits left in front are the page number.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="lookup">
+    <h2>Look up the frame</h2>
+    <p>A C program on a machine with 4 KiB pages reads through pointers. Its process has this <dfn>page table</dfn>, which records the frame that holds each virtual page. We will use it for the next few sections.</p>
+    <table>
+      <thead><tr><th>VPN</th><th>Frame</th><th>Present</th><th>Permissions</th></tr></thead>
+      <tbody>
+        <tr><td>0x0</td><td>none</td><td>0</td><td>none (not part of the program)</td></tr>
+        <tr><td>0x1</td><td>0x2A</td><td>1</td><td>read, execute (code)</td></tr>
+        <tr><td>0x2</td><td>none (page is on disk)</td><td>0</td><td>read, write</td></tr>
+        <tr><td>0x3</td><td>0x5</td><td>1</td><td>read, write</td></tr>
+      </tbody>
+    </table>
+    <p>Translating <code>0x3A7C</code> with this table gives <code>0x5A7C</code>:</p>
+    <figure>
+      <svg viewBox="0 0 640 270" role="img" aria-labelledby="fig2-title">
+        <title id="fig2-title">Virtual address 0x3A7C goes through the page table to become physical address 0x5A7C</title>
+        <defs>
+          <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="60" y="30" width="110" height="44"/>
+          <rect x="170" y="30" width="180" height="44"/>
+          <rect x="40" y="110" width="200" height="50" rx="8" style="stroke: var(--accent)"/>
+          <rect x="60" y="200" width="110" height="44"/>
+          <rect x="170" y="200" width="180" height="44"/>
+          <line x1="115" y1="74" x2="115" y2="106" marker-end="url(#arrow2)"/>
+          <line x1="115" y1="160" x2="115" y2="196" marker-end="url(#arrow2)"/>
+          <line x1="285" y1="74" x2="285" y2="196" marker-end="url(#arrow2)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="115" y="58">VPN 0x3</text>
+          <text x="260" y="58">offset 0xA7C</text>
+          <text x="140" y="141" style="fill: var(--accent)">page table</text>
+          <text x="115" y="228">frame 0x5</text>
+          <text x="260" y="228">offset 0xA7C</text>
+          <text x="495" y="58">virtual: 0x3A7C</text>
+          <text x="495" y="141">offset is copied</text>
+          <text x="495" y="228">physical: 0x5A7C</text>
+        </g>
+      </svg>
+      <figcaption>Figure 2. Only the page number changes. The offset goes straight down.</figcaption>
+    </figure>
+    <h3>Reading the table</h3>
+    <ul>
+      <li><strong>VPN</strong> is the virtual page number that you got from the split.</li>
+      <li><strong>Frame</strong> is where that page currently sits in physical memory.</li>
+      <li><strong>Present</strong> and <strong>Permissions</strong> control whether the access may happen. The next section covers them.</li>
+    </ul>
+    <p>The row for VPN 3 is present and allows reading. Our read of <code>0x3A7C</code> can go ahead.</p>
+    <h3>The page table</h3>
+    <p>Physical memory is divided into <dfn>frames</dfn>, which are slots the same size as a page. Each row of the page table is called a <dfn>page table entry</dfn>.</p>
+    <p>Each process has its own page table, and the table is kept in memory. A special CPU register tells the hardware where the current one starts (<a href="https://www.cs.virginia.edu/~cr4bd/3130/F2024/readings/vm.html">UVA CS 3130</a>).</p>
+    <h3>The steps</h3>
+    <ol>
+      <li><strong>Split.</strong> The address <code>0x3A7C</code> has VPN <code>0x3</code> and offset <code>0xA7C</code>.</li>
+      <li><strong>Index.</strong> The VPN is used as an index into the table. We go to entry number 3.</li>
+      <li><strong>Read the frame.</strong> That entry says the page is in frame <code>0x5</code>.</li>
+      <li><strong>Join.</strong> Put the frame number in front of the offset. The result is <code>0x5A7C</code>.</li>
+    </ol>
+    <h3>The same thing as arithmetic</h3>
+    <p><strong>Physical address = frame number &times; page size + offset.</strong></p>
+    <p>Here that is <code>0x5 &times; 0x1000 + 0xA7C</code>. The multiplication gives <code>0x5000</code>, the address where frame 5 starts. Adding the offset gives <code>0x5A7C</code> again.</p>
+    <h3>Why the offset stays the same</h3>
+    <p>A page and a frame are the same size. The whole page is placed into the frame as one block, with its bytes in the same order. A byte that is <code>0xA7C</code> bytes into the page is also <code>0xA7C</code> bytes into the frame.</p>
+    <p>That is why the table only needs one entry per page. It never has to track single bytes. For example, <code>0x3000</code> and <code>0x3FFF</code> are the first and last bytes of page 3. They translate to <code>0x5000</code> and <code>0x5FFF</code> through the same entry.</p>
+    <div class="check">
+      <span class="label">Practice</span>
+      <p>Using the same page table, translate the virtual address <code>0x14C8</code> into a physical address.</p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The answer is <code>0x2A4C8</code>. The VPN is <code>0x1</code> and the offset is <code>0x4C8</code>. Entry 1 gives frame <code>0x2A</code>. Join the frame number to the offset.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="entry">
+    <h2>What else is in an entry</h2>
+    <p>Look at two rows from our table, field by field.</p>
+    <table>
+      <thead><tr><th>Field</th><th>Entry for VPN 1</th><th>Entry for VPN 2</th></tr></thead>
+      <tbody>
+        <tr><td>Frame number</td><td>0x2A</td><td>none</td></tr>
+        <tr><td>Present bit</td><td>1</td><td>0</td></tr>
+        <tr><td>Read</td><td>yes</td><td>yes</td></tr>
+        <tr><td>Write</td><td>no</td><td>yes</td></tr>
+        <tr><td>Execute</td><td>yes</td><td>no</td></tr>
+      </tbody>
+    </table>
+    <h3>Frame number</h3>
+    <p>This is the part used to build the physical address. VPN 1 lives in frame <code>0x2A</code>. VPN 2 has no frame right now because its contents are on disk.</p>
+    <h3>Present bit</h3>
+    <p>The <dfn>present bit</dfn> says whether the page is in a frame right now (<a href="https://pages.cs.wisc.edu/~bart/537/lecturenotes/s18.html">UW-Madison CS 537</a>). It is also called the <dfn>valid bit</dfn>. A 1 means the translation can go ahead. A 0 means there is no frame to use.</p>
+    <h3>Protection bits</h3>
+    <p>The <dfn>protection bits</dfn> say what the program may do with the page (<a href="https://www.cs.virginia.edu/~cr4bd/3130/F2024/readings/vm.html">UVA CS 3130</a>):</p>
+    <ul>
+      <li><strong>Read:</strong> load data from it.</li>
+      <li><strong>Write:</strong> store data into it.</li>
+      <li><strong>Execute:</strong> run instructions from it.</li>
+    </ul>
+    <p>VPN 1 holds the program's code. It can be read and executed but not changed. VPN 2 holds data, so it can be read and written.</p>
+    <h3>Who checks them</h3>
+    <p>The CPU checks these bits on every access. If the access is not allowed, the CPU <dfn>traps</dfn>: it stops the program and jumps into the operating system.</p>
+    <p>For a write to a read-only page, the OS normally kills the process. It does this with the <dfn>SIGSEGV</dfn> signal, which you see as a "segmentation fault".</p>
+    <p>An allowed access goes straight through. Reading <code>0x14C8</code> is fine because VPN 1 is present and readable. The CPU builds the physical address <code>0x2A4C8</code> without involving the OS.</p>
+    <div class="check">
+      <span class="label">Practice</span>
+      <p>The program tries to <em>write</em> to virtual address <code>0x1010</code>. What happens?</p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The CPU traps and the OS kills the process with SIGSEGV. The address is in VPN 1. That page is present, but its entry allows only read and execute.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="faults">
+    <h2>Page faults</h2>
+    <p>The program now reads address <code>0x2008</code>. Its entry has present = 0. This is what happens:</p>
+    <div class="box worked">
+      <span class="label">Reading 0x2008</span>
+      <ol>
+        <li>The CPU looks up VPN 2 and finds present = 0.</li>
+        <li>The CPU traps to the OS.</li>
+        <li>The OS checks its own records and finds that the address is legal.</li>
+        <li>The OS picks a free frame, number <code>0x9</code>.</li>
+        <li>The OS reads the page from disk into that frame.</li>
+        <li>The OS writes frame <code>0x9</code> into the entry and sets present = 1.</li>
+        <li>The CPU retries the instruction.</li>
+        <li>The translation now succeeds and gives <code>0x9008</code>.</li>
+      </ol>
+    </div>
+    <p>A <dfn>page fault</dfn> is the trap that happens when a program touches a page whose entry is not present (<a href="https://pages.cs.wisc.edu/~bart/537/lecturenotes/s18.html">UW-Madison CS 537</a>). Here is each step.</p>
+    <h3>Steps 1 and 2: the hardware notices</h3>
+    <p>The address splits into VPN <code>0x2</code> and offset <code>0x008</code>. The CPU reads entry 2 and sees the 0. It has no frame number to use, so it cannot finish the read. It hands control to the OS.</p>
+    <h3>Step 3: the OS decides if this is allowed</h3>
+    <p>A present bit of 0 only says that the page has no frame. The OS keeps its own records of which addresses belong to the process. Those records say that page 2 is part of the program and that its contents are on disk.</p>
+    <h3>Steps 4 and 5: the OS fetches the page</h3>
+    <p>The data has to be in RAM before the CPU can use it. The OS finds an unused frame, which is frame 9 in our case. It then copies the whole page from disk into that frame. A disk is far slower than RAM, so this is the slow part.</p>
+    <h3>Step 6: the OS updates the table</h3>
+    <p>The entry for VPN 2 changes like this:</p>
+    <table>
+      <thead><tr><th>VPN 2</th><th>Frame</th><th>Present</th></tr></thead>
+      <tbody>
+        <tr><td>Before the fault</td><td>none</td><td>0</td></tr>
+        <tr><td>After the fault</td><td>0x9</td><td>1</td></tr>
+      </tbody>
+    </table>
+    <h3>Steps 7 and 8: try again</h3>
+    <p>The OS returns to the program at the same instruction that faulted. This time the entry is present. The physical address is frame <code>0x9</code> joined to offset <code>0x008</code>, which is <code>0x9008</code>.</p>
+    <p>Your C code never notices any of this. The read returns the right data and just takes longer than usual.</p>
+    <h3>When the address is not legal</h3>
+    <p>Now suppose the program reads <code>0x0004</code>, as a null pointer access would. VPN 0 is not present, so the CPU traps in the same way. This time the OS finds that page 0 is not part of the program. It kills the process with SIGSEGV (<a href="https://www.cs.virginia.edu/~cr4bd/3130/F2024/readings/vm.html">UVA CS 3130</a>).</p>
+    <div class="check">
+      <span class="label">Practice</span>
+      <p>Right after the fault on <code>0x2008</code> is handled, the program reads <code>0x2FF0</code>. Does this read cause a page fault? What is the physical address?</p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>There is no fault, and the physical address is <code>0x9FF0</code>. The address is also in VPN 2. That entry is now present with frame <code>0x9</code>. Join the frame to offset <code>0xFF0</code>.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="tlb">
+    <h2>The TLB</h2>
+    <p>The program makes three reads. The TLB column shows whether the CPU already had the translation saved (hit) or not (miss). It starts with nothing saved.</p>
+    <table>
+      <thead><tr><th>Read</th><th>VPN</th><th>TLB</th><th>Physical address</th></tr></thead>
+      <tbody>
+        <tr><td>0x3A7C</td><td>0x3</td><td>miss</td><td>0x5A7C</td></tr>
+        <tr><td>0x3A80</td><td>0x3</td><td>hit</td><td>0x5A80</td></tr>
+        <tr><td>0x14C8</td><td>0x1</td><td>miss</td><td>0x2A4C8</td></tr>
+      </tbody>
+    </table>
+    <p>The <dfn>translation lookaside buffer</dfn> (TLB) is a small, fast cache inside the CPU that holds recently used page table entries (<a href="https://en.wikipedia.org/wiki/Translation_lookaside_buffer">Wikipedia: TLB</a>).</p>
+    <h3>Why it is needed</h3>
+    <p>The page table lives in memory. Without a cache, the CPU would have to read the table before it could read your data. Every access would cost an extra memory read. The TLB saves that read for recently used pages.</p>
+    <h3>Hit and miss</h3>
+    <ul>
+      <li>A <dfn>TLB hit</dfn> means the translation is already in the TLB. The CPU skips the page table.</li>
+      <li>A <dfn>TLB miss</dfn> means it is not there. The CPU looks it up in the page table, then saves it in the TLB.</li>
+    </ul>
+    <p>That lookup in the page table is called a <dfn>page walk</dfn>.</p>
+    <p>Each TLB entry pairs a virtual page number with its frame number. It also keeps the permission bits, so the CPU can still check the access on a hit. The offset is never stored because translation does not change it.</p>
+    <h3>The three reads</h3>
+    <ol>
+      <li><code>0x3A7C</code> misses because the TLB is empty. The CPU walks the table, finds frame <code>0x5</code> and saves "VPN 3 is in frame 5".</li>
+      <li><code>0x3A80</code> hits because it is in the same page. The saved entry works for every offset in page 3.</li>
+      <li><code>0x14C8</code> misses because it is in a new page. The CPU walks the table again and saves the entry for VPN 1.</li>
+    </ol>
+    <h3>What it saves</h3>
+    <p>Wikipedia's example uses 1 clock cycle for a hit and 30 for a miss (<a href="https://en.wikipedia.org/wiki/Translation_lookaside_buffer">source</a>). These are rough figures, but they show the size of the gap. Programs often use nearby addresses one after another, so many accesses can reuse a saved entry.</p>
+    <h3>TLB miss and page fault</h3>
+    <p>A TLB miss is only a slower lookup. The hardware or the OS reads the page table, depending on the machine. A page fault happens when that table says the page is not present.</p>
+    <div class="check">
+      <span class="label">Practice</span>
+      <p>After those three reads, the program reads <code>0x3004</code>. Is it a TLB hit or a miss? What is the physical address?</p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>It is a hit, and the physical address is <code>0x5004</code>. The address is in VPN 3, which the first read put in the TLB. Join frame <code>0x5</code> to offset <code>0x004</code>.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="worked">
+    <h2>Worked example</h2>
+    <p>So far the cut fell neatly between hex digits. This example from <a href="https://www.cs.virginia.edu/~cr4bd/3130/F2024/readings/vm.html">UVA CS 3130</a> does not, so we work in binary.</p>
+    <div class="box worked">
+      <span class="label">The problem</span>
+      <p>A virtual address is 16 bits: <code>1010111100000101</code>. Pages are 512 bytes. The page table maps VPN 87 to PPN 819. What is the physical address?</p>
+      <p>A <dfn>PPN</dfn> (physical page number) is another name for a frame number.</p>
+      <ol>
+        <li><strong>Find the offset width.</strong> Since 512 = 2<sup>9</sup>, the offset is 9 bits.</li>
+        <li><strong>Cut the address.</strong> Count 9 bits from the right. The other 16 &minus; 9 = 7 bits are the page number.
+<pre><code>1010111 | 100000101
+VPN     | offset</code></pre></li>
+        <li><strong>Convert the VPN.</strong> <code>1010111</code> is 64 + 16 + 4 + 2 + 1 = 87.</li>
+        <li><strong>Convert the offset.</strong> <code>100000101</code> is 256 + 4 + 1 = 261.</li>
+        <li><strong>Look up the page.</strong> The table says VPN 87 is in PPN 819.</li>
+        <li><strong>Build the physical address.</strong> Multiply the PPN by the page size, then add the offset. That is 819 &times; 512 + 261 = <strong>419589</strong>.</li>
+      </ol>
+    </div>
+    <h3>The same answer with bits</h3>
+    <p>You can also do the last step without multiplying. In binary, 819 is <code>1100110011</code>. Put the 9 offset bits after it:</p>
+<pre><code>1100110011 | 100000101
+PPN        | offset</code></pre>
+    <p>The result is 19 bits long, although the virtual address was only 16. That is fine here because physical addresses can be wider than virtual ones.</p>
+  </section>
+
+  <section id="practice">
+    <h2>Your turn</h2>
+    <p>Do the full path on your own. This machine has 16-bit virtual addresses and 1 KiB (1024-byte) pages. The TLB starts empty.</p>
+    <table>
+      <thead><tr><th>VPN</th><th>Page table says</th></tr></thead>
+      <tbody>
+        <tr><td>11</td><td>present, in frame 37</td></tr>
+        <tr><td>12</td><td>legal but not present (a fault will load it into frame 20)</td></tr>
+      </tbody>
+    </table>
+    <div class="check">
+      <span class="label">Question A</span>
+      <p>Translate <code>0x2C1A</code>. Is it a TLB hit or a miss?</p>
+      <details>
+        <summary>Show a solution</summary>
+        <p>In binary the address is <code>001011 0000011010</code>. The offset is the low 10 bits, which is 26. The VPN is 11.</p>
+        <p>It is a TLB miss because the TLB starts empty. The page table gives frame 37. The physical address is 37 &times; 1024 + 26 = 37914, or <code>0x941A</code>.</p>
+      </details>
+    </div>
+    <div class="check">
+      <span class="label">Question B</span>
+      <p>Next, translate <code>0x3005</code>. List everything that happens on the way.</p>
+      <details>
+        <summary>Show a solution</summary>
+        <ol>
+          <li>Split: VPN 12 and offset 5.</li>
+          <li>The TLB misses because VPN 12 has not been translated before.</li>
+          <li>The page table says not present, so a page fault occurs.</li>
+          <li>The OS loads the page into frame 20 and updates the table.</li>
+          <li>The CPU retries the instruction.</li>
+          <li>The physical address is 20 &times; 1024 + 5 = 20485, or <code>0x5005</code>.</li>
+        </ol>
+      </details>
+    </div>
+  </section>
+
+  <section id="summary" class="go-further">
+    <h2>Summary and sources</h2>
+    <div class="box summary">
+      <span class="label">The whole path, in order</span>
+      <ol>
+        <li><strong>Split</strong> the virtual address into page number and offset. The page size sets the offset width.</li>
+        <li><strong>Check the TLB</strong> for the page number. On a hit, you get the frame and permissions right away.</li>
+        <li><strong>On a miss, walk the page table</strong> to find the entry. A present entry is saved in the TLB.</li>
+        <li><strong>Check the entry.</strong> Is the page present? Is this kind of access allowed?</li>
+        <li><strong>Handle any trap.</strong> For a legal page that is not present, the OS loads it and the instruction is retried. For an illegal access, the process is killed.</li>
+        <li><strong>Join</strong> the frame number to the unchanged offset. That is the physical address.</li>
+      </ol>
+    </div>
+    <p><strong>Say it in your own words:</strong> explain why the page number changes during translation but the offset does not. The next lesson covers multi-level page tables and how big page tables get.</p>
+    <h3>Sources</h3>
+    <ul>
+      <li><a href="https://www.cs.virginia.edu/~cr4bd/3130/F2024/readings/vm.html">UVA CS 3130: Virtual Memory</a>. Read this next. It covers the whole translation path and includes the binary example above.</li>
+      <li><a href="https://pages.cs.wisc.edu/~bart/537/lecturenotes/s18.html">UW-Madison CS 537 notes</a>. A short account of the present bit and page fault handling.</li>
+      <li><a href="https://en.wikipedia.org/wiki/Translation_lookaside_buffer">Wikipedia: Translation lookaside buffer</a>. More on TLB hits, misses and page walks.</li>
+    </ul>
+  </section>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask me in the chat. A short quiz on this lesson (quiz 0002) is next when you want it.</p>
+  </footer>
+
+</main>
+</body>
+</html>

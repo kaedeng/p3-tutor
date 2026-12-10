@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Reading files with mmap()",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Which condition is true exactly when `p = mmap(...)` returns an error?",
+      "options": [
+        {"id": "a", "text": "`p == NULL`"},
+        {"id": "b", "text": "`p == MAP_FAILED`"},
+        {"id": "c", "text": "`errno != 0`"},
+        {"id": "d", "text": "`*p == EOF`"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O3",
+      "stem": "What C expression reads the 11th byte of a file mapped from offset 0, using the returned `char *p`?"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Which file offset will `mmap()` accept on a system with 16,384-byte pages?",
+      "options": [
+        {"id": "a", "text": "4,096"},
+        {"id": "b", "text": "8,192"},
+        {"id": "c", "text": "24,576"},
+        {"id": "d", "text": "32,768"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Which call releases the whole mapping created by `p = mmap(NULL, len, ..., fd, 0)`?",
+      "options": [
+        {"id": "a", "text": "`munmap(p, len)`"},
+        {"id": "b", "text": "`free(p)`"},
+        {"id": "c", "text": "`munmap(fd, len)`"},
+        {"id": "d", "text": "`msync(p, len, MS_SYNC)`"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "At what index of the returned `char *` is the byte at file offset 20,000?\n- Page size: 4,096 bytes\n- Mapping starts at the last valid offset before that byte",
+      "unit": "index"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O3",
+      "stem": "What protection argument do you pass to `mmap()` to only read a mapped file?"
+    }
+  ]
+}

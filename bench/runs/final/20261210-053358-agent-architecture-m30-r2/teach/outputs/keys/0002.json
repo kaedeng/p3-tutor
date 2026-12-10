@@ -1,0 +1,33 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": 1850,
+      "tolerance": 0,
+      "rationale": "Call 1 sends 500 + 300 + 50 = 850 tokens. Call 2 resends those plus the 30-token request and 120-token result, which is 1,000. The total is 1,850. An answer of 1,000 counts only the second call."
+    },
+    {
+      "id": "q2",
+      "answer": "your program",
+      "accepted": ["program", "the program", "my program", "the program does", "the application", "the code", "my code"],
+      "rationale": "The model keeps nothing between calls. The program holds the message list and sends it again each time."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "A new chat starts with a new message list, so the fact must be saved outside the thread and read back into context. A bigger window, an instruction or compaction cannot carry it into a new chat."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "A compaction summary keeps decisions and open items and drops raw tool output and filler, which can be fetched again or is not needed."
+    },
+    {
+      "id": "q5",
+      "answer": "RAG",
+      "accepted": ["rag", "R.A.G.", "RAG (retrieval-augmented generation)", "retrieval-augmented generation (RAG)"],
+      "rationale": "Retrieval-augmented generation retrieves relevant documents and passes them into the context window for the model to use."
+    }
+  ]
+}

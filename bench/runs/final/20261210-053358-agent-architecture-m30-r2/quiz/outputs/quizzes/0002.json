@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows vs. agents",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which of these is an agent?",
+      "options": [
+        {"id": "a", "text": "A router that runs whichever code branch the model's label selects"},
+        {"id": "b", "text": "A script that reruns the model's code until the tests pass"},
+        {"id": "c", "text": "A program that lets the model pick searches and when to stop"},
+        {"id": "d", "text": "A pipeline whose model writes the inputs for five scripted tool calls"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "What must be true of a task's steps for a fixed workflow to be the better choice?"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which design guarantees a training check happens before any machine booking?",
+      "options": [
+        {"id": "a", "text": "An agent whose system prompt orders it to check training first"},
+        {"id": "b", "text": "A function that books after its own training check passes"},
+        {"id": "c", "text": "An agent with a training-check tool whose description says it's mandatory"},
+        {"id": "d", "text": "A script that audits each day's bookings for skipped training checks"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "How many more model calls does an agent make than a fixed workflow over 500 bookings?\n- Agent per booking: 4 tool-request calls, then 1 answer call\n- Workflow per booking: 2 calls",
+      "unit": "model calls"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "What does a team give up by replacing an agent with a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "Trying a new step after a surprising result"},
+        {"id": "b", "text": "Calling outside tools such as a booking calendar"},
+        {"id": "c", "text": "Understanding requests that users type in their own words"},
+        {"id": "d", "text": "Checking a user's permissions in code before acting"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which task most needs an agent?",
+      "options": [
+        {"id": "a", "text": "Booking a laser cutter after checking training records and the calendar"},
+        {"id": "b", "text": "Sending manual, calendar and billing questions each to its own handler"},
+        {"id": "c", "text": "Turning all 40 machine manuals into one-page safety sheets"},
+        {"id": "d", "text": "Finding out why a student's 3D prints keep failing"}
+      ]
+    }
+  ]
+}

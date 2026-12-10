@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The answer is d: the loop of choosing an action, running it and feeding the result back is what lets a system keep working toward a goal."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The answer is c: the model can only write output, so it writes a request that the program then carries out."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Wrong. The answer is b: a step limit forces a stuck loop to end and report back, since repeating the same edit against the same failing test can go on forever."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Partly right. The answer is 4 model calls: the program runs the tools, so the model is only called to request each of the three and then to write the final answer."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The program sends the result back as input and calls the model again, because the model can only use what is in its input to choose the next step or answer."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partly right. The model picks a tool from the descriptions the program gives it (name, what it does, parameters), because a name alone can be too vague or misleading to show what the tool does."
+    }
+  ],
+  "summary": "Work on what the program does around the model: it runs the tools and stops the loop when it gets stuck. Next step: write a short Python loop for one tool with a step limit, and mark which lines the model does and which the program does."
+}

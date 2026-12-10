@@ -1,0 +1,124 @@
+{
+  "duration_api_ms": 65626,
+  "stop_reason": "end_turn",
+  "session_id": "617e5b4f-710c-4df8-8b16-aacb7e0073ab",
+  "total_cost_usd": 0.3345716,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 27451,
+    "cache_read_input_tokens": 327649,
+    "output_tokens": 4086,
+    "output_tokens_details": {
+      "thinking_tokens": 275
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 27451,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 224,
+        "cache_read_input_tokens": 43502,
+        "cache_creation_input_tokens": 1517,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1517
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 34,
+      "outputTokens": 9949,
+      "cacheReadInputTokens": 386296,
+      "cacheCreationInputTokens": 62083,
+      "webSearchRequests": 0,
+      "costUSD": 0.3345716,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2661,
+      "cacheCreationEphemeral5mInputTokens": 34632,
+      "cacheCreationEphemeral1hInputTokens": 27451,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 3,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 1,
+      "grade-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 23,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "2 of 6 right, 2 partly right, 2 wrong. Feedback for each answer is in `grades/0001-s1.json`.\n\nThe thing to fix is who does what: the model only writes tool requests and answers, while the program runs the tools and calls the model again.\n\n**Next step:** trace one request that needs two tool calls, and label each step \"model\" or \"program\". How many times does the model get called?\n\nYour second attempt, `s2`, is still ungraded, and I can grade it next if you like.",
+  "ttft_ms": 918,
+  "type": "result",
+  "duration_ms": 67200,
+  "uuid": "bc3f4dd8-dfce-4a35-8d94-06b65c0306ee",
+  "ttft_stream_ms": 510,
+  "time_to_request_ms": 57,
+  "first_content_frame_ms": 510,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 34,
+      "outputTokens": 9949,
+      "cacheReadInputTokens": 386296,
+      "cacheCreationInputTokens": 62083,
+      "webSearchRequests": 0,
+      "costUSD": 0.3345716,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2661,
+      "cacheCreationEphemeral5mInputTokens": 34632,
+      "cacheCreationEphemeral1hInputTokens": 27451,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-20T18:21:24.227Z",
+  "written_at": "2026-12-10T05:35:06.119Z"
+}

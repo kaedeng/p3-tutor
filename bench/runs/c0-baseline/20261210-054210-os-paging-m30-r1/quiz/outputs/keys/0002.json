@@ -1,0 +1,46 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The pointer works like an array starting at file position 0, so the 11th byte is at index 10. p[11] is an off-by-one error, *p + 10 adds 10 to the first byte's value, and p + 10 is an address rather than the byte."
+    },
+    {
+      "id": "q2",
+      "answer": 8192,
+      "tolerance": 0,
+      "rationale": "The offset must be a multiple of the page size, and the largest multiple of 4096 not above 10000 is 2 x 4096 = 8192. An answer of 10000 misses the alignment rule; 12288 rounds up past the byte; 2 gives a page number instead of a byte offset."
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "On failure mmap() returns MAP_FAILED, which is (void *) -1, not NULL. Checking fd only tells whether open() failed, and dereferencing p after a failed call is invalid."
+    },
+    {
+      "id": "q4",
+      "answer": 520,
+      "tolerance": 0,
+      "rationale": "p[0] is file position 20480, so position 21000 is at index 21000 - 20480 = 520. An answer of 21000 treats the pointer as the start of the file even though a nonzero offset was mapped."
+    },
+    {
+      "id": "q5",
+      "answer": "c",
+      "rationale": "Closing the file descriptor does not unmap the region; the mapping stays valid until it is unmapped or the process ends."
+    },
+    {
+      "id": "q6",
+      "answer": "munmap(p, 5000)",
+      "accepted": [
+        "munmap(p, 5000);",
+        "munmap(p,5000)",
+        "munmap(p, 8192)",
+        "munmap(p, 8192);",
+        "munmap((void *)p, 5000)",
+        "munmap((void *)p, 5000);",
+        "int r = munmap(p, 5000);"
+      ],
+      "rationale": "munmap() takes the mapping's starting address and its length. The length need not be a multiple of the page size, and with 4096-byte pages 8192 covers the same pages. free(p) or close(fd) does not release a mapping; an error check around a correct call is also fine."
+    }
+  ]
+}

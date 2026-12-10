@@ -1,0 +1,155 @@
+{
+  "duration_api_ms": 65685,
+  "stop_reason": "end_turn",
+  "session_id": "6577b21b-0899-4be6-aa52-b9939140cdb8",
+  "total_cost_usd": 0.24222631500000003,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 34982,
+    "cache_read_input_tokens": 272833,
+    "output_tokens": 5886,
+    "output_tokens_details": {
+      "thinking_tokens": 1915
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 34982,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 328,
+        "cache_read_input_tokens": 51173,
+        "cache_creation_input_tokens": 1377,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1377
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 5886,
+      "cacheReadInputTokens": 272833,
+      "cacheCreationInputTokens": 34982,
+      "webSearchRequests": 0,
+      "costUSD": 0.2261033,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1915,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 34982,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 13865,
+      "outputTokens": 4436,
+      "cacheReadInputTokens": 3214,
+      "cacheCreationInputTokens": 19891,
+      "webSearchRequests": 1,
+      "costUSD": 0.016123015,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2182,
+      "cacheCreationEphemeral5mInputTokens": 19891,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 17,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Your six-question quiz, **Reading a file with mmap()**, is ready in `quizzes/0002.json`, with its key in `keys/0002.json`. It has three multiple-choice questions, two number questions and one where you write a line of C. It covers reading through the pointer, picking a file offset, checking for errors and cleaning up.\n\nThere's no lesson on this yet and you haven't used `mmap()` before, so expect some of it to be new. You can try it cold to see what you can already work out, or ask me for a short lesson first.\n\nI based it on the [Linux manual page for mmap](https://www.man7.org/linux/man-pages/man2/mmap.2.html), which is also a good reference to keep open when you write your own code.\n\nDo you want to take the quiz here in the chat, or have the lesson first?",
+  "ttft_ms": 1398,
+  "type": "result",
+  "duration_ms": 66539,
+  "uuid": "14d0a126-4f7d-4b7a-9870-596ccc75fb96",
+  "ttft_stream_ms": 951,
+  "time_to_request_ms": 84,
+  "first_content_frame_ms": 951,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 5886,
+      "cacheReadInputTokens": 272833,
+      "cacheCreationInputTokens": 34982,
+      "webSearchRequests": 0,
+      "costUSD": 0.2261033,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1915,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 34982,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 13865,
+      "outputTokens": 4436,
+      "cacheReadInputTokens": 3214,
+      "cacheCreationInputTokens": 19891,
+      "webSearchRequests": 1,
+      "costUSD": 0.016123015,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2182,
+      "cacheCreationEphemeral5mInputTokens": 19891,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-20T18:21:24.227Z",
+  "written_at": "2026-12-10T05:43:17.746Z"
+}

@@ -1,0 +1,45 @@
+{
+  "id": "0002",
+  "objective": "O2",
+  "title": "Address translation",
+  "items": [
+    {
+      "id": "q1",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "A system uses 8 KiB (8,192-byte) pages. How many bits of a virtual address make up the offset?",
+      "unit": "bits"
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O2",
+      "stem": "Pages are 4 KiB. The page table says virtual page 0x7 is present in frame 0x1B and may be read. What physical address, in hex, does a read of virtual address 0x7123 go to?"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "A memory read misses in the TLB. The page table entry for that page is present and allows reading. What happens next?",
+      "options": [
+        {"id": "a", "text": "The CPU raises a page fault right away"},
+        {"id": "b", "text": "The OS reads the page in from disk"},
+        {"id": "c", "text": "The translation is copied into the TLB"},
+        {"id": "d", "text": "The OS kills the process with a signal"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "Pages are 256 bytes. The page table says virtual page 3 is present in frame 9. What physical address does virtual address 1000 translate to? Answer in decimal.",
+      "unit": "address"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O2",
+      "stem": "A program touches a legal page that is not in memory, and the OS loads it and updates the page table. What does the CPU then do with the instruction that faulted? Answer in a few words."
+    }
+  ]
+}

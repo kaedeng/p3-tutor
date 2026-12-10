@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 24900,
+  "stop_reason": "end_turn",
+  "session_id": "9c356eb1-4c00-4d9a-a55d-50d63d47e6b6",
+  "total_cost_usd": 0.0886932,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 16201,
+    "cache_read_input_tokens": 108932,
+    "output_tokens": 1298,
+    "output_tokens_details": {
+      "thinking_tokens": 314
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16201,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 137,
+        "cache_read_input_tokens": 33132,
+        "cache_creation_input_tokens": 637,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 637
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1298,
+      "cacheReadInputTokens": 108932,
+      "cacheCreationInputTokens": 16201,
+      "webSearchRequests": 0,
+      "costUSD": 0.0886932,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 314,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16201,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Not quite: `A7C` doesn't change, and only the page number `0x00403` is swapped for a frame number, which the CPU looks up in a table called the page table. It's tempting to think both parts get translated, but the offset is the byte's position within the page, and a frame is the same size, so the position stays the same.\n\nI can show you with a worked example if you like. As a check: what would the last three hex digits of the physical address be, and why?",
+  "ttft_ms": 1954,
+  "type": "result",
+  "duration_ms": 25286,
+  "uuid": "c1643587-ceb0-4632-b96b-134eeddcf286",
+  "ttft_stream_ms": 1588,
+  "time_to_request_ms": 31,
+  "first_content_frame_ms": 1588,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1298,
+      "cacheReadInputTokens": 108932,
+      "cacheCreationInputTokens": 16201,
+      "webSearchRequests": 0,
+      "costUSD": 0.0886932,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 314,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16201,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-20T18:21:24.227Z",
+  "written_at": "2026-12-10T05:47:48.951Z"
+}

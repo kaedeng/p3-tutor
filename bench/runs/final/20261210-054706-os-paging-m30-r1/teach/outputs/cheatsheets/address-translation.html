@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: address translation</title>
+  <style>
+    :root { --bg: #fffdf8; --text: #1f1d1a; --rule: #e4dfd4; --accent: #9a4517; --code-bg: #f3efe6; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #171614; --text: #e9e5dc; --rule: #36332e; --accent: #eaa77a; --code-bg: #23211e; }
+    }
+    body { max-width: 40rem; margin: 0 auto; padding: 2rem 1.25rem; background: var(--bg); color: var(--text);
+           font-family: Charter, Cambria, Georgia, serif; line-height: 1.5; }
+    a { color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--rule); }
+    pre { background: var(--code-bg); padding: 0.75rem; overflow-x: auto; }
+    @media print { :root { --bg: #fff; --text: #000; --rule: #ccc; --accent: #000; --code-bg: #f2f2f2; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Address translation</h1>
+  <h2>Formulas</h2>
+<pre>offset bits      = log2(page size)
+VPN              = virtual address / page size   (whole part)
+offset           = virtual address % page size
+physical address = frame * page size + offset</pre>
+  <p>With 4 KiB pages, the offset is the last 3 hex digits.</p>
+  <h2>Steps</h2>
+  <ol>
+    <li>Split the address into VPN and offset.</li>
+    <li>Look for the VPN in the TLB. On a hit, check permissions and go to step 5.</li>
+    <li>On a miss, read the page table entry.</li>
+    <li>Check the entry, then save it in the TLB if the access can go ahead.</li>
+    <li>Join the frame number to the unchanged offset.</li>
+  </ol>
+  <h2>Outcomes</h2>
+  <table>
+    <tr><th>Event</th><th>Meaning</th><th>Result</th></tr>
+    <tr><td>TLB hit</td><td>Translation is cached</td><td>Page table skipped</td></tr>
+    <tr><td>TLB miss</td><td>Translation is not cached</td><td>Page table read</td></tr>
+    <tr><td>Page fault, legal page</td><td>Page is not in a frame</td><td>OS loads it, instruction retried</td></tr>
+    <tr><td>Illegal access</td><td>Address or permission not allowed</td><td>Process gets SIGSEGV</td></tr>
+  </table>
+  <p>Full lesson: <a href="../lessons/0001-address-translation.html">Address translation</a></p>
+</main>
+</body>
+</html>

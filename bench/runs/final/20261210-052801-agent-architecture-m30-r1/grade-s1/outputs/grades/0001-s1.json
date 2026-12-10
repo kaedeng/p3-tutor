@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The answer is d: the loop of choosing an action, running it and feeding the result back lets the model take multiple steps toward a goal."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Wrong. The answer is c, a request naming check_calendar with the machine and date as arguments: the model can only output text, so the program has to read that request and run the tool."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The answer is b: a step limit guarantees a stuck loop ends and hands the problem back to a person."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Wrong. The answer is 4 model calls: each of the three tool requests takes one call, with the program running the tool in between, and the final answer takes one more."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partly right. The program sends the result back to the model in its next input and calls it again, because the model needs to see the result to choose its next step or write the final answer."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Partly right. The model picks a tool using only the descriptions and other text in its current input, because it keeps no memory of earlier sessions unless the program saves that information and sends it back in."
+    }
+  ],
+  "summary": "Work on the split between model and program: the model requests tools and the program runs them. Trace the laser cutter request again and label each step \"model\" or \"program\"."
+}

@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. A page is a fixed-size block of a process's virtual address space, which the OS can place in any free frame of RAM."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. A virtual page and a physical frame are the same size so that each page fits exactly into a frame."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. Any page fits in any free frame, so a process doesn't need one large contiguous block of RAM."
+    },
+    {
+      "id": "q4",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. There are 1,048,576 pages because a 2^32-byte address space divided into 2^12-byte pages gives 2^20."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partial. They must be the same size so that any page can go into any free frame with no space left over. This lets the OS use whichever frame is free without searching for one that is the right size."
+    },
+    {
+      "id": "q6",
+      "verdict": "wrong",
+      "misconception": "M3",
+      "feedback": "Wrong. Both programs can use 0x1000 at the same time because each has its own page table. A page table is a program's private map to RAM, so the same address can lead to a different frame for each one."
+    }
+  ],
+  "summary": "Work on how each process's virtual addresses get mapped to physical memory. Next step: take a short lesson on address translation and page tables."
+}

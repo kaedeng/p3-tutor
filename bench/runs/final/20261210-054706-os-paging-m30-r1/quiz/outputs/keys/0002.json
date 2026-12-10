@@ -1,0 +1,38 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "mmap() returns MAP_FAILED, which is (void *) -1, on failure. Checking for NULL carries over malloc's convention and misses the failure. errno is only meaningful after a call has reported failure. *p == EOF borrows the end-of-file check from stdio and would dereference an invalid pointer after a failed call."
+    },
+    {
+      "id": "q2",
+      "answer": "p[10]",
+      "accepted": ["*(p+10)", "*(p + 10)", "p[10];", "`p[10]`", "10[p]", "*(10+p)", "*(10 + p)"],
+      "rationale": "The mapping is read like an array starting at the file's first byte, so the 11th byte is at index 10. p[11] is an off-by-one error; calling read() shows the learner does not yet see that the pointer gives direct access."
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "The offset must be a multiple of the page size, and 32,768 = 2 x 16,384. Picking 4,096 or 8,192 assumes a smaller page size; 24,576 is 1.5 pages."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "munmap() takes the address mmap() returned and the length of the region. free() is only for malloc-family memory. munmap()'s first argument is an address, so a file descriptor is wrong. msync() writes changes back to the file but leaves the mapping in place."
+    },
+    {
+      "id": "q5",
+      "answer": 3616,
+      "tolerance": 0,
+      "rationale": "The last page multiple before 20,000 is 4 x 4,096 = 16,384, and 20,000 - 16,384 = 3,616. An answer of 20000 forgets that index 0 is the mapping's start; 16384 gives the offset and not the index."
+    },
+    {
+      "id": "q6",
+      "answer": "PROT_READ",
+      "accepted": ["`PROT_READ`", "prot = PROT_READ", "PROT_READ."],
+      "rationale": "The third argument of mmap() sets what the process may do with the pages, and PROT_READ allows reading only. MAP_PRIVATE is a flags value and O_RDONLY belongs to open()."
+    }
+  ]
+}

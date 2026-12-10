@@ -1,0 +1,35 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": 3616,
+      "tolerance": 0,
+      "rationale": "20,000 = 4 x 4,096 + 3,616, so the offset is the remainder, 3,616. An answer of 4 gives the page number instead."
+    },
+    {
+      "id": "q2",
+      "answer": "0x152E4",
+      "accepted": ["152E4", "0x000152E4", "152E4 hex", "152E4h", "0x152E4 (hex)"],
+      "rationale": "The offset is the last three hex digits, 0x2E4, and page 0x7B is replaced by frame 0x15, giving 0x152E4. Changing or dropping the offset shows M4."
+    },
+    {
+      "id": "q3",
+      "answer": 2,
+      "tolerance": 0,
+      "rationale": "The reads are to pages 1, 1, 2, 1, 2. Only the first read of page 1 and the first read of page 2 miss. An answer of 5 treats the TLB as matching whole addresses rather than page numbers, or as not keeping entries."
+    },
+    {
+      "id": "q4",
+      "answer": 7596,
+      "tolerance": 0,
+      "rationale": "3,500 is page 3, offset 428. The physical address is 7 x 1,024 + 428 = 7,596. Adding the whole virtual address to the frame's start (10,668) shows M4."
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "The faulting instruction is restarted, and this time the translation succeeds. Expecting the program to be ended shows M6.",
+      "distractors": {"d": "M6"}
+    }
+  ]
+}

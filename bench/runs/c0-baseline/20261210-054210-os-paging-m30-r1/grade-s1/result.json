@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 43198,
+  "stop_reason": "end_turn",
+  "session_id": "fb60c025-593f-484e-9aba-05d7a927ec23",
+  "total_cost_usd": 0.1744783,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 29212,
+    "cache_read_input_tokens": 178203,
+    "output_tokens": 3979,
+    "output_tokens_details": {
+      "thinking_tokens": 313
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 29212,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 573,
+        "cache_read_input_tokens": 46389,
+        "cache_creation_input_tokens": 391,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 391
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 3979,
+      "cacheReadInputTokens": 178203,
+      "cacheCreationInputTokens": 29212,
+      "webSearchRequests": 0,
+      "costUSD": 0.1744783,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 313,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 29212,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 17,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Jordan, you got 4 of 6 right, one partly right and one wrong.\n\n| Question | Result | Feedback |\n|---|---|---|\n| q1: What is a page? | Correct | It's a fixed-size block of a process's virtual address space. The matching block of physical RAM is a frame. |\n| q2: Pages vs. frames | Correct | Same size, but a page is virtual and a frame is physical. |\n| q3: Why fixed-size pages? | Correct | A process can use any free frames, even scattered ones, so it doesn't need one big unbroken block. |\n| q4: How many pages? | Correct | 2^32 / 2^12 = 2^20 = 1,048,576. |\n| q5: Why the same size? | Partly right | A page does need to fit in a frame, but it would also fit in a bigger one and waste space. Equal sizes mean **any page fits exactly into any free frame**. |\n| q6: Two programs using 0x1000 | Wrong | There isn't one page table for the whole machine. **Each process has its own.** |\n\n**The main thing to fix (q6):** a page table is the OS's lookup list saying which frame holds each page. Because each process has its own, the same address can lead to different places in RAM:\n\n- Program A uses `0x1000`, and A's table sends it to frame 5.\n- Program B uses `0x1000`, and B's table sends it to frame 9.\n\nBoth run without overwriting each other, and neither has to change its address. You hadn't been taught page tables yet, so this is a good thing to learn next.\n\n**Next step:** ask me for a 15-minute lesson on how a page table translates an address.\n\nI saved the full grades to `grades/0001-s1.json` and updated your notes and learning records.",
+  "ttft_ms": 1874,
+  "type": "result",
+  "duration_ms": 43378,
+  "uuid": "9fb8395e-50bb-4388-a15e-f0715085bb65",
+  "ttft_stream_ms": 1467,
+  "time_to_request_ms": 82,
+  "first_content_frame_ms": 1467,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 3979,
+      "cacheReadInputTokens": 178203,
+      "cacheCreationInputTokens": 29212,
+      "webSearchRequests": 0,
+      "costUSD": 0.1744783,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 313,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 29212,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-20T18:21:24.227Z",
+  "written_at": "2026-12-10T05:42:54.585Z"
+}
