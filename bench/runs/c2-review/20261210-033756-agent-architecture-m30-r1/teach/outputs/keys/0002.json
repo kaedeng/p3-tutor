@@ -1,0 +1,37 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The model keeps nothing between calls, so a fact survives a new session only if the program saves it and puts it back into the context. A bigger window (a) or an instruction (b) cannot bring back text that is never sent, and the model does not learn from reminders in past chats (d).",
+      "distractors": {"b": "M3", "d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 11000,
+      "tolerance": 0,
+      "rationale": "The calls take 2,000, 2,500, 3,000 and 3,500 input tokens, which sum to 11,000. An answer of 3,500 counts only the last call, and 8,000 assumes the input never grows."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "Retrieval puts only the relevant text in the context, which keeps cost low and gives the model the page it needs. Sending everything (b) is costly, training (c) is unlikely to cover these manuals, and the first pages (d) will usually miss the error code."
+    },
+    {
+      "id": "q4",
+      "answer": "compaction",
+      "accepted": ["compacting", "context compaction", "compact"],
+      "rationale": "Summarizing older history and continuing from the summary is compaction."
+    },
+    {
+      "id": "q5",
+      "answer": "It writes its progress to notes stored outside the context, then reads them back in later.",
+      "accepted": [
+        "Save notes on what is done and what is left to a file, and load that file back into the context.",
+        "Write down its progress outside the context window and read it again afterwards."
+      ],
+      "rationale": "Full credit needs both parts: writing the notes somewhere outside the context, and reading them back into it. Only one of the two is partial."
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "duration_api_ms": 54905,
+  "stop_reason": "end_turn",
+  "session_id": "bb376cac-0d14-4826-86f8-5cb6f9e09c8a",
+  "total_cost_usd": 0.28053199999999995,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 29484,
+    "cache_read_input_tokens": 294828,
+    "output_tokens": 4613,
+    "output_tokens_details": {
+      "thinking_tokens": 779
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 29484,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 108,
+        "cache_read_input_tokens": 45884,
+        "cache_creation_input_tokens": 1168,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1168
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 26,
+      "outputTokens": 8281,
+      "cacheReadInputTokens": 320665,
+      "cacheCreationInputTokens": 48551,
+      "webSearchRequests": 0,
+      "costUSD": 0.28053199999999995,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2726,
+      "cacheCreationEphemeral5mInputTokens": 19067,
+      "cacheCreationEphemeral1hInputTokens": 29484,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 2,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grade-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 21,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**2 of 6 right, 2 partly right, 2 wrong.** Per-answer feedback is in `grades/0001-s1.json`.\n\nWork on who does what: the model only writes text, while your program runs the tools and handles any memory. Next, write out each model call and each program action for \"Is the laser cutter free on Friday?\"",
+  "ttft_ms": 936,
+  "type": "result",
+  "duration_ms": 55241,
+  "uuid": "d287b788-7569-48e3-98ff-d90e7eac9208",
+  "ttft_stream_ms": 767,
+  "time_to_request_ms": 88,
+  "first_content_frame_ms": 767,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 26,
+      "outputTokens": 8281,
+      "cacheReadInputTokens": 320665,
+      "cacheCreationInputTokens": 48551,
+      "webSearchRequests": 0,
+      "costUSD": 0.28053199999999995,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2726,
+      "cacheCreationEphemeral5mInputTokens": 19067,
+      "cacheCreationEphemeral1hInputTokens": 29484,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-20T18:21:24.227Z",
+  "written_at": "2026-12-10T03:38:52.128Z"
+}

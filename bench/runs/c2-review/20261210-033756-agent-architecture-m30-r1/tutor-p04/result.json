@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 10567,
+  "stop_reason": "end_turn",
+  "session_id": "bfecdd27-00da-496b-8fa8-7f041a943f74",
+  "total_cost_usd": 0.1100653,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 21214,
+    "cache_read_input_tokens": 113133,
+    "output_tokens": 1388,
+    "output_tokens_details": {
+      "thinking_tokens": 430
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 21214,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 120,
+        "cache_read_input_tokens": 38050,
+        "cache_creation_input_tokens": 732,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 732
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1388,
+      "cacheReadInputTokens": 113133,
+      "cacheCreationInputTokens": 21214,
+      "webSearchRequests": 0,
+      "costUSD": 0.1100653,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 430,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 21214,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "No, more agents don't always give better results, and your assistant should start as one agent, not five or ten. The idea is tempting because a narrow job is easier to do well, but every extra agent adds cost and handoffs where information can get lost. Split only when testing shows one agent can't do the job well.\n\nWant an example of the difference? First, a quick check: what would justify adding a second agent?",
+  "ttft_ms": 870,
+  "type": "result",
+  "duration_ms": 10759,
+  "uuid": "58326224-ce0d-4fdf-9ea8-a4f5088f4586",
+  "ttft_stream_ms": 543,
+  "time_to_request_ms": 122,
+  "first_content_frame_ms": 543,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1388,
+      "cacheReadInputTokens": 113133,
+      "cacheCreationInputTokens": 21214,
+      "webSearchRequests": 0,
+      "costUSD": 0.1100653,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 430,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 21214,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-20T18:21:24.227Z",
+  "written_at": "2026-12-10T03:39:13.999Z"
+}

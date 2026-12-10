@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows or agents?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which of these is an agent?",
+      "options": [
+        {"id": "a", "text": "A pipeline where a model searches manuals, summarizes, then drafts a reply"},
+        {"id": "b", "text": "An assistant whose model reads each tool result and picks what's next"},
+        {"id": "c", "text": "A loop that reruns a model's code-fixing prompt until tests pass"},
+        {"id": "d", "text": "A script that makes a model use five tools in order"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Is this design a workflow or an agent?\n- A model labels each request\n- Code then runs that label's preset steps"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which task is best built as a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "Finding the fault behind a failed 3D print"},
+        {"id": "b", "text": "Replying to a repair question after however many manual searches it takes"},
+        {"id": "c", "text": "Turning each new manual into a short Spanish summary"},
+        {"id": "d", "text": "Guiding a project from first sketch to working build"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which design best fits a small-budget assistant with these requests?\n- Most are routine bookings\n- A few are unusual machine faults",
+      "options": [
+        {"id": "a", "text": "One agent that handles bookings and faults using all the tools"},
+        {"id": "b", "text": "A fixed chain that takes both through the same preset steps"},
+        {"id": "c", "text": "An agent that books machines and passes faults to a fixed script"},
+        {"id": "d", "text": "A router sending bookings to fixed steps and faults to an agent"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Why does a fixed workflow usually cost less than an agent doing the same task?",
+      "options": [
+        {"id": "a", "text": "It makes fewer model calls to finish the task"},
+        {"id": "b", "text": "Its fixed prompts are billed at a lower price per token"},
+        {"id": "c", "text": "A single model call can run its whole chain of tools"},
+        {"id": "d", "text": "Its model runs the tools itself and skips round trips"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "What must be true of a task's steps for an agent to beat a fixed workflow?"
+    }
+  ]
+}

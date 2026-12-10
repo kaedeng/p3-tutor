@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Monday a student tells your assistant they are building a drone frame. On Friday they start a new chat, and the assistant has no idea about the drone. Your program only keeps a message list for the current chat. What is the fix?",
+      "options": [
+        {"id": "a", "text": "Switch to a model with a much larger context window"},
+        {"id": "b", "text": "Tell the model in its instructions to remember students"},
+        {"id": "c", "text": "Save the fact in storage and load it next session"},
+        {"id": "d", "text": "Nothing, since the model recalls it after a few reminders"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "An agent's first model call has 2,000 input tokens. Each later call's input is the previous call's input plus 500 new tokens, and nothing is removed. The model is called 4 times. How many input tokens are sent in total across all 4 calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant has 400 pages of manuals, a small budget, and gets a question about one error code on one machine. Which design fits best?",
+      "options": [
+        {"id": "a", "text": "Search the manuals and send only the matching passages"},
+        {"id": "b", "text": "Send all of the manuals along with every single question"},
+        {"id": "c", "text": "Send no manual text and rely on the model's training"},
+        {"id": "d", "text": "Send the first few pages of each manual every time"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A chat is getting close to the context window limit, so your program replaces the older messages with a summary of them and carries on. What is this technique called? (One word.)"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "An agent is halfway through a long task, and its older messages are about to be deleted from its context. In one sentence, how can the agent use notes so that it still knows its progress afterward?"
+    }
+  ]
+}

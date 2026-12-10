@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Wrong. The answer is c, a request naming check_calendar and its arguments. The model can only output text, so the program has to run the tool for it."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Wrong. The answer is 4 model calls. Each of the three tool requests and the final answer takes its own call."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partly right. The program sends the result back to the model and calls it again. The model needs that result to decide its next step or write the final answer."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Partly right. The model picks the tool whose name and description in its input fit the request. It remembers earlier sessions only if the program sends that information back to it."
+    }
+  ],
+  "summary": "Work on who does what: the model only writes text, while your program runs the tools and handles any memory. Next, write out each model call and each program action for \"Is the laser cutter free on Friday?\""
+}

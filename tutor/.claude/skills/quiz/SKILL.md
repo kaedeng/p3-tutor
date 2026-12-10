@@ -33,7 +33,10 @@ Use Read, Glob and Grep to look around and Write to create files; this job needs
 4. Write the items, following "Stems" below above everything else in this guide.
 5. Write the quiz to `quizzes/NNNN.json` and its key to `keys/NNNN.json`, with the next number, exactly as `FORMATS.md` shows.
 6. Check the quiz as "Check before you finish" says, and rewrite every item that fails.
-7. Finish by giving the quiz in the chat right away, as "Giving a quiz in the chat" shows: the learner takes it there, so never end with a note that the quiz is ready, a file path, or a question about whether they want to take it now.
+7. Have the quiz reviewed: start the `quiz-reviewer` subagent with the Agent tool, with a task message that names the quiz file, the key file, and the objective's id and text.
+   Fix every finding it returns, in both files.
+   When you fixed anything, send the revised quiz for one more review and fix what that finds; stop after the second review.
+8. Finish by giving the quiz in the chat right away, as "Giving a quiz in the chat" shows: the learner takes it there, so never end with a note that the quiz is ready, a file path, or a question about whether they want to take it now.
 
 When the objective has not been taught yet, write the quiz as a check of the objective itself, at the level its wording states, from the source you read; do not write a lesson unless asked, and say in one short line under the quiz's title in the chat that the quiz is ahead of the lessons.
 
@@ -48,7 +51,7 @@ This learner wants concise questions that say what they ask up front, and dislik
   When an item needs a concrete case, name it inside the question as a short phrase, such as "for a membership check on a sorted list", and never as a setup paragraph before it.
 - **Keep it short.**
   Aim for one sentence of at most 25 words.
-  An item that needs givens, such as numbers or conditions, may take a second sentence for them, after the question.
+  An item that needs givens, such as numbers or conditions, lists them under the question, inside the stem: one given per line, each line starting with "- ".
   A stem over 40 words is too long: cut it.
 - **Keep only what the answer depends on.**
   Keep every number, unit and condition the answer needs; cut names, backstory, who is asking, and "assume" clauses that rule out nothing a learner would consider.
@@ -156,7 +159,7 @@ Every quiz is given in the chat as soon as it is written, and so is an earlier q
 Your final message is the quiz itself, with nothing from `keys/`:
 
 - The quiz's title on one line, with no preamble before it.
-- Each item in order, by its id: the stem in bold; for an `mcq`, each option on its own line as `a)`, `b)` and so on; for a `numeric`, the unit to answer in; for a `short`, the length asked for, such as "one sentence".
+- Each item in order, by its id: the stem's question in bold, then its givens, if it has any, as a bulleted list under it; for an `mcq`, each option on its own line as `a)`, `b)` and so on; for a `numeric`, the unit to answer in; for a `short`, the length asked for, such as "one sentence".
 - One closing line that says how to answer, such as "Reply with your answers in one message, like: q1 b, q2 30, q3 your sentence."
 
 Give no answer, hint, file path or objective id, and no line asking whether they are ready.

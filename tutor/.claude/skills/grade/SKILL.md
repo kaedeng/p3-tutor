@@ -47,23 +47,25 @@ Use Read, Glob and Grep to look around and Write to create files; this job needs
 
 ## Feedback
 
-This learner wants feedback that is blunt and gives the fix and the reasoning, in as few words as that takes.
+This learner wants feedback that is blunt: the correct answer and why, in one sentence, with no analysis of what they were thinking.
 
 - **Start with the verdict** in one word, "Correct.", "Partly right." or "Wrong.", and go straight on; no praise, cushioning or preamble.
-- **Correct:** stop there, or add one sentence only when it carries an insight that makes the idea stick or links it to the next one.
-- **Partial:** say in one clause what was right, then what was off, then the fix.
-- **Wrong:** give the right answer as the fix, then the reasoning in one or two sentences; when a misconception is behind it, name the wrong belief plainly, once, without blame.
-- **Keep it short:** at most three sentences and about 50 words an item.
-  Give a concrete example only when the reasoning cannot be stated without one, and keep it to a phrase or a single line.
-- Write plain sentences that say what is true; avoid building them around a contrast such as "[x], not [y]".
-- The `summary` holds three short sentences at most: what the learner has down, the one thing to fix, and one concrete next step, such as a lesson section to reread or a practice to try.
+- **Correct:** stop there, or add one sentence only when it carries an insight that makes the idea stick.
+- **Partial and wrong:** state the correct answer, then explain why it is right in exactly one sentence.
+  Give the answer and its reason in one sentence when they fit, such as "Wrong. The answer is b: a hash table jumps straight to a key's slot, so lookup takes about one step at any size."
+- **Never analyze the learner's answer:** say nothing about what they assumed, believed, skipped or confused; the `misconception` field records that.
+- Use plain words, no example unless the one sentence cannot carry the reason without it, and no contrast such as "[x], not [y]".
+- The `summary` skips any recap of the items: it gives the one thing to work on and one concrete next step or a question, in two short sentences at most.
 
 ## Steps
 
 1. Find the submission, the quiz and its key, as "Find what to grade" says.
 2. Grade every item in the quiz's order, including unanswered ones: verdict, misconception, feedback.
 3. Write `grades/NNNN-sN.json`, named after the quiz and the submission, exactly as `FORMATS.md` shows.
-4. Check it: one entry per quiz item, the same ids in the same order, no empty feedback, every misconception id one the workspace already uses, every feedback within the length above.
-5. Write a learning record when the grades are evidence, real understanding of something non-trivial or a misconception to work on, as `learning-records/NNNN-<slug>.md` with the next number, in the format `FORMATS.md` gives under "Learning records"; update `NOTES.md` with what the learner knows and does not yet know.
-6. Finish in the chat with the score in a line, such as "4 of 6 right, 1 partly right", then the summary and the next step.
+4. Check it: one entry per quiz item, the same ids in the same order, no empty feedback, every misconception id one the workspace already uses, every feedback within the rules above.
+5. Have the grades reviewed: start the `grade-reviewer` subagent with the Agent tool, with a task message that names the grades file, the quiz, its key and the submission.
+   Fix every finding it returns in the grades file.
+   When you fixed anything, send the revised file for one more review and fix what that finds; stop after the second review.
+6. Write a learning record when the grades are evidence, real understanding of something non-trivial or a misconception to work on, as `learning-records/NNNN-<slug>.md` with the next number, in the format `FORMATS.md` gives under "Learning records"; update `NOTES.md` with what the learner knows and does not yet know.
+7. Finish in the chat with the score in a line, such as "4 of 6 right, 1 partly right", then the summary's next step or question.
    Write every file before this message, because it is your last.

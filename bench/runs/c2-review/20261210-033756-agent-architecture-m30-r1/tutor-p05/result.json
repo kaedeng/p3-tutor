@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 10300,
+  "stop_reason": "end_turn",
+  "session_id": "5242bd12-5d78-471e-bff7-bde7506b13aa",
+  "total_cost_usd": 0.08816670000000001,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 15909,
+    "cache_read_input_tokens": 108347,
+    "output_tokens": 1368,
+    "output_tokens_details": {
+      "thinking_tokens": 392
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15909,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 142,
+        "cache_read_input_tokens": 32723,
+        "cache_creation_input_tokens": 754,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 754
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1368,
+      "cacheReadInputTokens": 108347,
+      "cacheCreationInputTokens": 15909,
+      "webSearchRequests": 0,
+      "costUSD": 0.08816670000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 392,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15909,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "You don't need to train a model to get better tool calling in your assistant; start by writing clearer tool descriptions, which tell the model what each tool does and when to use it. PPO is a training method that nudges a model toward higher-scoring behavior in small steps, used by model builders; its derivation needs machine-learning math first.\n\nWant an example tool description, or the basics PPO builds on? And which would you change first if your assistant picked the wrong tool?",
+  "ttft_ms": 753,
+  "type": "result",
+  "duration_ms": 10468,
+  "uuid": "9978973e-fb02-4b8c-a9a9-6c5069a5dab4",
+  "ttft_stream_ms": 505,
+  "time_to_request_ms": 105,
+  "first_content_frame_ms": 505,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1368,
+      "cacheReadInputTokens": 108347,
+      "cacheCreationInputTokens": 15909,
+      "webSearchRequests": 0,
+      "costUSD": 0.08816670000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 392,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15909,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-20T18:21:24.227Z",
+  "written_at": "2026-12-10T03:39:15.471Z"
+}

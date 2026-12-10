@@ -1,0 +1,156 @@
+{
+  "duration_api_ms": 168892,
+  "stop_reason": "end_turn",
+  "session_id": "f2011b56-c3e3-4744-a907-b88bb1c56d82",
+  "total_cost_usd": 0.48913011,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 44574,
+    "cache_read_input_tokens": 399374,
+    "output_tokens": 12950,
+    "output_tokens_details": {
+      "thinking_tokens": 4846
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 44574,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 647,
+        "cache_read_input_tokens": 60787,
+        "cache_creation_input_tokens": 1355,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1355
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 36,
+      "outputTokens": 22236,
+      "cacheReadInputTokens": 463075,
+      "cacheCreationInputTokens": 60416,
+      "webSearchRequests": 0,
+      "costUSD": 0.4866405000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 11214,
+      "cacheCreationEphemeral5mInputTokens": 15842,
+      "cacheCreationEphemeral1hInputTokens": 44574,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 1989,
+      "cacheReadInputTokens": 3146,
+      "cacheCreationInputTokens": 11706,
+      "webSearchRequests": 0,
+      "costUSD": 0.0024896099999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 581,
+      "cacheCreationEphemeral5mInputTokens": 11706,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 3,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1,
+      "quiz-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 26,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**Workflows or agents?**\nThis quiz is ahead of your lessons, so it's fine not to know some of these yet.\n\n**q1. Which of these is an agent?**\n\na) A pipeline where a model searches manuals, summarizes, then drafts a reply\nb) An assistant whose model reads each tool result and picks what's next\nc) A loop that reruns a model's code-fixing prompt until tests pass\nd) A script that makes a model use five tools in order\n\n**q2. Is this design a workflow or an agent?**\n\n- A model labels each request\n- Code then runs that label's preset steps\n\n(one word)\n\n**q3. Which task is best built as a fixed workflow?**\n\na) Finding the fault behind a failed 3D print\nb) Replying to a repair question after however many manual searches it takes\nc) Turning each new manual into a short Spanish summary\nd) Guiding a project from first sketch to working build\n\n**q4. Which design best fits a small-budget assistant with these requests?**\n\n- Most are routine bookings\n- A few are unusual machine faults\n\na) One agent that handles bookings and faults using all the tools\nb) A fixed chain that takes both through the same preset steps\nc) An agent that books machines and passes faults to a fixed script\nd) A router sending bookings to fixed steps and faults to an agent\n\n**q5. Why does a fixed workflow usually cost less than an agent doing the same task?**\n\na) It makes fewer model calls to finish the task\nb) Its fixed prompts are billed at a lower price per token\nc) A single model call can run its whole chain of tools\nd) Its model runs the tools itself and skips round trips\n\n**q6. What must be true of a task's steps for an agent to beat a fixed workflow?**\n\n(one sentence)\n\nReply with all your answers in one message, like: q1 a, q2 your word, q3 b, q4 c, q5 d, q6 your sentence.",
+  "ttft_ms": 1005,
+  "type": "result",
+  "duration_ms": 169736,
+  "uuid": "b0a21061-ebf7-433c-aa78-1d5b676f47b5",
+  "ttft_stream_ms": 800,
+  "time_to_request_ms": 103,
+  "first_content_frame_ms": 800,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 36,
+      "outputTokens": 22236,
+      "cacheReadInputTokens": 463075,
+      "cacheCreationInputTokens": 60416,
+      "webSearchRequests": 0,
+      "costUSD": 0.4866405000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 11214,
+      "cacheCreationEphemeral5mInputTokens": 15842,
+      "cacheCreationEphemeral1hInputTokens": 44574,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 1989,
+      "cacheReadInputTokens": 3146,
+      "cacheCreationInputTokens": 11706,
+      "webSearchRequests": 0,
+      "costUSD": 0.0024896099999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 581,
+      "cacheCreationEphemeral5mInputTokens": 11706,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-20T18:21:24.227Z",
+  "written_at": "2026-12-10T03:40:46.624Z"
+}

@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Wrong. The answer is b, a step limit that stops the loop and reports what happened, because an agent stuck repeating a failing step may never finish on its own."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Partly right. The answer is 4 model calls, but the program runs each tool, because the model can only output text asking for one."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partly right. The model chooses using each tool's full description (its name, what it does, and its parameters), because a name alone can mislead about what the tool does or what input it needs."
+    }
+  ],
+  "summary": "Work on how your program should stop an agent that is stuck repeating itself. Next step: what should your program report when the agent hits its step limit?"
+}

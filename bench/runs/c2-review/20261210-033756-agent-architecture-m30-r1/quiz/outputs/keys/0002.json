@@ -1,0 +1,55 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "In an agent the model owns the control flow: it decides the next step from what it has seen. In the others, code fixes the order or the repeat condition, even though a model does work inside. Picking a, c or d shows M7: thinking that using a model with tools, several steps or a loop makes something an agent.",
+      "distractors": {"a": "M7", "c": "M7", "d": "M7"}
+    },
+    {
+      "id": "q2",
+      "answer": "workflow",
+      "accepted": ["a workflow", "it is a workflow", "it's a workflow", "fixed workflow", "a fixed workflow", "it is a fixed workflow", "it's a fixed workflow", "routing workflow", "a routing workflow"],
+      "rationale": "The model only supplies a label; code decides which steps run and in what order, so code owns the control flow. Answering agent shows M7: thinking that any decision made by a model makes the system an agent. No reason is required for full credit."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "Its steps and their order are the same for every manual and known in advance, so code can fix them. In the other tasks, what to do next depends on what turns up along the way. Picking one of those suggests M8: using an agent, or not, without regard to whether the steps can be known in advance."
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "Routine bookings have known steps, so fixed steps keep the common case cheap and predictable, and the agent's extra cost is paid only for faults, whose steps vary. One agent for everything (a) works but overpays on most requests (M8); a single chain (b) cannot adapt to unusual faults; c puts the flexibility on the wrong side.",
+      "distractors": {"a": "M8"}
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "An agent calls the model to choose each next step, resending the growing history, while a workflow's order is already in code. Picking c or d shows M4, that the model runs the tools itself.",
+      "distractors": {"c": "M4", "d": "M4"}
+    },
+    {
+      "id": "q6",
+      "answer": "Its steps can't be known in advance, because what to do next depends on what happens along the way.",
+      "accepted": [
+        "The steps can't be predicted in advance.",
+        "The steps are unpredictable.",
+        "Unpredictable steps.",
+        "The steps are unknown.",
+        "The steps change depending on what happens along the way.",
+        "You can't plan the steps in advance.",
+        "You can't know the steps ahead of time.",
+        "The steps aren't known in advance.",
+        "The path isn't known ahead of time.",
+        "The steps can't be fixed or hardcoded beforehand.",
+        "The next step depends on the results of earlier steps in ways you can't script.",
+        "What to do next depends on what it finds.",
+        "The model has to decide the next step based on earlier results.",
+        "It is open-ended, so the number and order of steps are unknown."
+      ],
+      "rationale": "Full credit needs the idea that the steps, their order or their number cannot be fixed ahead of time. 'It is complex' or 'it has many steps' alone is wrong, since a long task with known steps suits a workflow; that answer shows M8: thinking an agent is the better choice for any bigger or harder task."
+    }
+  ]
+}

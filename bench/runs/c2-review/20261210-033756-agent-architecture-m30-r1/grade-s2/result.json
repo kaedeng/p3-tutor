@@ -1,0 +1,123 @@
+{
+  "duration_api_ms": 50107,
+  "stop_reason": "end_turn",
+  "session_id": "368893e0-22ba-4748-8647-dbbdebdada7a",
+  "total_cost_usd": 0.26098990000000005,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 28374,
+    "cache_read_input_tokens": 298737,
+    "output_tokens": 3911,
+    "output_tokens_details": {
+      "thinking_tokens": 679
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 28374,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 87,
+        "cache_read_input_tokens": 44516,
+        "cache_creation_input_tokens": 1426,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1426
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 30,
+      "outputTokens": 7146,
+      "cacheReadInputTokens": 350789,
+      "cacheCreationInputTokens": 44732,
+      "webSearchRequests": 0,
+      "costUSD": 0.26098990000000005,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2323,
+      "cacheCreationEphemeral5mInputTokens": 16358,
+      "cacheCreationEphemeral1hInputTokens": 28374,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 2,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grade-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 19,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "3 of 6 right, 2 partly right, 1 wrong. Feedback for each answer is in `grades/0001-s2.json`.\n\nWork on how your program should stop an agent that is stuck repeating itself. What should your program report when the agent hits its step limit?",
+  "ttft_ms": 1157,
+  "type": "result",
+  "duration_ms": 50478,
+  "uuid": "30c14c46-e9b9-42ae-a50c-852eb33813fb",
+  "ttft_stream_ms": 709,
+  "time_to_request_ms": 88,
+  "first_content_frame_ms": 709,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 30,
+      "outputTokens": 7146,
+      "cacheReadInputTokens": 350789,
+      "cacheCreationInputTokens": 44732,
+      "webSearchRequests": 0,
+      "costUSD": 0.26098990000000005,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2323,
+      "cacheCreationEphemeral5mInputTokens": 16358,
+      "cacheCreationEphemeral1hInputTokens": 28374,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-20T18:21:24.227Z",
+  "written_at": "2026-12-10T03:38:47.363Z"
+}
