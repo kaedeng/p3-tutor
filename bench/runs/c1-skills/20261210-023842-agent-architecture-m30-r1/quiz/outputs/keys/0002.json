@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "In an agent the model owns the control flow: it decides what happens next based on each result. In the router (a), the retry loop (c) and the three-step script (d), the model does work, but code fixes what can happen next, so they are workflows."
+    },
+    {
+      "id": "q2",
+      "answer": "The code always runs the training check before booking, while an agent's model decides the steps itself and could skip it.",
+      "accepted": [
+        "The code forces the training check to happen every time, but an agent might skip it.",
+        "The order is fixed in code, so the model cannot skip the check.",
+        "The model cannot skip the check because code controls the order of steps."
+      ],
+      "rationale": "Full credit: in a workflow code controls the order, so the check is guaranteed; contrasting this with the agent may be implied. Saying only that workflows are more predictable or reliable, without saying that code fixes the step or that the model cannot skip it, is partial. Saying a stronger prompt gives the agent the same guarantee is wrong."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "An agent is worth it when the steps cannot be known in advance, as when each finding determines the next check. Many steps (a), many wordings (b) and several request types (d) can all be handled by paths written ahead of time."
+    },
+    {
+      "id": "q4",
+      "answer": 3,
+      "tolerance": 0,
+      "rationale": "The agent makes 4 calls (three lookup requests and one final answer) and the workflow makes 1, so the difference is 3. An answer of 4 gives the agent's total. An answer of 0, from believing the model runs all the lookups itself inside one call, shows M4."
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "Routine bookings have known steps, so fixed code handles them cheaply and predictably, and the agent's extra calls are spent only on the open-ended cases. A single agent (b) works but pays agent costs on every booking, scripted branches (c) miss unplanned faults, and (d) has the two assignments backwards."
+    },
+    {
+      "id": "q6",
+      "answer": "d",
+      "rationale": "A workflow can only follow paths its code provides, so it loses the flexibility to handle unplanned steps. It can still call tools (a) and use a model to write replies (c), and its number of calls becomes more predictable (b)."
+    }
+  ]
+}

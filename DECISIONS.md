@@ -26,8 +26,25 @@ They are about what you chose and what you saw, and the Builder and the Guide ne
 Of everything you changed while building `c1-skills`, which one change to a skill made the biggest difference, and how do you know?
 Name the round, and give the evidence: a rating that moved, a check in `REPORT.md` that moved, or a quote from an output before and after.
 
-TODO: your answer to prompt 1.
+I think the round 2 was the best, editing teach skill.
+Before:
+"
+Which of these systems is an agent?
+a) A script that always searches the manuals, then has a model summarize the results
+b) A script that has a model draft, check, then rewrite every answer, in that order
+c) A program that lets a model pick each next tool until the model decides it's done
+d) A script that sends a model one long prompt spelling out every rule to follow
+"
+After
+"
+What makes a system an agent rather than a workflow?
+a) The model, not the code, runs each tool
+b) The model, not the code, chooses each next step
+c) The model is called several times, not once
+d) The model is given tools, not only text
+"
 
+it went from being too easy, to actually having some difficulty, since the first part was actually just too easy to answer by trial by elimination.
 ---
 
 ## 2. Step 2: which review loop earned its cost

@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Wrong. The answer is c: the model outputs a request such as check_calendar(\"laser cutter\", \"<tomorrow's date>\"), and your program runs it. You're assuming the model can open the booking system itself, but all it can do is write text."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The step limit lives in the program, so it works even when the model keeps choosing the same edit."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Wrong. It's 4 calls: three that each request a tool, plus one that writes the answer. The model can't run tools itself, so each call stops at its request, the program runs the tool, and it calls the model again with the result."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partly right. The result does go back to the model, but you skipped the why. Add: the program calls the model again with the result in its input, so the model can choose its next step or write the final answer."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Partly right. Picking from the tool names and descriptions is correct, but the model remembers nothing from earlier sessions on its own. It only knows its training and its current input, so your program would have to save past choices and send them back in."
+    }
+  ],
+  "summary": "You know an agent is a loop, it needs a step limit, and the model picks tools from their descriptions. Fix this: the model only writes a request, and your program runs the tool and calls the model again. Next, trace the laser cutter question, labeling each step \"model\" or \"program\"."
+}

@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The model's output is only a request; your program is what actually runs check_calendar."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Wrong. The fix is b, a step limit that stops the loop and reports what happened. You're assuming more steps will eventually get there, but 40 rounds of the same edit and same failing test show it's stuck, and the program has to end it."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Partly right: 4 calls is correct, but the model never runs a tool. Each of the first three calls only outputs a request, such as check_calendar with its arguments; your program runs it and sends the result into the next call."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. That next input is the only way the model learns what the tool returned."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partly right: the name helps, but the program also gives the model each tool's description and parameters, and it chooses using all of them. For example, \"search_manuals: searches machine manuals for safety and training rules\" tells it where to check training requirements, which the name alone doesn't."
+    }
+  ],
+  "summary": "You've got what makes an agent, what a tool request is, and how results get back to the model. Fix this first: the model only asks for a tool, and your program runs it and controls the loop, including when to stop. Next, write a short Python loop in pseudocode for the laser cutter question, marking which lines call the model and which run a tool, and add a step limit."
+}

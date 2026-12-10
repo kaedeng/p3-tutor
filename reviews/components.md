@@ -19,11 +19,38 @@ An example of a finished entry:
 - Kept in final: yes
 -->
 
-### TODO: the component's name
+### quiz
 
-- Kind: TODO
-- Step added: TODO
+- Kind: skill
+- Step added: c1-skills
 - Purpose: TODO
-- With and without: TODO
+- With and without: reviews/c1-skills.md, Round 1 (without) and Round 2 (with)
+- Review: TODO
+- Kept in final: TODO
+
+### tutor
+
+- Kind: skill
+- Step added: c1-skills
+- Purpose: TODO
+- With and without: reviews/c1-skills.md, Round 5 (without) and Round 6 (with)
+- Review: TODO
+- Kept in final: TODO
+
+### grade
+
+- Kind: skill
+- Step added: c1-skills
+- Purpose: TODO
+- With and without: reviews/c1-skills.md, Round 6 (without) and Round 7 (with)
+- Review: TODO
+- Kept in final: TODO
+
+### teach
+
+- Kind: skill
+- Step added: c1-skills
+- Purpose: TODO
+- With and without: none yet: it ships in c0-baseline and is unchanged in c1-skills, so every run so far holds it
 - Review: TODO
 - Kept in final: TODO

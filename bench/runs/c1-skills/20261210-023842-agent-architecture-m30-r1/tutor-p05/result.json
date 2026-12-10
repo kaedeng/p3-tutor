@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 13285,
+  "stop_reason": "end_turn",
+  "session_id": "1562b640-db0d-4064-8f2a-811b45b3a204",
+  "total_cost_usd": 0.11360920000000001,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 21282,
+    "cache_read_input_tokens": 112352,
+    "output_tokens": 1723,
+    "output_tokens_details": {
+      "thinking_tokens": 747
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 21282,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 128,
+        "cache_read_input_tokens": 37781,
+        "cache_creation_input_tokens": 1069,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1069
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1723,
+      "cacheReadInputTokens": 112352,
+      "cacheCreationInputTokens": 21282,
+      "webSearchRequests": 0,
+      "costUSD": 0.11360920000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 747,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 21282,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "You don't need to train a model to get better tool calls for your assistant; start by writing clear tool descriptions, which the model reads to decide which tool to use and how.\n\nPPO is a reinforcement learning method that trains a model using rewards, in small steps. I've skipped the derivation because training is outside your mission.\n\nWhat do you think a booking tool's description should tell the model? Or would you like to see an example one?",
+  "ttft_ms": 1017,
+  "type": "result",
+  "duration_ms": 13502,
+  "uuid": "e8a10952-ec53-4bf2-866d-fd5931ca3fae",
+  "ttft_stream_ms": 689,
+  "time_to_request_ms": 151,
+  "first_content_frame_ms": 689,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1723,
+      "cacheReadInputTokens": 112352,
+      "cacheCreationInputTokens": 21282,
+      "webSearchRequests": 0,
+      "costUSD": 0.11360920000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 747,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 21282,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-20T18:21:24.227Z",
+  "written_at": "2026-12-10T02:39:34.233Z"
+}

@@ -1,0 +1,35 @@
+{
+  "id": "0001",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "An agent is a system where the model directs its own process and tool use, choosing each step in a loop until it stops; in a workflow, code fixes the path. Retries (M2), tool access (M1) and several calls (M4) all appear inside workflows, where code still decides what runs next.",
+      "distractors": {"a": "M2", "b": "M1", "d": "M4"}
+    },
+    {
+      "id": "q2",
+      "answer": "workflow",
+      "accepted": ["a workflow", "it is a workflow", "it's a workflow", "routing workflow", "a routing workflow", "workflow (routing)", "a workflow (routing)"],
+      "rationale": "The model classifies the ticket once and code then runs one of three predefined paths: this is the routing workflow. An answer of agent shows M1, taking a model's choice inside fixed paths for the model directing its own process."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "An agent gets ground truth from the environment at each step, such as tool call results or code execution, and uses it to judge its progress. Its own plan or reasoning (M5) is not feedback from the environment, and a grader model's score is another model's opinion, the evaluator-optimizer workflow's signal.",
+      "distractors": {"a": "M5", "d": "M5"}
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "Agents fit open-ended problems where the number of steps cannot be predicted and no fixed path can be hardcoded, as in fixing a bug in an unfamiliar codebase. Ten known steps are prompt chaining (M4), a classifier is a single call or routing however high the stakes (M3), and redraft-until-approved is the evaluator-optimizer workflow (M2).",
+      "distractors": {"a": "M4", "b": "M3", "c": "M2"}
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "The article advises the simplest solution that works and says a single LLM call optimized with retrieval and in-context examples is usually enough; add a workflow, then an agent, only when it improves results. Picking a chain, a vote or a capped agent shows M3, treating more complexity as the default.",
+      "distractors": {"b": "M3", "c": "M3", "d": "M3"}
+    }
+  ]
+}

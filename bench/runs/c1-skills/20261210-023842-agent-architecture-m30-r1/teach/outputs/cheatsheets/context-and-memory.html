@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet: context and memory</title>
+<style>
+  :root { --bg: #fffdf8; --text: #1f1d1a; --rule: #e4dfd4; --accent: #9a4517; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #171614; --text: #e9e5dc; --rule: #36332e; --accent: #eaa77a; } }
+  body { margin: 0 auto; max-width: 40rem; padding: 2rem 1.25rem; background: var(--bg); color: var(--text);
+         font-family: Charter, Cambria, Georgia, serif; line-height: 1.5; }
+  h2 { font-size: 1.15rem; margin-top: 1.75rem; }
+  a { color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--rule); }
+  @media print { :root { --bg: #fff; --text: #000; --rule: #ccc; --accent: #000; } body { padding: 0; font-size: 11pt; } }
+</style>
+</head>
+<body>
+<h1>Context and memory</h1>
+<p><a href="../lessons/0001-context-and-memory.html">Full lesson</a></p>
+
+<h2>In the context window (every call)</h2>
+<p>System prompt + tool definitions + messages + tool results + the reply. Limited, billed per token, and recall gets worse as it fills (context rot).</p>
+
+<h2>Where information lives</h2>
+<table>
+  <tr><th>Kind</th><th>Who keeps it</th><th>Reaches the model by</th></tr>
+  <tr><td>Between steps (short-term)</td><td>your program's message list</td><td>being sent with every call</td></tr>
+  <tr><td>Between sessions (long-term)</td><td>your file or database</td><td>being loaded or looked up</td></tr>
+  <tr><td>Documents (retrieval)</td><td>your document store</td><td>search, then top few pages</td></tr>
+  <tr><td>Agent's notes</td><td>file outside the context</td><td>being read back</td></tr>
+</table>
+
+<h2>Deciding where something goes</h2>
+<ul>
+  <li>Small and needed every time: put it in every call.</li>
+  <li>Big or rarely needed: fetch it with a tool.</li>
+  <li>Changes often or must be right: look it up from the real source.</li>
+  <li>Must outlast the chat: save it, then load it.</li>
+</ul>
+
+<h2>History too long?</h2>
+<p>1. Clear old tool results. 2. Compact (summarize, start fresh). 3. Keep notes for exact details.</p>
+
+<h2>Cost of one request</h2>
+<p>Total input = sum of the input of <em>every</em> call. Each call includes everything before it.</p>
+</body>
+</html>

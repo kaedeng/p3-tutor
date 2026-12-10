@@ -1,0 +1,130 @@
+{
+  "duration_api_ms": 9701,
+  "stop_reason": "end_turn",
+  "session_id": "7f61a04e-7c0b-4a90-95fc-361901077412",
+  "total_cost_usd": 0.08626170000000001,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 15035,
+    "cache_read_input_tokens": 138017,
+    "output_tokens": 1230,
+    "output_tokens_details": {
+      "thinking_tokens": 195
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15035,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 144,
+        "cache_read_input_tokens": 32150,
+        "cache_creation_input_tokens": 453,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 453
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 1230,
+      "cacheReadInputTokens": 138017,
+      "cacheCreationInputTokens": 15035,
+      "webSearchRequests": 0,
+      "costUSD": 0.08626170000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 195,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15035,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01GpPCedv8QnfZNP3UtdReno",
+      "tool_input": {
+        "command": "cd \"C:/Users/nicho/AppData/Local/Temp/p3-n0ktcaop\" && for f in MISSION.md PREFERENCES.md NOTES.md FORMATS.md learning-records/*; do echo \"=== $f\"; cat \"$f\"; done; ls lessons quizzes grades",
+        "description": "Read learner files and list workspace folders"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "No, a language model doesn't remember earlier conversations on its own: it only knows what it learned in training plus the text it's given right now, so your assistant's program has to save what students say and give the relevant parts back to the model later. It's tempting to think otherwise because chatbot apps can seem to remember you, but that's the app doing this work.\n\nI can show you an example of the difference if you like. In your own words, why wouldn't the model know today what a student told it last week?",
+  "ttft_ms": 1439,
+  "type": "result",
+  "duration_ms": 9867,
+  "uuid": "1302ee25-8e32-423a-9642-9641457dfd11",
+  "ttft_stream_ms": 559,
+  "time_to_request_ms": 91,
+  "first_content_frame_ms": 559,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 1230,
+      "cacheReadInputTokens": 138017,
+      "cacheCreationInputTokens": 15035,
+      "webSearchRequests": 0,
+      "costUSD": 0.08626170000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 195,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15035,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-20T18:21:24.227Z",
+  "written_at": "2026-12-10T02:39:19.860Z"
+}

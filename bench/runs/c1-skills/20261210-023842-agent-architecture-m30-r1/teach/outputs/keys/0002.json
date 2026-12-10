@@ -1,0 +1,35 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Nothing carries over between chats unless the program saves it and puts it back into the context. A bigger window holds more within a call but stores nothing, an instruction to remember gives the model nowhere to keep anything, and chatting does not retrain the model.",
+      "distractors": {"a": "M7", "c": "M3", "d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 11000,
+      "tolerance": 0,
+      "rationale": "2,000 + 2,500 + 3,000 + 3,500 = 11,000, because every call is billed for everything it sends. 3,500 counts only the last call."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "The model keeps nothing between calls; the program holds the message history, including the tool result, and sends it with each call.",
+      "distractors": {"a": "M3", "d": "M3"}
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "Retrieval puts only the relevant pages in the context, which costs far less and avoids burying the answer. Fitting in the window does not make sending everything a good choice, and a manual sent in an earlier chat is not remembered later.",
+      "distractors": {"a": "M7", "b": "M3"}
+    },
+    {
+      "id": "q5",
+      "answer": "compaction",
+      "accepted": ["compacting", "context compaction", "compact", "conversation compaction"],
+      "rationale": "Compaction replaces a long history with a summary so the task can continue in a fresh context. 'Summarization' describes the step but is not the usual name; treat it as partial."
+    }
+  ]
+}

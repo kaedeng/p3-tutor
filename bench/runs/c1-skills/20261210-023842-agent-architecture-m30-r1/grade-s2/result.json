@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 20202,
+  "stop_reason": "end_turn",
+  "session_id": "28570edb-f09a-47e0-8460-b70a4314e651",
+  "total_cost_usd": 0.1434593,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 25445,
+    "cache_read_input_tokens": 115233,
+    "output_tokens": 3014,
+    "output_tokens_details": {
+      "thinking_tokens": 370
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 25445,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 211,
+        "cache_read_input_tokens": 40560,
+        "cache_creation_input_tokens": 2453,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2453
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 3014,
+      "cacheReadInputTokens": 115233,
+      "cacheCreationInputTokens": 25445,
+      "webSearchRequests": 0,
+      "costUSD": 0.1434593,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 370,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25445,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 14,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**3 of 6 right, 2 partly right, 1 wrong.**\n\nYou've got what makes an agent, what a tool request is, and how results get back to the model. Fix this first: the model only asks for a tool, and your program runs it and controls the loop, including when to stop.\n\n**Next step:** write a short Python-style pseudocode loop for the laser cutter question. Mark which lines call the model and which run a tool, and add a step limit.\n\nFeedback for each answer is in `grades/0001-s2.json`.",
+  "ttft_ms": 757,
+  "type": "result",
+  "duration_ms": 20369,
+  "uuid": "64026440-2e59-49fa-ab1c-223f240ba4d7",
+  "ttft_stream_ms": 587,
+  "time_to_request_ms": 88,
+  "first_content_frame_ms": 588,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 3014,
+      "cacheReadInputTokens": 115233,
+      "cacheCreationInputTokens": 25445,
+      "webSearchRequests": 0,
+      "costUSD": 0.1434593,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 370,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25445,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-20T18:21:24.227Z",
+  "written_at": "2026-12-10T02:39:03.206Z"
+}

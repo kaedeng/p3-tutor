@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Monday a student tells your assistant, \"I only ever use the Prusa printer.\" On Friday, in a new chat, the assistant asks which printer they use. The program stores nothing between chats. Which change fixes this?",
+      "options": [
+        {"id": "a", "text": "Switch to a model that has a much larger context window"},
+        {"id": "b", "text": "Save the preference, then load it into each new chat"},
+        {"id": "c", "text": "Tell the model in its instructions to remember every user"},
+        {"id": "d", "text": "Wait for the model to learn it from repeated chats"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "An agent answers one request using 4 model calls. The first call sends 2,000 input tokens. Each later call sends everything the previous call sent plus 500 new tokens. How many input tokens are sent in total across all 4 calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "At step 2 of a request, a manual search returned the torque setting for a drill press. At step 5 of the same request, the model states that setting correctly without searching again. Nothing has been removed from the history. How did it have the value?",
+      "options": [
+        {"id": "a", "text": "The model stored the value internally after reading it once"},
+        {"id": "b", "text": "The search tool stayed connected to the model between calls"},
+        {"id": "c", "text": "The program sent the earlier search result again at step 5"},
+        {"id": "d", "text": "The model was briefly retrained on the page at step 2"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your team has 600 pages of manuals. All of them would fit in the model's context window, the budget is small, and a typical question needs one or two pages. Which design is best?",
+      "options": [
+        {"id": "a", "text": "Send all the manuals with every call, since they fit"},
+        {"id": "b", "text": "Send all the manuals once, in each student's first chat"},
+        {"id": "c", "text": "Send no manuals and rely on what the model learned"},
+        {"id": "d", "text": "Search the manuals and send only the best matching pages"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "What is the one-word name for this technique: when a conversation nears the context window limit, the program summarizes it and continues in a fresh context that starts from the summary?"
+    }
+  ]
+}

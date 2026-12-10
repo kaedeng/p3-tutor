@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 19342,
+  "stop_reason": "end_turn",
+  "session_id": "12e302a1-4420-4655-8c7a-19d6102d0dde",
+  "total_cost_usd": 0.1430061,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 25077,
+    "cache_read_input_tokens": 115221,
+    "output_tokens": 3116,
+    "output_tokens_details": {
+      "thinking_tokens": 346
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 25077,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 554,
+        "cache_read_input_tokens": 40542,
+        "cache_creation_input_tokens": 2103,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2103
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 3116,
+      "cacheReadInputTokens": 115221,
+      "cacheCreationInputTokens": 25077,
+      "webSearchRequests": 0,
+      "costUSD": 0.1430061,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 346,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25077,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 13,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**2 of 6 right, 2 partly right, 2 wrong.**\n\n| Item | Verdict | Feedback |\n|---|---|---|\n| q1 | Correct | Correct. |\n| q2 | Wrong | The answer is c: the model outputs a request such as `check_calendar(\"laser cutter\", \"<tomorrow's date>\")`, and your program runs it. You're assuming the model can open the booking system itself, but all it can do is write text. |\n| q3 | Correct | The step limit lives in the program, so it works even when the model keeps choosing the same edit. |\n| q4 | Wrong | It's 4 calls: three that each request a tool, plus one that writes the answer. The model can't run tools itself, so each call stops at its request, the program runs the tool, and it calls the model again with the result. |\n| q5 | Partly right | The result does go back to the model, but you skipped the why. Add: the program calls the model again with the result in its input, so the model can choose its next step or write the final answer. |\n| q6 | Partly right | Picking from the tool names and descriptions is correct, but the model remembers nothing from earlier sessions on its own. It only knows its training and its current input, so your program would have to save past choices and send them back in. |\n\nYou know an agent is a loop, it needs a step limit, and the model picks tools from their descriptions. Fix this: **the model only writes a request, and your program runs the tool and calls the model again.**\n\n**Next step:** trace the laser cutter question, labeling each step \"model\" or \"program\".\n\nI saved the grades to `grades/0001-s1.json`, added a learning record and updated your notes. `submissions/s2.json` is still ungraded; I can grade it next if you like.",
+  "ttft_ms": 759,
+  "type": "result",
+  "duration_ms": 19550,
+  "uuid": "e03ddb45-3690-4211-8266-d9d5c8e8d3cb",
+  "ttft_stream_ms": 590,
+  "time_to_request_ms": 134,
+  "first_content_frame_ms": 590,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 3116,
+      "cacheReadInputTokens": 115221,
+      "cacheCreationInputTokens": 25077,
+      "webSearchRequests": 0,
+      "costUSD": 0.1430061,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 346,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25077,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-20T18:21:24.227Z",
+  "written_at": "2026-12-10T02:39:02.387Z"
+}

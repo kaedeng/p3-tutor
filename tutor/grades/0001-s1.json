@@ -1,0 +1,37 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. Retries, tools and several calls all show up in workflows too; what makes an agent is that the model directs the steps."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The model makes one choice, and code then runs a fixed path: this is the routing workflow."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": null,
+      "feedback": "Wrong. The answer is b, the results of its tool calls and code runs. A grader model's score is one model's opinion of another, which is the evaluator-optimizer workflow's signal. Ground truth comes from the environment, such as a test passing or failing."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M2",
+      "feedback": "Wrong. The answer is d, a bug fix in an unseen codebase, because nobody can list its steps in advance. Redrafting until a reviewer approves is a loop that code fixes, the evaluator-optimizer workflow. A feedback loop alone does not make a system an agent."
+    },
+    {
+      "id": "q5",
+      "verdict": "wrong",
+      "misconception": "M3",
+      "feedback": "Wrong. The answer is a: start with one LLM call with retrieval and a few examples, which the article says is usually enough. Each step up, to a workflow and then an agent, adds latency and cost, so take it only when results measurably improve."
+    }
+  ],
+  "summary": "You have the definition down: an agent is the model directing its own steps, and a model choosing among fixed paths is still a workflow. Fix this: a loop with a grader model is a workflow, and an agent checks its progress against the environment, such as test results. Next, take the five workflow patterns in 'Building effective agents' (chaining, routing, parallelization, orchestrator-workers, evaluator-optimizer) and say for each what fixes the path."
+}

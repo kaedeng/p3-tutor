@@ -1,0 +1,61 @@
+{
+  "id": "0001",
+  "objective": "O1",
+  "title": "Workflows and agents: telling them apart and choosing one",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "What turns a workflow into an agent?",
+      "options": [
+        {"id": "a", "text": "A retry loop that reruns a step when its check fails"},
+        {"id": "b", "text": "A web search tool and code runner the model can call"},
+        {"id": "c", "text": "The model choosing each next step until it decides to stop"},
+        {"id": "d", "text": "Several model calls that each handle one part of the task"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O1",
+      "stem": "Is a support bot whose model picks which of three fixed prompts answers each ticket a workflow or an agent?"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "What gives an agent ground truth about its progress at each step?",
+      "options": [
+        {"id": "a", "text": "A plan the model wrote at the start of the task"},
+        {"id": "b", "text": "Results returned by its tool calls and code runs"},
+        {"id": "c", "text": "A grader model that scores each draft it writes"},
+        {"id": "d", "text": "Step-by-step reasoning the model writes before each action"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "Which task suits an agent better than a workflow?",
+      "options": [
+        {"id": "a", "text": "A ten-step report from outline through final edit"},
+        {"id": "b", "text": "A ticket classifier where a wrong label is costly"},
+        {"id": "c", "text": "A product description redrafted until a reviewer model approves"},
+        {"id": "d", "text": "A bug fix in a codebase the system has never seen"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "Which design should you try first for a new LLM feature, per Anthropic's 'Building effective agents'?",
+      "options": [
+        {"id": "a", "text": "One LLM call with retrieval and a few examples"},
+        {"id": "b", "text": "A prompt chain with a check after each step"},
+        {"id": "c", "text": "An agent with a cap on its iterations"},
+        {"id": "d", "text": "Three parallel calls that vote on the answer"}
+      ]
+    }
+  ]
+}

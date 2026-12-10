@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows vs. agents",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which of these systems is an agent?",
+      "options": [
+        {"id": "a", "text": "A router where the model labels a question and code picks the handler"},
+        {"id": "b", "text": "A help bot whose model reads each result and picks the next action"},
+        {"id": "c", "text": "A loop where code has the model redraft until a format check passes"},
+        {"id": "d", "text": "A script where the model summarizes a manual, translates it, then proofreads it"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In one sentence, why is a fixed workflow safer than an agent for ensuring training is checked before a machine is booked?"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which of these tasks most needs an agent?",
+      "options": [
+        {"id": "a", "text": "Booking a laser cutter through eight steps in a set order"},
+        {"id": "b", "text": "Answering thousands of differently worded questions with one manual search each"},
+        {"id": "c", "text": "Diagnosing a broken 3D printer through checks that depend on earlier findings"},
+        {"id": "d", "text": "Sorting incoming messages into five request types, each with its own script"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "How many fewer model calls does a workflow make than an agent for a three-lookup request? The workflow's code runs all three lookups, then calls the model once. The agent's model requests one lookup per call, then answers.",
+      "unit": "model calls"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which design best fits a small budget when most requests are routine bookings and a few are open-ended troubleshooting?",
+      "options": [
+        {"id": "a", "text": "A router that sends bookings to fixed code and troubleshooting to an agent"},
+        {"id": "b", "text": "A single agent that handles both using calendar and manual search tools"},
+        {"id": "c", "text": "A fixed workflow that has a scripted branch for each known fault"},
+        {"id": "d", "text": "An agent that handles bookings and passes troubleshooting to a fixed checklist"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "What do you give up by replacing an agent with a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "Access to tools such as the booking calendar and manual search"},
+        {"id": "b", "text": "A predictable number of model calls for each incoming request"},
+        {"id": "c", "text": "Replies that a language model writes in ordinary, natural language"},
+        {"id": "d", "text": "Handling of requests that need steps nobody wrote into the code"}
+      ]
+    }
+  ]
+}
