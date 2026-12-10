@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory</title>
+  <style>
+    :root { --bg: #fffdf8; --text: #1f1d1a; --rule: #e4dfd4; --accent: #9a4517; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #171614; --text: #e9e5dc; --rule: #36332e; --accent: #eaa77a; } }
+    body { margin: 0 auto; max-width: 40rem; padding: 2rem 1.25rem; background: var(--bg); color: var(--text);
+           font-family: Charter, Cambria, Georgia, serif; line-height: 1.5; }
+    a { color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--rule); }
+    @media print { :root { --bg: #fff; --text: #000; --accent: #000; --rule: #ccc; } }
+  </style>
+</head>
+<body>
+  <h1>Context and memory</h1>
+  <p><strong>Context window:</strong> all the text the model can reference for one response, including the response. It is limited and measured in tokens.</p>
+
+  <h2>Where does it go?</h2>
+  <table>
+    <tr><th>If the information is</th><th>Then</th><th>Example</th></tr>
+    <tr><td>Short and needed almost every time</td><td>Keep it in the system prompt</td><td>Safety rules</td></tr>
+    <tr><td>Needed in a later session</td><td>Save it and load it with a tool</td><td>Training status</td></tr>
+    <tr><td>Large or only sometimes needed</td><td>Retrieve the part you need</td><td>Machine manuals</td></tr>
+  </table>
+
+  <h2>Terms</h2>
+  <table>
+    <tr><th>Term</th><th>Meaning</th></tr>
+    <tr><td>Short-term memory</td><td>The message list for one conversation. Your code resends it on every call.</td></tr>
+    <tr><td>Long-term memory</td><td>Data saved outside the window and used across conversations.</td></tr>
+    <tr><td>Context rot</td><td>Recall gets worse as the window fills.</td></tr>
+    <tr><td>Tool result clearing</td><td>Replace an old tool result with a short placeholder.</td></tr>
+    <tr><td>Compaction</td><td>Summarize a filling conversation and restart with the summary.</td></tr>
+    <tr><td>Note-taking</td><td>The agent writes notes to a file and reads them back later.</td></tr>
+    <tr><td>Chunking</td><td>Split a document into pieces of related content.</td></tr>
+    <tr><td>Retrieval</td><td>Find the relevant pieces and put only those in context.</td></tr>
+    <tr><td>Just-in-time retrieval</td><td>Keep short pointers in context and load the data when needed.</td></tr>
+  </table>
+
+  <p>From <a href="../lessons/0001-context-and-memory.html">lesson 1</a>. Source: <a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>.</p>
+</body>
+</html>

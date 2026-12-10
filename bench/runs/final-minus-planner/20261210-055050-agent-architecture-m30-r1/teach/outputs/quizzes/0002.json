@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your model's context window holds 100,000 tokens. Your code sends a request with 130,000 tokens of input. What happens?",
+      "options": [
+        {"id": "a", "text": "The request is rejected with an error"},
+        {"id": "b", "text": "The model silently skips the oldest text"},
+        {"id": "c", "text": "The window grows to fit the request"},
+        {"id": "d", "text": "The extra text is saved for later"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Tuesday a student tells your assistant their project is a lamp. On Friday they start a new session, and the assistant has no idea what the project is. Your program saves nothing between sessions. Why does the assistant not know?",
+      "options": [
+        {"id": "a", "text": "The model lost it during later retraining"},
+        {"id": "b", "text": "Friday's new message list never included it"},
+        {"id": "c", "text": "The context window overflowed and dropped it"},
+        {"id": "d", "text": "Clearing old tool results had erased it"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "An agent's message list holds an old 1,200-token tool result. The agent will make 3 more model calls, each sending the whole list. Before those calls, your code replaces the result with a 20-token placeholder. How many input tokens does this save across the 3 calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A router manual is 300 pages long, and each student question needs only a page or two of it. Which design keeps cost low while still answering from the manual?",
+      "options": [
+        {"id": "a", "text": "Paste all of the pages into every request"},
+        {"id": "b", "text": "Send the first ten pages with every request"},
+        {"id": "c", "text": "Search the pages and send only the matches"},
+        {"id": "d", "text": "Leave the manual out and ask the model"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A conversation is close to filling the context window. Your code has the model summarize it, then starts a fresh message list containing that summary. What is this technique called? Answer in one word."
+    }
+  ]
+}

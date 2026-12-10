@@ -8,6 +8,7 @@
 ## Objectives
 
 - O1: tell a workflow from an agent, and choose the simplest design that fits a task (source: Anthropic, "Building effective agents", Dec 2024).
+- O2: trace FIFO and LRU page replacement on a reference string, count the page faults, and explain why LRU usually beats FIFO and why FIFO can get worse with more frames (Belady's anomaly) (source: OSTEP ch. 22, "Beyond Physical Memory: Policies").
 
 ## Misconceptions (ids for quizzes and grades)
 
@@ -16,6 +17,10 @@
 - M3: more complexity or autonomy is the better default, so an agent or workflow beats a single LLM call.
 - M4: a system with many steps or many model calls is an agent.
 - M5: an agent judges its progress from its own plan or reasoning, without feedback from the environment.
+- M6: a hit moves a page to the back of the FIFO queue, so FIFO keeps recently used pages (FIFO run as LRU).
+- M7: LRU evicts the page loaded longest ago, ranking pages by load time instead of last use (LRU run as FIFO).
+- M8: more frames never cause more page faults, whatever the policy.
+- M9: exact LRU needs to know future references (LRU confused with OPT).
 
 ## Working notes
 

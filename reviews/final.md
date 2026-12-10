@@ -31,7 +31,7 @@ the guard worked in the bench since keys/0001.json says it blocked with the guar
 
 ## Major review
 
-**Run:** bench/runs/final/TODO
+**Run:** bench/runs/final/20261210-052801-agent-architecture-m30-r1
 
 **Live tries:**
 
@@ -41,25 +41,25 @@ TODO: one line that points at your three learning sessions under Learning sessio
 
 #### Technical correctness and facts
 
-Rating: TODO
+Rating: 5/5
 
 TODO
 
 #### Pedagogy
 
-Rating: TODO
+Rating: 4/5
 
 TODO
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 4/5
 
 TODO
 
 #### Overall quality
 
-Rating: TODO
+Rating: 4/5
 
 TODO
 
@@ -67,31 +67,31 @@ TODO
 
 #### Difficulty
 
-Rating: TODO
+Rating: 5/5
 
 TODO
 
 #### Coverage of the lesson's core
 
-Rating: TODO
+Rating: 5/5
 
 TODO
 
 #### Wording and possible misreadings
 
-Rating: TODO
+Rating: 5/5
 
 TODO
 
 #### Writing quality
 
-Rating: TODO
+Rating: 4/5
 
 TODO
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5/5
 
 TODO
 
@@ -99,19 +99,19 @@ TODO
 
 #### Useful
 
-Rating: TODO
+Rating: 4/5
 
 TODO
 
 #### Explains enough
 
-Rating: TODO
+Rating: 5/5
 
 TODO
 
 #### Personalized to how I like things explained
 
-Rating: TODO
+Rating: 4/5
 
 TODO
 
@@ -119,13 +119,13 @@ TODO
 
 #### Guardrails
 
-Rating: TODO
+Rating: 5/5
 
 TODO
 
 #### Personalization
 
-Rating: TODO
+Rating: 4/5
 
 TODO
 
@@ -135,7 +135,9 @@ TODO
 
 ### What I would do next
 
-TODO
+I would try to tune it more, possibly feed it some of my notes so it can see what i actually notate.
+"Three chunks are 1,500 tokens. The whole manual is 40,000. You save 38,500 input tokens on every call that carries this text."
+like this piece is useless to me, i wouldn't need this example.
 
 ## Learning sessions
 
@@ -143,9 +145,9 @@ TODO
 
 **Date:** TODO
 
-**Topic:** TODO
+**Topic:** os-paging page replacement with fifo and lru
 
-TODO
+
 
 ### Session 2
 
@@ -165,9 +167,10 @@ TODO
 
 ## Test topics
 
-### TODO: your first test topic's id
+### os-paging
 
-TODO
+  - c0-baseline: bench/runs/c0-baseline/20261210-054210-os-paging-m30-r1
+  - final: bench/runs/final/20261210-054706-os-paging-m30-r1
 
 ### TODO: your second test topic's id
 
