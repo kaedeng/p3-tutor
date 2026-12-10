@@ -1,0 +1,73 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflow or agent?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which of these is an agent?",
+      "options": [
+        {"id": "a", "text": "A script whose model decides how to summarize the manuals found"},
+        {"id": "b", "text": "A pipeline where one model drafts a reply and another corrects it"},
+        {"id": "c", "text": "A chatbot whose model keeps searching until it judges it has enough"},
+        {"id": "d", "text": "A program that has a model rewrite its answer three times"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "What is the strongest reason to build a task as an agent?",
+      "options": [
+        {"id": "a", "text": "Each next step depends on what the previous step turns up"},
+        {"id": "b", "text": "The task takes a long chain of steps to finish"},
+        {"id": "c", "text": "The task needs both a search tool and a calendar tool"},
+        {"id": "d", "text": "Users word the same request in many different ways"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Why is this system still a workflow? Answer in one sentence.\n- A model labels each message \"manual question\" or \"booking\"\n- Code runs the steps written for that label"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which task is best built as a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "A failed print needs new settings tried until one works"},
+        {"id": "b", "text": "Each cancelled booking triggers an email to the next waitlisted student"},
+        {"id": "c", "text": "Manuals get searched until one settles a student's safety question"},
+        {"id": "d", "text": "Displaced students negotiate new booking times after a machine breaks"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "What do you gain by turning an agent into a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "The number of model calls per request becomes predictable"},
+        {"id": "b", "text": "The system can recover from more kinds of surprises"},
+        {"id": "c", "text": "The model's answers become factually correct"},
+        {"id": "d", "text": "New kinds of requests work without any new code"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which failure does a hard-coded training check before the laser cutter unlock prevent?",
+      "options": [
+        {"id": "a", "text": "A wrong training record lets an untrained student use the cutter"},
+        {"id": "b", "text": "The model unlocks a different machine from the one requested"},
+        {"id": "c", "text": "A trained student lets an untrained friend use the cutter"},
+        {"id": "d", "text": "The model unlocks the cutter without looking up the student's training"}
+      ]
+    }
+  ]
+}

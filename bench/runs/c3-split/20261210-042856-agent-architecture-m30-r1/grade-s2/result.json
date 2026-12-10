@@ -1,0 +1,123 @@
+{
+  "duration_api_ms": 34382,
+  "stop_reason": "end_turn",
+  "session_id": "424d594d-c93f-4e52-a1b0-46f50ee2cc5f",
+  "total_cost_usd": 0.2112718,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 26429,
+    "cache_read_input_tokens": 208588,
+    "output_tokens": 2962,
+    "output_tokens_details": {
+      "thinking_tokens": 301
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 26429,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 172,
+        "cache_read_input_tokens": 42774,
+        "cache_creation_input_tokens": 1223,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1223
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 5020,
+      "cacheReadInputTokens": 224973,
+      "cacheCreationInputTokens": 39558,
+      "webSearchRequests": 0,
+      "costUSD": 0.2112718,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1716,
+      "cacheCreationEphemeral5mInputTokens": 13129,
+      "cacheCreationEphemeral1hInputTokens": 26429,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grade-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 15,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Grades for `s2` are written and passed review, and I've saved the learning record and notes; I'm wrapping up with your score now.\n\n**3 of 6 right, 2 partly right, 1 wrong.**\n\nWork on who does what in the loop: the model requests tools, while the program runs them and decides when to force a stop. Next step: write the loop in about 10 lines of Python pseudocode, marking the line that runs the tool and the line that enforces a step limit.\n\nPer-question feedback is in `grades/0001-s2.json`.",
+  "ttft_ms": 915,
+  "type": "result",
+  "duration_ms": 34704,
+  "uuid": "4b8b8799-129b-4e5b-a18f-425ddf286304",
+  "ttft_stream_ms": 507,
+  "time_to_request_ms": 70,
+  "first_content_frame_ms": 507,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 5020,
+      "cacheReadInputTokens": 224973,
+      "cacheCreationInputTokens": 39558,
+      "webSearchRequests": 0,
+      "costUSD": 0.2112718,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1716,
+      "cacheCreationEphemeral5mInputTokens": 13129,
+      "cacheCreationEphemeral1hInputTokens": 26429,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-20T18:21:24.227Z",
+  "written_at": "2026-12-10T04:29:32.663Z"
+}

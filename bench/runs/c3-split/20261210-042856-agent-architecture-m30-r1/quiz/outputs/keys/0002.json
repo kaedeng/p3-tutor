@@ -1,0 +1,46 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "In an agent the model decides the next step from what it has seen. In the other three the code fixes the order, however many model calls there are. Picking one of them shows M7: thinking that using a model, or calling it several times, makes a system an agent.",
+      "distractors": {"a": "M7", "b": "M7", "d": "M7"}
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "When the next step depends on what was just found, the path can't be written in advance, so the model has to choose it. Long chains and several tools can both be hard-coded (M8: thinking more steps or tools call for an agent), and varied wording only needs a model to interpret the request.",
+      "distractors": {"b": "M8", "c": "M8"}
+    },
+    {
+      "id": "q3",
+      "answer": "The code controls the steps; the model only picks between paths that were fixed in advance.",
+      "accepted": [
+        "The steps are fixed in code",
+        "The code owns the control flow",
+        "The model only chooses a branch; the code decides the steps",
+        "Both paths are predefined, so the model doesn't decide the steps",
+        "The model doesn't choose the next step; the code does",
+        "A developer wrote the steps in advance",
+        "The model only routes the request"
+      ],
+      "rationale": "This is routing: the model makes one choice among paths the developer wrote, and code controls what happens on each. Full credit needs the idea that the steps are set by the code or in advance. Saying it is really an agent because the model made a decision shows M7."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "Cancelling and notifying the next person takes the same known steps each time, so code can own them. The other tasks repeat or change steps depending on what happens along the way; picking one suggests the learner can't yet tell a predictable task from an open-ended one."
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "Code fixes the steps, so you know in advance which model calls each request makes. Recovering from surprises and handling new kinds of requests are strengths of agents. Fixing the order of steps does not make the model's answers true."
+    },
+    {
+      "id": "q6",
+      "answer": "d",
+      "rationale": "Code controls the order, so the model cannot skip the check on the way to the unlock step. The check does not correct a wrong record (a), fix the model's reading of the request (b) or control who uses the cutter after it unlocks (c)."
+    }
+  ]
+}

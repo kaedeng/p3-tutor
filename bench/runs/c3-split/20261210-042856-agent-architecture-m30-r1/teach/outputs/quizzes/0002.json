@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Monday a student tells your assistant they only work with plywood. The program saves nothing. On Wednesday the student starts a new chat. What does the model know about the plywood?",
+      "options": [
+        {"id": "a", "text": "It knows, because it stored that chat"},
+        {"id": "b", "text": "Nothing, because this call never includes it"},
+        {"id": "c", "text": "It knows, if its window is large"},
+        {"id": "d", "text": "It knows, because chats retrain it overnight"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "An agent's first model call has 600 input tokens. Before each later call, 300 tokens are added to the message list, and the whole list is sent again. The task takes 3 model calls. How many input tokens are billed in total?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student asks how to change the blade on the vinyl cutter. The answer is on two pages of a 150-page manual, and your model budget is small. What should the assistant do?",
+      "options": [
+        {"id": "a", "text": "Send the whole manual with every call"},
+        {"id": "b", "text": "Send only the manual's first ten pages"},
+        {"id": "c", "text": "Search it and send only matching parts"},
+        {"id": "d", "text": "Send the question without any manual text"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A long chat is close to filling the context window, so the program summarizes it and continues in a fresh context that starts from the summary. What is this technique called? Answer in one word."
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A student searches your manuals for the exact part number \"NZ-4471\". Which kind of search is more likely to find it: keyword search or embedding search?"
+    }
+  ]
+}

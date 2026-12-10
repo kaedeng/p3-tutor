@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory</title>
+  <style>
+    :root { --bg: #fffdf8; --text: #1f1d1a; --rule: #e4dfd4; --accent: #9a4517; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #171614; --text: #e9e5dc; --rule: #36332e; --accent: #eaa77a; } }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: Charter, Cambria, Georgia, serif; line-height: 1.5; }
+    main { max-width: 40rem; margin: 0 auto; padding: 2rem 1.25rem; }
+    a { color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: 0.95rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    @media print { :root { --bg: #fff; --text: #000; --rule: #ccc; --accent: #000; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Context and memory</h1>
+  <p>From <a href="../lessons/0001-context-and-memory.html">lesson 1</a>.</p>
+
+  <h2>Terms</h2>
+  <table>
+    <tr><th>Term</th><th>Meaning</th></tr>
+    <tr><td>Token</td><td>A word or part of a word. Limits and prices are counted in tokens.</td></tr>
+    <tr><td>Context window</td><td>The most tokens one model call can use, response included.</td></tr>
+    <tr><td>Stateless</td><td>A call knows only what is sent in that call.</td></tr>
+    <tr><td>Compaction</td><td>Summarize a nearly full chat and continue from the summary.</td></tr>
+    <tr><td>Notes</td><td>Text the agent writes outside the context and reads back later.</td></tr>
+    <tr><td>Retrieval</td><td>Search documents and send only the matching chunks.</td></tr>
+  </table>
+
+  <h2>Where should it go?</h2>
+  <table>
+    <tr><th>Information</th><th>Put it</th></tr>
+    <tr><td>Needed on every call (instructions, tool definitions)</td><td>In the context</td></tr>
+    <tr><td>A fact needed next visit (training status)</td><td>Saved by the program, loaded later</td></tr>
+    <tr><td>A useful detail the model notices</td><td>Notes</td></tr>
+    <tr><td>Long documents (manuals)</td><td>Retrieval</td></tr>
+    <tr><td>Changing data (calendar)</td><td>Fetched live with a tool</td></tr>
+    <tr><td>A long chat that is still going</td><td>Compaction</td></tr>
+  </table>
+
+  <h2>Cost</h2>
+  <p>Billed input = the sum of the input tokens of every call. Resent history is billed each time.</p>
+
+  <h2>Search</h2>
+  <p>Keyword search for exact strings such as error codes. Embedding search for meaning in different words.</p>
+</main>
+</body>
+</html>

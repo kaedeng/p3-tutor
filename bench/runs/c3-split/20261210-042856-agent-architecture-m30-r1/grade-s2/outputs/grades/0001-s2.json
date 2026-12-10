@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Wrong. The answer is b: a step limit forces a stuck loop to end and report what happened, so a person can take over."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Partly right. The answer is 4 model calls, and the program runs each tool, because the model can only output a request for a tool and then receive the result on its next call."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partly right. The model picks a tool from the description the program gives it (name, what it does, and parameters), because a name alone can be too vague or misleading to show what the tool is for."
+    }
+  ],
+  "summary": "Work on who does what in the loop: the model requests tools, while the program runs them and decides when to force a stop. Next step: write the loop in about 10 lines of Python pseudocode, marking the line that runs the tool and the line that enforces a step limit."
+}

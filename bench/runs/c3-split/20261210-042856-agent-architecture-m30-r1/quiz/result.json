@@ -1,0 +1,156 @@
+{
+  "duration_api_ms": 157371,
+  "stop_reason": "end_turn",
+  "session_id": "212688a7-1eab-4f72-880e-538a853f1b8f",
+  "total_cost_usd": 0.44650152,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 41952,
+    "cache_read_input_tokens": 337614,
+    "output_tokens": 10736,
+    "output_tokens_details": {
+      "thinking_tokens": 3342
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 41952,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 668,
+        "cache_read_input_tokens": 58164,
+        "cache_creation_input_tokens": 1356,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1356
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 32,
+      "outputTokens": 20620,
+      "cacheReadInputTokens": 389114,
+      "cacheCreationInputTokens": 54528,
+      "webSearchRequests": 0,
+      "costUSD": 0.44442339999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 10182,
+      "cacheCreationEphemeral5mInputTokens": 12576,
+      "cacheCreationEphemeral1hInputTokens": 41952,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 1766,
+      "cacheReadInputTokens": 5747,
+      "cacheCreationInputTokens": 9098,
+      "webSearchRequests": 0,
+      "costUSD": 0.00207812,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 305,
+      "cacheCreationEphemeral5mInputTokens": 9098,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 3,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1,
+      "quiz-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 22,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**Workflow or agent?**\nThis quiz is ahead of the lessons.\n\n**q1. Which of these is an agent?**\n\na) A script whose model decides how to summarize the manuals found\nb) A pipeline where one model drafts a reply and another corrects it\nc) A chatbot whose model keeps searching until it judges it has enough\nd) A program that has a model rewrite its answer three times\n\n**q2. What is the strongest reason to build a task as an agent?**\n\na) Each next step depends on what the previous step turns up\nb) The task takes a long chain of steps to finish\nc) The task needs both a search tool and a calendar tool\nd) Users word the same request in many different ways\n\n**q3. Why is this system still a workflow?** (one sentence)\n\n- A model labels each message \"manual question\" or \"booking\"\n- Code runs the steps written for that label\n\n**q4. Which task is best built as a fixed workflow?**\n\na) A failed print needs new settings tried until one works\nb) Each cancelled booking triggers an email to the next waitlisted student\nc) Manuals get searched until one settles a student's safety question\nd) Displaced students negotiate new booking times after a machine breaks\n\n**q5. What do you gain by turning an agent into a fixed workflow?**\n\na) The number of model calls per request becomes predictable\nb) The system can recover from more kinds of surprises\nc) The model's answers become factually correct\nd) New kinds of requests work without any new code\n\n**q6. Which failure does a hard-coded training check before the laser cutter unlock prevent?**\n\na) A wrong training record lets an untrained student use the cutter\nb) The model unlocks a different machine from the one requested\nc) A trained student lets an untrained friend use the cutter\nd) The model unlocks the cutter without looking up the student's training\n\nReply with your answers in one message, like: q1 a, q2 b, q3 your sentence, q4 c, q5 d, q6 a.",
+  "ttft_ms": 864,
+  "type": "result",
+  "duration_ms": 157472,
+  "uuid": "a8e94831-d338-4e96-8902-10d3987ce5ff",
+  "ttft_stream_ms": 660,
+  "time_to_request_ms": 110,
+  "first_content_frame_ms": 660,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 32,
+      "outputTokens": 20620,
+      "cacheReadInputTokens": 389114,
+      "cacheCreationInputTokens": 54528,
+      "webSearchRequests": 0,
+      "costUSD": 0.44442339999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 10182,
+      "cacheCreationEphemeral5mInputTokens": 12576,
+      "cacheCreationEphemeral1hInputTokens": 41952,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 1766,
+      "cacheReadInputTokens": 5747,
+      "cacheCreationInputTokens": 9098,
+      "webSearchRequests": 0,
+      "costUSD": 0.00207812,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 305,
+      "cacheCreationEphemeral5mInputTokens": 9098,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-20T18:21:24.227Z",
+  "written_at": "2026-12-10T04:31:35.431Z"
+}

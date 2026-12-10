@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Wrong. The answer is c: a request naming check_calendar and its arguments. The model can only output text, so it has to ask the program to run the tool."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Wrong. The answer is 4 model calls. The model is called once for the question and once more after the program runs each of the 3 tools."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partly right. The program sends the result back to the model and calls it again. The model needs that result to choose its next step or write the final answer."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Partly right. The model picks a tool using the names and descriptions in its input, with no built-in memory of earlier sessions. Those descriptions tell it what each tool does, so it can match one to the request."
+    }
+  ],
+  "summary": "Work on this: the model only writes requests, and the program runs the tools. Next, trace the laser cutter question and label each step \"model\" or \"program\"."
+}

@@ -111,15 +111,19 @@ Read `references/LESSONS.md` and `references/lesson-template.html`, then the tit
 
 This learner wants a lesson that is purely information.
 Skip part 4 of the lesson's shape in `references/LESSONS.md`, "Misconceptions where they bite", and the template's "A common mix-up" box, write no aside about what a learner might get wrong, and spend those words on explanation, examples and practice.
+The plan's word budget, from the `lesson-planner` subagent, replaces the 150 words a minute that `references/LESSONS.md` gives.
 
 1. **Pin down the lesson:** the objective and its id, the requested length in minutes, where the learner starts, and the one tangible win they will walk away with.
    When no length is asked for, use the one `PREFERENCES.md` implies, or 15 minutes, declare it in `p3-minutes`, and say in your message that the learner can ask for a shorter or longer lesson.
 2. **Find the knowledge:** search the web for high-trust sources on exactly this objective, read the best two or three, and choose the single best one as the lesson's primary source.
    Add the sources to `RESOURCES.md` in the format in `references/RESOURCES-FORMAT.md`.
-3. **Plan to the minutes:** split the lesson into sections with a word budget for each, as `references/LESSONS.md` explains, so the whole lesson fits the requested length.
-4. **Write the lesson** to `lessons/NNNN-<slug>.html`, following `FORMATS.md` and the template: beautiful and self-contained, with figures, worked examples, practice with immediate feedback, and citations.
-5. **Have the lesson reviewed:** start the `lesson-reviewer` subagent with the Agent tool, with a task message that names the lesson file, the objective's id and text, and the minutes asked for.
-   Fix every finding it returns in the lesson, adding the content it asks for wherever it cuts words, so the lesson still fits the minutes.
+3. **Have the lesson planned:** start the `lesson-planner` subagent with the Agent tool, with a task message that gives the objective's id and text, the minutes asked for, the primary source, and the three to six core ideas the lesson must cover, from what you read in step 2.
+   Wait for its report before you go on, then read `drafts/plan.md`.
+4. **Have the lesson written:** start the `lesson-writer` subagent with the Agent tool, with a task message that names `drafts/plan.md`, the lesson file to write (`lessons/NNNN-<slug>.html`, with the next number and a short slug), the objective's id and text, the minutes asked for, and the sources from step 2.
+   Wait for its report before you go on.
+   The writer writes the one lesson in `lessons/`; the plan stays in `drafts/`, and nothing else goes in `lessons/`.
+5. **Have the lesson reviewed:** start the `lesson-reviewer` subagent with the Agent tool, with a task message that names the lesson file, `drafts/plan.md`, the objective's id and text, and the minutes asked for.
+   Fix every finding it returns in the lesson with Edit, keeping each section within its budget in the plan and writing as the writer does: at most two commas in a sentence, no Oxford comma and no run-on sentences.
    When you fixed anything, send the revised lesson for one more review and fix what that finds; stop after the second review.
 6. **Write a short quiz and its key** on the lesson's objective, in the same pass: four or five items, as `references/QUIZZES.md` describes, none of them a repeat of the lesson's practice questions.
 7. **Keep the workspace current:** a cheat sheet in `cheatsheets/` when the lesson holds something worth looking up later, and `NOTES.md` for anything you learned about the learner.

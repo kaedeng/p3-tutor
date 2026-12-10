@@ -1,0 +1,34 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Model calls are stateless: the model sees only what is sent in the call, and nothing from Monday was saved or loaded. A larger window does not carry anything between sessions, and chatting does not retrain the model.",
+      "distractors": {"a": "M3", "c": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 2700,
+      "tolerance": 0,
+      "rationale": "The three calls send 600, 900 and 1200 tokens, which adds to 2700. An answer of 1200 counts only the final list and misses that resent tokens are billed again."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "Retrieval puts only the relevant chunks in context, which costs far less than the whole manual. The first ten pages may miss the answer, and with no manual text the model has nothing about this machine to answer from."
+    },
+    {
+      "id": "q4",
+      "answer": "compaction",
+      "accepted": ["compacting", "context compaction", "compacting the context", "compaction of the context"],
+      "rationale": "Compaction summarizes a conversation nearing the window limit and restarts from the summary."
+    },
+    {
+      "id": "q5",
+      "answer": "keyword search",
+      "accepted": ["keyword", "a keyword search", "keyword search (BM25)", "BM25"],
+      "rationale": "Keyword search matches the exact string. Embedding search matches meaning and can miss a specific identifier."
+    }
+  ]
+}

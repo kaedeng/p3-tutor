@@ -68,7 +68,7 @@ one thing that grade caught was in s2
 Did the lesson get better by your own ratings, and what did the split cost against `c2-review`?
 Say in one sentence whether you would pay that price again.
 
-TODO: your answer to prompt 3.
+yeah the lesson got better, but tokens increased about 900k, so 2.1x. total price only increased by .32 cents though, but that is still a fair price to pay per each lesson. I don't think this would be worth it in the long run.
 
 ---
 

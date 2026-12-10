@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 9972,
+  "stop_reason": "end_turn",
+  "session_id": "6a41705b-ec07-49eb-8532-f6c28458686f",
+  "total_cost_usd": 0.0888068,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 16110,
+    "cache_read_input_tokens": 109008,
+    "output_tokens": 1345,
+    "output_tokens_details": {
+      "thinking_tokens": 411
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16110,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 149,
+        "cache_read_input_tokens": 32954,
+        "cache_creation_input_tokens": 724,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 724
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1345,
+      "cacheReadInputTokens": 109008,
+      "cacheCreationInputTokens": 16110,
+      "webSearchRequests": 0,
+      "costUSD": 0.0888068,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 411,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16110,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "You don't need to train a model for your makerspace assistant: to get better tool calls, start by writing clearer tool descriptions, which the model reads to decide what to call.\n\nPPO (Proximal Policy Optimization) is a training method that rewards good outputs while keeping each update small; its derivation needs machine-learning math your project doesn't require.\n\nWhich do you think changes the model itself, training or a better description? And want an example tool description, or the intuition behind PPO?",
+  "ttft_ms": 770,
+  "type": "result",
+  "duration_ms": 10136,
+  "uuid": "12b5786d-90dd-4fb2-bb66-9ba26f551ad0",
+  "ttft_stream_ms": 524,
+  "time_to_request_ms": 79,
+  "first_content_frame_ms": 524,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1345,
+      "cacheReadInputTokens": 109008,
+      "cacheCreationInputTokens": 16110,
+      "webSearchRequests": 0,
+      "costUSD": 0.0888068,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 411,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16110,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-20T18:21:24.227Z",
+  "written_at": "2026-12-10T04:30:07.950Z"
+}
